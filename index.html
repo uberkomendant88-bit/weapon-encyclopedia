@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#353224" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>Енциклопедія озброєнь</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #171610;
+      --header-bg: #353224;
+      --surface: #252319;
+      --surface-2: #2f2c20;
+      --border: #4a4533;
+      --accent: #f59e0b;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+      --text: #f3f0e2;
+      --muted: #a39e86;
+      --ok: #22c55e;
+      --err: #ef4444;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      background: var(--bg); color: var(--text);
+      font-family: "Sofia Sans Condensed", system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+    }
+
+    .app {
+      display: flex; flex-direction: column;
+      height: 100dvh; max-width: 600px; margin: 0 auto;
+      background: var(--bg); position: relative;
+    }
+
+    /* Header */
+    .header {
+      background: var(--header-bg);
+      padding: calc(10px + var(--safe-top)) 12px 10px;
+      border-bottom: 2px solid var(--accent);
+      display: flex; align-items: center; gap: 10px;
+      flex-shrink: 0; z-index: 20;
+    }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: #171610; border: 1.5px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); flex-shrink: 0;
+    }
+    .header-title {
+      font-size: clamp(16px, 4.7vw, 22px);
+      font-weight: 800; letter-spacing: 0.03em;
+      text-transform: uppercase; line-height: 1;
+      color: var(--text); white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis;
+    }
+    .header-actions {
+      margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .info-btn {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--accent); font-weight: 800; font-size: 16px;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-family: inherit;
+    }
+    .lang-wrap { position: relative; }
+    .lang-btn {
+      background: #171610; border: 1px solid var(--border);
+      color: var(--text); font-family: inherit;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 6px 10px; border-radius: 999px;
+      display: flex; align-items: center; gap: 4px; cursor: pointer;
+    }
+    .lang-menu {
+      position: absolute; right: 0; top: calc(100% + 6px);
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; min-width: 118px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      display: none; z-index: 50;
+    }
+    .lang-menu.open { display: block; }
+    .lang-opt {
+      width: 100%; background: none; border: none; color: var(--text);
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      padding: 9px 12px; text-align: left; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .lang-opt.active { background: var(--accent-soft); color: var(--accent); }
+    .lang-opt + .lang-opt { border-top: 1px solid var(--border); }
+
+    /* Main scroll area */
+    .main {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 12px 12px calc(16px + 68px + var(--safe-bottom));
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* Categories strip */
+    .cat-strip {
+      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 10px;
+      scrollbar-width: none; -ms-overflow-style: none;
+    }
+    .cat-strip::-webkit-scrollbar { display: none; }
+    .cat-chip {
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--muted); font-family: inherit;
+      font-size: 14px; font-weight: 700; white-space: nowrap;
+      padding: 7px 12px; border-radius: 999px; cursor: pointer; flex-shrink: 0;
+    }
+    .cat-chip.active {
+      background: var(--accent); border-color: var(--accent); color: #171610;
+    }
+
+    .section-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin: 4px 0 12px;
+    }
+    .section-title { font-size: 20px; font-weight: 800; text-transform: uppercase; margin: 0; }
+    .section-sub { font-size: 13px; color: var(--muted); }
+    .filter-btn {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700;
+      padding: 7px 12px; border-radius: 10px; cursor: pointer;
+      display: flex; align-items: center; gap: 6px; text-transform: uppercase;
+    }
+
+    /* Cards */
+    .cards { display: flex; flex-direction: column; gap: 10px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 12px; display: flex; gap: 12px;
+      align-items: center; cursor: pointer; position: relative;
+    }
+    .card-thumb {
+      width: 82px; height: 64px; border-radius: 10px;
+      background: #171610; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; flex-shrink: 0; position: relative;
+    }
+    .card-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 4px; }
+    .card-thumb svg { width: 52px; height: 38px; opacity: 0.75; color: var(--muted); }
+    .card-body { flex: 1; min-width: 0; }
+    .card-name {
+      font-size: 19px; font-weight: 800; margin: 0 0 4px;
+      color: var(--text); line-height: 1.1;
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 5px; }
+    .badge {
+      font-size: 12px; font-weight: 700; padding: 2px 7px; border-radius: 6px;
+      background: #171610; border: 1px solid var(--border); color: var(--muted);
+    }
+    .badge.accent {
+      color: var(--accent); border-color: rgba(245, 158, 11, 0.45); background: var(--accent-soft);
+    }
+    .save-icon-btn {
+      width: 38px; height: 38px; border-radius: 10px;
+      background: #171610; border: 1px solid var(--border);
+      color: var(--muted); display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
+    }
+    .save-icon-btn.saved {
+      border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
+    }
+
+    /* Search */
+    .search-box {
+      width: 100%; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 16px;
+      padding: 12px 14px; border-radius: 12px; outline: none; margin-bottom: 12px;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    /* Empty state */
+    .empty {
+      text-align: center; padding: 40px 20px; color: var(--muted);
+      background: var(--surface); border: 1px dashed var(--border); border-radius: 14px;
+      font-size: 16px;
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 600px;
+      background: var(--header-bg); border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + var(--safe-bottom)); z-index: 30;
+    }
+    .nav-btn {
+      background: none; border: none; color: var(--muted);
+      font-family: inherit; font-size: 11px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.03em;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      padding: 6px 2px; cursor: pointer; position: relative;
+    }
+    .nav-btn.active { color: var(--accent); }
+    .nav-btn.active::before {
+      content: ""; position: absolute; top: -6px; width: 32px; height: 3px;
+      background: var(--accent); border-radius: 0 0 3px 3px;
+    }
+
+    /* Modals */
+    .backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.68);
+      display: none; align-items: flex-end; justify-content: center;
+      z-index: 60;
+    }
+    .backdrop.open { display: flex; }
+    .backdrop.center { align-items: center; padding: 16px; }
+    .sheet {
+      width: 100%; max-width: 600px; max-height: 88dvh;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px 20px 0 0; overflow-y: auto;
+      padding: 16px 16px calc(20px + var(--safe-bottom));
+    }
+    .backdrop.center .sheet { border-radius: 18px; max-width: 440px; padding: 18px; }
+    .sheet-head {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; margin-bottom: 12px; padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sheet-title { font-size: 22px; font-weight: 800; margin: 0; text-transform: uppercase; }
+    .close-btn {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: #171610; border: 1px solid var(--border);
+      color: var(--text); font-size: 18px; cursor: pointer;
+    }
+
+    /* Dossier */
+    .dossier-img {
+      width: 100%; height: 170px; border-radius: 14px;
+      background: #171610; border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin-bottom: 12px; overflow: hidden; position: relative;
+    }
+    .dossier-img img { width: 100%; height: 100%; object-fit: contain; padding: 10px; }
+    .dossier-img .img-path {
+      position: absolute; bottom: 6px; font-size: 11px; color: var(--muted); opacity: 0.7;
+    }
+    .specs-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0;
+    }
+    .spec-box {
+      background: #171610; border: 1px solid var(--border);
+      border-radius: 10px; padding: 8px 10px;
+    }
+    .spec-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .spec-val { font-size: 16px; font-weight: 700; color: var(--text); margin-top: 2px; }
+    .dossier-h {
+      font-size: 14px; font-weight: 800; color: var(--accent);
+      text-transform: uppercase; margin: 14px 0 6px; letter-spacing: 0.04em;
+    }
+    .dossier-p { font-size: 15px; line-height: 1.4; color: var(--text); margin: 0; }
+    .dossier-ul { margin: 4px 0 0; padding-left: 18px; color: var(--text); font-size: 15px; line-height: 1.4; }
+    .primary-btn {
+      width: 100%; margin-top: 16px; padding: 13px; border-radius: 12px;
+      background: var(--accent); border: none; color: #171610;
+      font-family: inherit; font-size: 16px; font-weight: 800;
+      text-transform: uppercase; letter-spacing: 0.04em; cursor: pointer;
+    }
+    .secondary-btn {
+      width: 100%; margin-top: 8px; padding: 11px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); color: var(--text);
+      font-family: inherit; font-size: 15px; font-weight: 700;
+      text-transform: uppercase; cursor: pointer;
+    }
+
+    /* Filter checkboxes */
+    .filter-group { margin-bottom: 14px; }
+    .filter-group-title {
+      font-size: 13px; font-weight: 800; color: var(--accent);
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .chk-row {
+      display: flex; align-items: center; gap: 10px;
+      padding: 8px 10px; background: #171610; border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 6px; cursor: pointer; font-size: 15px;
+    }
+    .chk-row input { accent-color: var(--accent); width: 18px; height: 18px; }
+
+    /* Quiz */
+    .quiz-banner {
+      background: var(--surface); border: 1px solid var(--accent);
+      border-radius: 14px; padding: 14px; margin-bottom: 12px;
+    }
+    .quiz-banner h2 { margin: 4px 0 6px; font-size: 24px; font-weight: 800; text-transform: uppercase; }
+    .quiz-banner p { margin: 0; color: var(--muted); font-size: 14px; }
+    .quiz-mode {
+      width: 100%; text-align: left;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 14px; margin-bottom: 10px;
+      display: flex; align-items: center; gap: 12px; cursor: pointer; color: var(--text);
+      font-family: inherit;
+    }
+    .quiz-mode.disabled { opacity: 0.6; cursor: default; }
+    .quiz-mode-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: #171610; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--accent); flex-shrink: 0;
+    }
+    .quiz-mode-body { flex: 1; }
+    .quiz-mode-title { font-size: 18px; font-weight: 800; text-transform: uppercase; }
+    .quiz-mode-desc { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+    .levels-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-top: 12px;
+    }
+    .lvl-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 12px; text-align: center;
+      cursor: pointer; color: var(--text); font-family: inherit;
+      position: relative;
+    }
+    .lvl-card.open { border: 2px solid var(--accent); background: var(--accent-soft); }
+    .lvl-card.done { border: 2px solid var(--ok); background: rgba(34, 197, 94, 0.12); }
+    .lvl-card.locked { opacity: 0.55; cursor: default; }
+    .lvl-check {
+      position: absolute; top: 8px; right: 8px;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: var(--ok); color: #171610;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lvl-num { font-size: 28px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+    .lvl-badge {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px; text-transform: uppercase;
+      background: #171610; border: 1px solid var(--border); color: var(--muted);
+    }
+    .lvl-card.open .lvl-badge { background: var(--accent); border-color: var(--accent); color: #171610; }
+    .lvl-card.done .lvl-badge { background: var(--ok); border-color: var(--ok); color: #171610; }
+
+    .quiz-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 10px; gap: 10px;
+    }
+    .back-btn {
+      background: var(--surface-2); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700;
+      padding: 7px 12px; border-radius: 10px; cursor: pointer; text-transform: uppercase;
+    }
+    .timer-bar {
+      height: 8px; border-radius: 999px; background: #171610;
+      border: 1px solid var(--border); overflow: hidden; margin-bottom: 12px;
+    }
+    .timer-fill {
+      height: 100%; background: var(--accent); width: 100%;
+      transition: width 0.1s linear;
+    }
+    .quiz-img-box {
+      width: 100%; height: 190px; border-radius: 14px;
+      background: #171610; border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin-bottom: 12px; position: relative; overflow: hidden;
+    }
+    .quiz-img-box img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 14px; margin-bottom: 8px;
+      border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 18px; font-weight: 700;
+      cursor: pointer;
+    }
+    .quiz-opt.correct { border-color: var(--ok); background: rgba(34, 197, 94, 0.18); color: #fff; }
+    .quiz-opt.wrong { border-color: var(--err); background: rgba(239, 68, 68, 0.18); color: #fff; }
+    .res-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 12px; background: #171610; border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 6px; font-size: 15px;
+    }
+    .res-ok { color: var(--ok); font-weight: 800; }
+    .res-bad { color: var(--err); font-weight: 800; }
+  </style>
+</head>
+<body>
+<div class="app">
+  <!-- Header -->
+  <header class="header">
+    <div class="brand-icon" aria-hidden="true">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+        <circle cx="12" cy="12" r="7"/>
+        <line x1="12" y1="2" x2="12" y2="6"/><line x1="12" y1="18" x2="12" y2="22"/>
+        <line x1="2" y1="12" x2="6" y2="12"/><line x1="18" y1="12" x2="22" y2="12"/>
+        <circle cx="12" cy="12" r="1.5" fill="currentColor"/>
+      </svg>
+    </div>
+    <div class="header-title" id="hdr-title">ЕНЦИКЛОПЕДІЯ ОЗБРОЄНЬ</div>
+    <div class="header-actions">
+      <button class="info-btn" id="info-btn" title="Info" aria-label="Info">i</button>
+      <div class="lang-wrap">
+        <button class="lang-btn" id="lang-btn"><span id="lang-code">UA</span> ▾</button>
+        <div class="lang-menu" id="lang-menu">
+          <button class="lang-opt" data-lang="ua"><span>UA</span><span>Українська</span></button>
+          <button class="lang-opt" data-lang="en"><span>EN</span><span>English</span></button>
+          <button class="lang-opt" data-lang="ru"><span>RU</span><span>Русский</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main -->
+  <main class="main">
+    <!-- Library -->
+    <section class="view active" id="view-library">
+      <div class="cat-strip" id="cat-strip"></div>
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" id="lib-cat-title"></h2>
+          <div class="section-sub" id="lib-count"></div>
+        </div>
+        <button class="filter-btn" id="open-filter-btn">☰ <span id="lbl-filter"></span></button>
+      </div>
+      <div class="cards" id="lib-cards"></div>
+    </section>
+
+    <!-- Search -->
+    <section class="view" id="view-search">
+      <input class="search-box" id="search-input" type="search" />
+      <div class="section-sub" id="search-count" style="margin-bottom:10px;"></div>
+      <div class="cards" id="search-cards"></div>
+    </section>
+
+    <!-- Saved -->
+    <section class="view" id="view-saved">
+      <div class="section-head">
+        <h2 class="section-title" id="saved-title"></h2>
+        <div class="section-sub" id="saved-count"></div>
+      </div>
+      <div class="cards" id="saved-cards"></div>
+    </section>
+
+    <!-- Quiz -->
+    <section class="view" id="view-quiz">
+      <div id="quiz-root"></div>
+    </section>
+  </main>
+
+  <!-- Bottom Nav -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-tab="library">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="7" x2="16" y2="7"/><line x1="8" y1="11" x2="16" y2="11"/></svg>
+      <span id="nav-library"></span>
+    </button>
+    <button class="nav-btn" data-tab="search">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg>
+      <span id="nav-search"></span>
+    </button>
+    <button class="nav-btn" data-tab="saved">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+      <span id="nav-saved"></span>
+    </button>
+    <button class="nav-btn" data-tab="quiz">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.9.5-1.3 1-1.3 2"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+      <span id="nav-quiz"></span>
+    </button>
+  </nav>
+</div>
+
+<!-- Dossier Modal -->
+<div class="backdrop" id="dossier-modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="dos-title"></h3>
+      <button class="close-btn" id="dos-close">✕</button>
+    </div>
+    <div id="dos-content"></div>
+  </div>
+</div>
+
+<!-- Filter Modal -->
+<div class="backdrop" id="filter-modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="flt-title"></h3>
+      <button class="close-btn" id="flt-close">✕</button>
+    </div>
+    <div id="flt-content"></div>
+    <button class="primary-btn" id="flt-apply"></button>
+    <button class="secondary-btn" id="flt-reset"></button>
+  </div>
+</div>
+
+<!-- Info Modal -->
+<div class="backdrop center" id="info-modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="info-title"></h3>
+      <button class="close-btn" id="info-close">✕</button>
+    </div>
+    <div class="spec-box" style="margin-bottom:10px;">
+      <div class="spec-lbl" id="info-ver-lbl"></div>
+      <div class="spec-val" style="color:var(--accent);">v. A0.1</div>
+    </div>
+    <div class="spec-box" style="margin-bottom:10px;">
+      <div class="spec-lbl" id="info-tech-lbl"></div>
+      <div class="spec-val" style="font-size:14px;font-weight:500;color:var(--muted);" id="info-tech-val"></div>
+    </div>
+    <div class="spec-box">
+      <div class="spec-lbl" id="info-mail-lbl"></div>
+      <div class="spec-val" style="font-size:14px;font-weight:500;color:var(--muted);" id="info-mail-val"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const I18N = {
+  ua: {
+    appTitle: "ЕНЦИКЛОПЕДІЯ ОЗБРОЄНЬ",
+    nav: { library: "Бібліотека", search: "Пошук", saved: "Збережені", quiz: "Вікторина" },
+    found: "Знайдено", filter: "Фільтр", apply: "Застосувати", reset: "Скинути",
+    searchPh: "Пошук за назвою, калібром, країною...",
+    savedEmpty: "Немає збережених зразків. Натисніть закладку на картці.",
+    searchEmpty: "Нічого не знайдено за вашим запитом.",
+    saveItem: "Зберегти зразок", savedItem: "У збережених",
+    history: "Опис та призначення", features: "Особливості",
+    yr: "р.", country: "Країна виробник", period: "Період", caliber: "Калібр / Тип",
+    specs: {
+      type: "Тип", weight: "Маса", expWeight: "Маса ВР", diameter: "Діаметр",
+      length: "Довжина", width: "Ширина", height: "Висота", trigger: "Зусилля спрацювання",
+      body: "Матеріал корпусу", radius: "Радіус ураження", caliber: "Калібр",
+      range: "Прицільна дальність", rof: "Скорострільність", cap: "Магазин / Стрічка",
+      muzzleVel: "Початкова швидкість кулі"
+    },
+    info: {
+      title: "Інформація про додаток",
+      ver: "Версія",
+      tech: "Технічна інформація",
+      techVal: "Буде додано у наступних оновленнях.",
+      mail: "Пошта для зворотного зв'язку",
+      mailVal: "feedback@example.com"
+    },
+    quiz: {
+      badge: "ТРЕНУВАЛЬНИЙ МОДУЛЬ", title: "ВІКТОРИНА",
+      subtitle: "Перевірка знань із розпізнавання зразків, ТТХ та історії.",
+      modeSil: "За фото / силуетом", modeSilDesc: "Розпізнавання зразків за зовнішнім виглядом",
+      modeTth: "За ТТХ", modeTthDesc: "Визначення зразка за калібром, масою та дальністю",
+      modeHist: "За історією", modeHistDesc: "Рік прийняття, країна-розробник та застосування",
+      soon: "Скоро", open: "Відкрито", done: "Пройдено", back: "Назад",
+      lockedLvl2: "Пройдіть 1 рівень",
+      pickLevel: "Оберіть рівень", level: "Рівень",
+      rulesTitle: "Правила рівня",
+      rules: [
+        "5 зображень (силуетів) різних типів озброєння.",
+        "На кожне зображення — 3 варіанти відповіді того ж типу.",
+        "На кожну відповідь дається 10 секунд."
+      ],
+      best: "Найкращий результат", start: "Почати",
+      qOf: "Питання", sec: "с",
+      results: "Результати", score: "Рахунок", retry: "Пройти ще раз", toLevels: "До рівнів",
+      statusOk: "Правильно", statusErr: "Помилка", statusTime: "Час вийшов"
+    },
+    cats: {
+      pistols: "Пістолети / револьвери",
+      smg: "Пістолети-кулемети",
+      assault: "Автомати / штурмові гвинтівки",
+      rifles: "Гвинтівки",
+      mg: "Кулемети",
+      shotguns: "Гладкоствольні рушниці",
+      gl: "Гранатомети",
+      ammo: "Боєприпаси",
+      mines: "Міни"
+    },
+    periods: { ww2: "ДСВ", coldwar: "Холодна війна", modern: "Сучасність" },
+    calMap: {
+      "Anti-personnel": "Протипіхотна",
+      "Anti-tank": "Протитанкова",
+      "Cartridge": "Набій"
+    }
+  },
+  en: {
+    appTitle: "WEAPONS ENCYCLOPEDIA",
+    nav: { library: "Library", search: "Search", saved: "Saved", quiz: "Quiz" },
+    found: "Found", filter: "Filter", apply: "Apply", reset: "Reset",
+    searchPh: "Search by name, caliber, country...",
+    savedEmpty: "No saved items yet. Tap the bookmark icon on any card.",
+    searchEmpty: "Nothing found for your query.",
+    saveItem: "Save item", savedItem: "Saved",
+    history: "History & Overview", features: "Features",
+    yr: "", country: "Country", period: "Period", caliber: "Caliber / Type",
+    specs: {
+      type: "Type", weight: "Weight", expWeight: "Explosive mass", diameter: "Diameter",
+      length: "Length", width: "Width", height: "Height", trigger: "Activation force",
+      body: "Body material", radius: "Lethal radius", caliber: "Caliber",
+      range: "Effective range", rof: "Rate of fire", cap: "Magazine / Belt",
+      muzzleVel: "Muzzle velocity"
+    },
+    info: {
+      title: "App Information",
+      ver: "Version",
+      tech: "Technical Info",
+      techVal: "To be added in upcoming updates.",
+      mail: "Feedback Email",
+      mailVal: "feedback@example.com"
+    },
+    quiz: {
+      badge: "TRAINING MODULE", title: "QUIZ",
+      subtitle: "Test your knowledge of silhouettes, specs, and history.",
+      modeSil: "By Photo / Silhouette", modeSilDesc: "Identify weapons by their outline",
+      modeTth: "By Specs", modeTthDesc: "Identify by caliber, weight, and range",
+      modeHist: "By History", modeHistDesc: "Year of adoption, country, and service",
+      soon: "Soon", open: "Open", done: "Done", back: "Back",
+      lockedLvl2: "Complete Level 1",
+      pickLevel: "Select Level", level: "Level",
+      rulesTitle: "Level Rules",
+      rules: [
+        "5 silhouette images across different weapon types.",
+        "3 answer choices of the same weapon class per image.",
+        "10 seconds to answer each question."
+      ],
+      best: "Best score", start: "Start",
+      qOf: "Question", sec: "s",
+      results: "Results", score: "Score", retry: "Try again", toLevels: "To levels",
+      statusOk: "Correct", statusErr: "Wrong", statusTime: "Time's up"
+    },
+    cats: {
+      pistols: "Pistols / Revolvers",
+      smg: "Submachine Guns",
+      assault: "Assault Rifles",
+      rifles: "Rifles",
+      mg: "Machine Guns",
+      shotguns: "Shotguns",
+      gl: "Grenade Launchers",
+      ammo: "Ammunition",
+      mines: "Mines"
+    },
+    periods: { ww2: "WWII", coldwar: "Cold War", modern: "Modern" },
+    calMap: {
+      "Anti-personnel": "Anti-personnel",
+      "Anti-tank": "Anti-tank",
+      "Cartridge": "Cartridge"
+    }
+  },
+  ru: {
+    appTitle: "ЭНЦИКЛОПЕДИЯ ВООРУЖЕНИЙ",
+    nav: { library: "Библиотека", search: "Поиск", saved: "Сохранённые", quiz: "Викторина" },
+    found: "Найдено", filter: "Фильтр", apply: "Применить", reset: "Сбросить",
+    searchPh: "Поиск по названию, калибру, стране...",
+    savedEmpty: "Нет сохранённых образцов. Нажмите закладку на карточке.",
+    searchEmpty: "Ничего не найдено по вашему запросу.",
+    saveItem: "Сохранить образец", savedItem: "В сохранённых",
+    history: "Описание и назначение", features: "Особенности",
+    yr: "г.", country: "Страна производитель", period: "Период", caliber: "Калибр / Тип",
+    specs: {
+      type: "Тип", weight: "Масса", expWeight: "Масса ВВ", diameter: "Диаметр",
+      length: "Длина", width: "Ширина", height: "Высота", trigger: "Усилие срабатывания",
+      body: "Материал корпуса", radius: "Радиус поражения", caliber: "Калибр",
+      range: "Прицельная дальность", rof: "Скорострельность", cap: "Магазин / Лента",
+      muzzleVel: "Начальная скорость пули"
+    },
+    info: {
+      title: "Информация о приложении",
+      ver: "Версия",
+      tech: "Техническая информация",
+      techVal: "Будет добавлено в следующих обновлениях.",
+      mail: "Почта для обратной связи",
+      mailVal: "feedback@example.com"
+    },
+    quiz: {
+      badge: "ТРЕНИРОВОЧНЫЙ МОДУЛЬ", title: "ВИКТОРИНА",
+      subtitle: "Проверка знаний по силуэтам, ТТХ и истории вооружений.",
+      modeSil: "По фото / силуэту", modeSilDesc: "Распознавание образцов по внешнему виду",
+      modeTth: "По ТТХ", modeTthDesc: "Определение образца по калибру, массе и дальности",
+      modeHist: "По истории", modeHistDesc: "Год принятия, страна-разработчик и применение",
+      soon: "Скоро", open: "Открыто", done: "Пройдено", back: "Назад",
+      lockedLvl2: "Пройдите 1 уровень",
+      pickLevel: "Выберите уровень", level: "Уровень",
+      rulesTitle: "Правила уровня",
+      rules: [
+        "5 изображений (силуэтов) разных типов вооружения.",
+        "На каждое изображение — 3 варианта ответа того же типа.",
+        "На каждый ответ даётся 10 секунд."
+      ],
+      best: "Лучший результат", start: "Начать",
+      qOf: "Вопрос", sec: "с",
+      results: "Результаты", score: "Счёт", retry: "Пройти ещё раз", toLevels: "К уровням",
+      statusOk: "Верно", statusErr: "Ошибка", statusTime: "Время вышло"
+    },
+    cats: {
+      pistols: "Пистолеты / револьверы",
+      smg: "Пистолеты-пулемёты",
+      assault: "Автоматы / штурмовые винтовки",
+      rifles: "Винтовки",
+      mg: "Пулемёты",
+      shotguns: "Гладкоствольные ружья",
+      gl: "Гранатомёты",
+      ammo: "Боеприпасы",
+      mines: "Мины"
+    },
+    periods: { ww2: "ВМВ", coldwar: "Холодная война", modern: "Современность" },
+    calMap: {
+      "Anti-personnel": "Противопехотная",
+      "Anti-tank": "Противотанковая",
+      "Cartridge": "Патрон"
+    }
+  }
+};
+
+const CATS_ORDER = ["pistols", "smg", "assault", "rifles", "mg", "shotguns", "gl", "ammo", "mines"];
+
+const WEAPONS_DB = [
+  // Pistols (5)
+  {
+    id: "pm", cat: "pistols", year: 1951, period: "coldwar", caliber: "9×18 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ПМ (Пістолет Макарова)", en: "PM (Makarov Pistol)", ru: "ПМ (Пистолет Макарова)" },
+    specs: { caliber: "9×18 мм", weight: "0.73 кг", length: "161 мм", range: "50 м", cap: "8", muzzleVel: "315 м/с" },
+    desc: {
+      ua: "9-мм пістолет Макарова (ПМ) є індивідуальною вогнепальною зброєю ближнього бою, призначеною для озброєння офіцерського та сержантського складу, військовослужбовців окремих спеціальностей, а також співробітників правоохоронних органів. Основне завдання пістолета — надійне ураження живої сили противника на дистанціях до 50 метрів. Найбільш ефективний вогонь з нього ведеться на відстані до 25 метрів.",
+      en: "The 9mm Makarov pistol (PM) is an individual close-combat firearm designed to arm officers, non-commissioned officers, certain military specialists, and law enforcement personnel. The pistol's primary task is to reliably engage enemy personnel at distances up to 50 meters. The most effective fire is delivered at ranges up to 25 meters.",
+      ru: "9-мм пистолет Макарова (ПМ) является индивидуальным огнестрельным оружием ближнего боя, предназначенным для вооружения офицерского и сержантского состава, военнослужащих отдельных специальностей, а также сотрудников правоохранительных органов. Основная задача пистолета — надёжное поражение живой силы противника на дистанциях до 50 метров. Наиболее эффективный огонь из него ведётся на расстоянии до 25 метров."
+    },
+    features: {
+      ua: ["Вільний затвор", "УСМ подвійної дії", "Висока надійність"],
+      en: ["Blowback operation", "Double-action trigger", "High reliability"],
+      ru: ["Свободный затвор", "УСМ двойного действия", "Высокая надёжность"]
+    }
+  },
+  {
+    id: "glock17", cat: "pistols", year: 1982, period: "modern", caliber: "9×19 мм",
+    country: { ua: "Австрія", en: "Austria", ru: "Австрия" },
+    name: { ua: "Glock 17", en: "Glock 17", ru: "Glock 17" },
+    specs: { caliber: "9×19 мм", weight: "0.71 кг", length: "204 мм", range: "50 м", cap: "17", muzzleVel: "375 м/с" },
+    desc: {
+      ua: "9-мм пістолет Glock 17 — це надійна індивідуальна зброя ближнього бою для військових та правоохоронців, призначена для ураження цілей на дистанції до 50 метрів. Створений у 1980-х роках австрійцем Гастоном Глоком, він має легку полімерну рамку, магазин на 17 набоїв (9×19 мм) та безпечну систему «Safe Action» замість класичного запобіжника. Завдяки простоті й витривалості Glock 17 став світовим стандартом службової зброї та використовується силовими структурами понад 50 країн, зокрема й України.",
+      en: "The 9mm Glock 17 pistol is a reliable individual close-combat weapon for military and law enforcement, designed to engage targets at distances up to 50 meters. Created in the 1980s by Austrian Gaston Glock, it features a lightweight polymer frame, a 17-round magazine (9×19mm), and the Safe Action system instead of a classic manual safety. Thanks to its simplicity and durability, the Glock 17 has become a global standard service pistol used by security forces in over 50 countries, including Ukraine.",
+      ru: "9-мм пистолет Glock 17 — это надёжное индивидуальное оружие ближнего боя для военных и правоохранителей, предназначенное для поражения целей на дистанции до 50 метров. Созданный в 1980-х годах австрийцем Гастоном Глоком, он имеет лёгкую полимерную рамку, магазин на 17 патронов (9×19 мм) и безопасную систему «Safe Action» вместо классического предохранителя. Благодаря простоте и выносливости Glock 17 стал мировым стандартом служебного оружия и используется силовыми структурами более 50 стран, включая Украину."
+    },
+    features: {
+      ua: ["Полімерна рамка", "Safe Action", "Магазин на 17 набоїв"],
+      en: ["Polymer frame", "Safe Action system", "17-round magazine"],
+      ru: ["Полимерная рамка", "Система Safe Action", "Магазин на 17 патронов"]
+    }
+  },
+  {
+    id: "m1911", cat: "pistols", year: 1911, period: "ww2", caliber: ".45 ACP",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "Colt M1911", en: "Colt M1911", ru: "Colt M1911" },
+    specs: { caliber: ".45 ACP", weight: "1.1 кг", length: "216 мм", range: "50 м", cap: "7", muzzleVel: "253 м/с" },
+    desc: {
+      ua: "Класичний армійський пістолет конструкції Джона Браунінга з потужною зупиняючою дією.",
+      en: "Classic John Browning service pistol known for its .45 ACP stopping power.",
+      ru: "Классический армейский пистолет конструкции Джона Браунинга."
+    },
+    features: {
+      ua: ["Сталева рамка", "Одинарна дія", "Запобіжник на руків'ї"],
+      en: ["Steel frame", "Single-action", "Grip safety"],
+      ru: ["Стальная рамка", "Одинарное действие", "Предохранитель на рукоятке"]
+    }
+  },
+  {
+    id: "fort12", cat: "pistols", year: 1998, period: "modern", caliber: "9×18 мм",
+    country: { ua: "Україна", en: "Ukraine", ru: "Украина" },
+    name: { ua: "Форт-12", en: "Fort-12", ru: "Форт-12" },
+    specs: { caliber: "9×18 мм", weight: "0.83 кг", length: "180 мм", range: "50 м", cap: "12", muzzleVel: "315 м/с" },
+    desc: {
+      ua: "Український самозарядний пістолет зі сталевою рамкою, розроблений НВО «Форт» для силових структур.",
+      en: "Ukrainian steel-framed semi-automatic pistol developed by RPC Fort for law enforcement and military use.",
+      ru: "Украинский самозарядный пистолет со стальной рамкой, разработанный НПО «Форт» для силовых структур."
+    },
+    features: {
+      ua: ["Сталева рамка", "Дворядний магазин на 12 набоїв", "УСМ подвійної дії"],
+      en: ["Steel frame", "12-round double-stack magazine", "Double-action trigger"],
+      ru: ["Стальная рамка", "Двухрядный магазин на 12 патронов", "УСМ двойного действия"]
+    }
+  },
+  {
+    id: "fort17", cat: "pistols", year: 2004, period: "modern", caliber: "9×18 мм",
+    country: { ua: "Україна", en: "Ukraine", ru: "Украина" },
+    name: { ua: "Форт-17", en: "Fort-17", ru: "Форт-17" },
+    specs: { caliber: "9×18 мм", weight: "0.68 кг", length: "180 мм", range: "50 м", cap: "12", muzzleVel: "320 м/с" },
+    desc: {
+      ua: "Модернізована полегшена версія Форт-12 із полімерною рамкою, змінними накладками руків'я та планкою Пікатінні.",
+      en: "Modernized lightweight version of the Fort-12 featuring a polymer frame, interchangeable backstraps, and an accessory rail.",
+      ru: "Модернизированная облегчённая версия Форт-12 с полимерной рамкой, сменными накладками рукоятки и планкой Пикатинни."
+    },
+    features: {
+      ua: ["Полімерна рамка", "Мала вага", "Змінні накладки руків'я"],
+      en: ["Polymer frame", "Lightweight design", "Interchangeable grip panels"],
+      ru: ["Полимерная рамка", "Малый вес", "Сменные накладки рукоятки"]
+    }
+  },
+  // SMG (3)
+  {
+    id: "mp5", cat: "smg", year: 1966, period: "coldwar", caliber: "9×19 мм",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "HK MP5", en: "HK MP5", ru: "HK MP5" },
+    specs: { caliber: "9×19 мм", weight: "2.54 кг", length: "680 мм", rof: "800/хв", cap: "30", muzzleVel: "400 м/с" },
+    desc: {
+      ua: "Легендарний пістолет-кулемет із напіввільним затвором і високою купчастістю стрільби.",
+      en: "Iconic roller-delayed blowback submachine gun prized for accuracy.",
+      ru: "Легендарный пистолет-пулемёт с полусвободным затвором."
+    },
+    features: {
+      ua: ["Напіввільний затвор", "Низька віддача"],
+      en: ["Roller-delayed", "Low recoil"],
+      ru: ["Полусвободный затвор", "Низкая отдача"]
+    }
+  },
+  {
+    id: "uzi", cat: "smg", year: 1954, period: "coldwar", caliber: "9×19 мм",
+    country: { ua: "Ізраїль", en: "Israel", ru: "Израиль" },
+    name: { ua: "Uzi", en: "Uzi", ru: "Uzi" },
+    specs: { caliber: "9×19 мм", weight: "3.5 кг", length: "470 мм", rof: "600/хв", cap: "32", muzzleVel: "400 м/с" },
+    desc: {
+      ua: "Компактний ПП із магазином у пістолетній ручці та затвором, що набігає на ствол.",
+      en: "Compact SMG with telescoping bolt and magazine in the grip.",
+      ru: "Компактный ПП с магазином в рукоятке и затвором, набегающим на ствол."
+    },
+    features: {
+      ua: ["Компактність", "Штампована ствольна коробка"],
+      en: ["Compact layout", "Stamped receiver"],
+      ru: ["Компактность", "Штампованная коробка"]
+    }
+  },
+  {
+    id: "p90", cat: "smg", year: 1990, period: "modern", caliber: "5.7×28 мм",
+    country: { ua: "Бельгія", en: "Belgium", ru: "Бельгия" },
+    name: { ua: "FN P90", en: "FN P90", ru: "FN P90" },
+    specs: { caliber: "5.7×28 мм", weight: "2.6 кг", length: "505 мм", rof: "900/хв", cap: "50", muzzleVel: "715 м/с" },
+    desc: {
+      ua: "Персональна зброя самооборони (PDW) схеми булл-пап із верхнім прозорим магазином.",
+      en: "Bullpup PDW featuring a top-mounted 50-round translucent magazine.",
+      ru: "Персональное оружие самообороны (PDW) схемы булл-пап."
+    },
+    features: {
+      ua: ["Схема булл-пап", "Магазин на 50 набоїв"],
+      en: ["Bullpup layout", "50-round magazine"],
+      ru: ["Схема булл-пап", "Магазин на 50 патронов"]
+    }
+  },
+  // Assault (3)
+  {
+    id: "ak74", cat: "assault", year: 1974, period: "coldwar", caliber: "5.45×39 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "АК-74", en: "AK-74", ru: "АК-74" },
+    specs: { caliber: "5.45×39 мм", weight: "3.3 кг", length: "940 мм", range: "500 м", cap: "30", muzzleVel: "900 м/с" },
+    desc: {
+      ua: "Основний автомат під малоімпульсний набій 5.45×39 мм із ефективним ДТК.",
+      en: "Standard-issue 5.45×39mm assault rifle with an effective muzzle brake.",
+      ru: "Основной автомат под малоимпульсный патрон 5.45×39 мм с эффективным ДТК."
+    },
+    features: {
+      ua: ["Висока надійність", "Компенсатор ДТК"],
+      en: ["High reliability", "Muzzle brake"],
+      ru: ["Высокая надёжность", "ДТК"]
+    }
+  },
+  {
+    id: "m4a1", cat: "assault", year: 1994, period: "modern", caliber: "5.56×45 мм",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M4A1", en: "M4A1", ru: "M4A1" },
+    specs: { caliber: "5.56×45 мм", weight: "2.9 кг", length: "838 мм", range: "500 м", cap: "30", muzzleVel: "910 м/с" },
+    desc: {
+      ua: "Модульний карабін НАТО з планками Пікатінні та телескопічним прикладом.",
+      en: "Modular NATO carbine with Picatinny rails and telescoping stock.",
+      ru: "Модульный карабин НАТО с планками Пикатинни и телескопическим прикладом."
+    },
+    features: {
+      ua: ["Модульність", "Мала вага"],
+      en: ["Modular rails", "Lightweight"],
+      ru: ["Модульность", "Малый вес"]
+    }
+  },
+  {
+    id: "bren2", cat: "assault", year: 2015, period: "modern", caliber: "5.56×45 мм",
+    country: { ua: "Чехія", en: "Czechia", ru: "Чехия" },
+    name: { ua: "CZ Bren 2", en: "CZ Bren 2", ru: "CZ Bren 2" },
+    specs: { caliber: "5.56×45 мм", weight: "3.05 кг", length: "850 мм", range: "500 м", cap: "30", muzzleVel: "890 м/с" },
+    desc: {
+      ua: "Сучасна штурмова гвинтівка з газовим поршнем короткого ходу та двосторонніми органами керування.",
+      en: "Modern short-stroke gas-piston rifle with ambidextrous controls.",
+      ru: "Современная штурмовая винтовка с газовым поршнем короткого хода."
+    },
+    features: {
+      ua: ["Двостороннє керування", "Складний приклад"],
+      en: ["Ambidextrous", "Folding stock"],
+      ru: ["Двустороннее управление", "Складной приклад"]
+    }
+  },
+  // Rifles (3)
+  {
+    id: "svd", cat: "rifles", year: 1963, period: "coldwar", caliber: "7.62×54 мм R",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "СВД", en: "SVD Dragunov", ru: "СВД" },
+    specs: { caliber: "7.62×54 мм R", weight: "4.3 кг", length: "1225 мм", range: "800 м", cap: "10", muzzleVel: "830 м/с" },
+    desc: {
+      ua: "Самозарядна снайперська гвинтівка підтримки відділення (марксманська).",
+      en: "Semi-automatic designated marksman rifle.",
+      ru: "Самозарядная снайперская винтовка поддержки отделения."
+    },
+    features: {
+      ua: ["Напівавтоматична", "Приціл ПСО-1"],
+      en: ["Semi-auto", "PSO-1 scope"],
+      ru: ["Полуавтоматическая", "Прицел ПСО-1"]
+    }
+  },
+  {
+    id: "m24", cat: "rifles", year: 1988, period: "modern", caliber: "7.62×51 мм",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "Remington M24", en: "Remington M24", ru: "Remington M24" },
+    specs: { caliber: "7.62×51 мм", weight: "5.4 кг", length: "1092 мм", range: "800 м", cap: "5", muzzleVel: "790 м/с" },
+    desc: {
+      ua: "Болтова снайперська гвинтівка на базі Remington 700 із високою точністю.",
+      en: "Bolt-action sniper rifle based on the Remington 700 action.",
+      ru: "Болтовая снайперская винтовка на базе Remington 700."
+    },
+    features: {
+      ua: ["Ковзний затвор", "Регульований приклад"],
+      en: ["Bolt-action", "Adjustable stock"],
+      ru: ["Скользящий затвор", "Регулируемый приклад"]
+    }
+  },
+  {
+    id: "barrett", cat: "rifles", year: 1989, period: "modern", caliber: "12.7×99 мм",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "Barrett M82A1", en: "Barrett M82A1", ru: "Barrett M82A1" },
+    specs: { caliber: "12.7×99 мм", weight: "13.5 кг", length: "1450 мм", range: "1800 м", cap: "10", muzzleVel: "853 м/с" },
+    desc: {
+      ua: "Великокаліберна антиматеріальна гвинтівка під набій .50 BMG.",
+      en: "Semi-automatic anti-materiel rifle chambered in .50 BMG.",
+      ru: "Крупнокалиберная антиматериальная винтовка под патрон .50 BMG."
+    },
+    features: {
+      ua: ["Антиматеріальна", "Масивний ДТК"],
+      en: ["Anti-materiel", "Heavy muzzle brake"],
+      ru: ["Антиматериальная", "Массивный ДТК"]
+    }
+  },
+  // Machine Guns (3)
+  {
+    id: "pkm", cat: "mg", year: 1969, period: "coldwar", caliber: "7.62×54 мм R",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ПКМ", en: "PKM", ru: "ПКМ" },
+    specs: { caliber: "7.62×54 мм R", weight: "7.5 кг", length: "1192 мм", range: "1000 м", cap: "100/200", muzzleVel: "825 м/с" },
+    desc: {
+      ua: "Єдиний кулемет із стрічковим живленням, відомий винятковою надійністю та малою вагою.",
+      en: "Belt-fed general-purpose machine gun known for reliability and light weight.",
+      ru: "Единый пулемёт с ленточным питанием, известный надёжностью и малым весом."
+    },
+    features: {
+      ua: ["Швидкозмінний ствол", "Стрічка 100/200"],
+      en: ["Quick-change barrel", "100/200 belt"],
+      ru: ["Быстросменный ствол", "Лента 100/200"]
+    }
+  },
+  {
+    id: "fnmag", cat: "mg", year: 1958, period: "coldwar", caliber: "7.62×51 мм",
+    country: { ua: "Бельгія", en: "Belgium", ru: "Бельгия" },
+    name: { ua: "FN MAG", en: "FN MAG", ru: "FN MAG" },
+    specs: { caliber: "7.62×51 мм", weight: "11.8 кг", length: "1260 мм", range: "1200 м", cap: "100/250", muzzleVel: "840 м/с" },
+    desc: {
+      ua: "Основний єдиний кулемет багатьох країн НАТО під набій 7.62×51 мм.",
+      en: "General-purpose machine gun used widely across NATO forces.",
+      ru: "Основной единый пулемёт многих стран НАТО под патрон 7.62×51 мм."
+    },
+    features: {
+      ua: ["Газовий регулятор", "Високий ресурс"],
+      en: ["Gas regulator", "High durability"],
+      ru: ["Газовый регулятор", "Высокий ресурс"]
+    }
+  },
+  {
+    id: "m249", cat: "mg", year: 1984, period: "modern", caliber: "5.56×45 мм",
+    country: { ua: "Бельгія / США", en: "Belgium / USA", ru: "Бельгия / США" },
+    name: { ua: "M249 SAW", en: "M249 SAW", ru: "M249 SAW" },
+    specs: { caliber: "5.56×45 мм", weight: "7.5 кг", length: "1038 мм", range: "800 м", cap: "200", muzzleVel: "915 м/с" },
+    desc: {
+      ua: "Ручний кулемет відділення, що підтримує стрічкове та магазинне живлення.",
+      en: "Squad automatic weapon accepting belts or STANAG magazines.",
+      ru: "Ручной пулемёт отделения с ленточным и магазинным питанием."
+    },
+    features: {
+      ua: ["Подвійне живлення", "Сошки у комплекті"],
+      en: ["Dual feed", "Integrated bipod"],
+      ru: ["Двойное питание", "Сошки в комплекте"]
+    }
+  },
+  // Shotguns (3)
+  {
+    id: "mossberg500", cat: "shotguns", year: 1961, period: "coldwar", caliber: "12 калібр",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "Mossberg 500", en: "Mossberg 500", ru: "Mossberg 500" },
+    specs: { caliber: "12", weight: "3.4 кг", length: "1040 мм", range: "40 м", cap: "5+1", muzzleVel: "400 м/с" },
+    desc: {
+      ua: "Помпова рушниця з алюмінієвою ствольною коробкою та верхнім запобіжником.",
+      en: "Pump-action shotgun with aluminum receiver and tang safety.",
+      ru: "Помповое ружьё с алюминиевой ствольной коробкой."
+    },
+    features: {
+      ua: ["Помпова дія", "Двосторонній запобіжник"],
+      en: ["Pump action", "Ambidextrous safety"],
+      ru: ["Помповое действие", "Удобный предохранитель"]
+    }
+  },
+  {
+    id: "rem870", cat: "shotguns", year: 1950, period: "coldwar", caliber: "12 калібр",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "Remington 870", en: "Remington 870", ru: "Remington 870" },
+    specs: { caliber: "12", weight: "3.6 кг", length: "1060 мм", range: "40 м", cap: "4+1", muzzleVel: "400 м/с" },
+    desc: {
+      ua: "Надійна сталева помпова рушниця, що широко застосовується армією та поліцією.",
+      en: "Durable steel-receiver pump shotgun widely used by military and police.",
+      ru: "Надёжное стальное помповое ружьё."
+    },
+    features: {
+      ua: ["Сталева коробка", "Проста конструкція"],
+      en: ["Steel receiver", "Simple design"],
+      ru: ["Стальная коробка", "Простая конструкция"]
+    }
+  },
+  {
+    id: "benellim4", cat: "shotguns", year: 1998, period: "modern", caliber: "12 калібр",
+    country: { ua: "Італія", en: "Italy", ru: "Италия" },
+    name: { ua: "Benelli M4", en: "Benelli M4", ru: "Benelli M4" },
+    specs: { caliber: "12", weight: "3.82 кг", length: "1010 мм", range: "50 м", cap: "7+1", muzzleVel: "405 м/с" },
+    desc: {
+      ua: "Самозарядна тактична рушниця з газовідвідною системою ARGO.",
+      en: "Semi-automatic combat shotgun using the ARGO gas system.",
+      ru: "Самозарядное тактическое ружьё с системой ARGO."
+    },
+    features: {
+      ua: ["Система ARGO", "Напівавтомат"],
+      en: ["ARGO gas system", "Semi-auto"],
+      ru: ["Система ARGO", "Полуавтомат"]
+    }
+  },
+  // Grenade Launchers (3)
+  {
+    id: "rpg7", cat: "gl", year: 1961, period: "coldwar", caliber: "40 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "РПГ-7", en: "RPG-7", ru: "РПГ-7" },
+    specs: { caliber: "40 мм", weight: "6.3 кг", length: "950 мм", range: "500 м", muzzleVel: "115–140 м/с" },
+    desc: {
+      ua: "Багаторазовий ручний протитанковий гранатомет для ураження бронетехніки та укріплень.",
+      en: "Reusable shoulder-fired anti-tank grenade launcher.",
+      ru: "Многоразовый ручной противотанковый гранатомёт."
+    },
+    features: {
+      ua: ["Надмірно живучий", "Широка номенклатура пострілів"],
+      en: ["Durable", "Multiple warhead types"],
+      ru: ["Высокая живучесть", "Разные типы выстрелов"]
+    }
+  },
+  {
+    id: "m79", cat: "gl", year: 1961, period: "coldwar", caliber: "40×46 мм",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M79", en: "M79", ru: "M79" },
+    specs: { caliber: "40×46 мм", weight: "2.93 кг", length: "731 мм", range: "350 м", muzzleVel: "76 м/с" },
+    desc: {
+      ua: "Однозарядний гранатомет із переламним стволом під гранати 40×46 мм.",
+      en: "Single-shot break-action 40×46mm grenade launcher.",
+      ru: "Однозарядный гранатомёт с переломным стволом под 40×46 мм."
+    },
+    features: {
+      ua: ["Переламний ствол", "Висока точність"],
+      en: ["Break-action", "Good accuracy"],
+      ru: ["Переломный ствол", "Хорошая точность"]
+    }
+  },
+  {
+    id: "at4", cat: "gl", year: 1987, period: "modern", caliber: "84 мм",
+    country: { ua: "Швеція", en: "Sweden", ru: "Швеция" },
+    name: { ua: "AT4", en: "AT4", ru: "AT4" },
+    specs: { caliber: "84 мм", weight: "6.7 кг", length: "1020 мм", range: "300 м", muzzleVel: "290 м/с" },
+    desc: {
+      ua: "Одноразовий безвідкатний протитанковий гранатомет для боротьби з бронетехнікою.",
+      en: "Single-shot disposable recoilless anti-tank weapon.",
+      ru: "Одноразовый безоткатный противотанковый гранатомёт."
+    },
+    features: {
+      ua: ["Одноразовий", "Готовий до пострілу"],
+      en: ["Disposable", "Ready to fire"],
+      ru: ["Одноразовый", "Готов к выстрелу"]
+    }
+  },
+  // Ammo (3)
+  {
+    id: "a545", cat: "ammo", year: 1974, period: "coldwar", caliber: "Cartridge",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "5.45×39 мм", en: "5.45×39mm", ru: "5.45×39 мм" },
+    specs: { caliber: "5.45×39 мм", weight: "10.2 г", length: "57 мм", muzzleVel: "880–900 м/с" },
+    desc: {
+      ua: "Малоімпульсний проміжний набій для автоматів сімейства АК-74.",
+      en: "Intermediate low-recoil cartridge for AK-74 rifles.",
+      ru: "Малоимпульсный промежуточный патрон для АК-74."
+    },
+    features: {
+      ua: ["Низький імпульс віддачі", "Висока швидкість кулі"],
+      en: ["Low recoil", "High muzzle velocity"],
+      ru: ["Низкий импульс", "Высокая скорость"]
+    }
+  },
+  {
+    id: "a556", cat: "ammo", year: 1980, period: "modern", caliber: "Cartridge",
+    country: { ua: "НАТО", en: "NATO", ru: "НАТО" },
+    name: { ua: "5.56×45 мм NATO", en: "5.56×45mm NATO", ru: "5.56×45 мм NATO" },
+    specs: { caliber: "5.56×45 мм", weight: "12.3 г", length: "57.4 мм", muzzleVel: "910–940 м/с" },
+    desc: {
+      ua: "Стандартний проміжний набій країн НАТО для M4, M16, Bren 2.",
+      en: "Standard NATO intermediate rifle cartridge.",
+      ru: "Стандартный промежуточный патрон стран НАТО."
+    },
+    features: {
+      ua: ["Стандарт STANAG", "Широка сумісність"],
+      en: ["STANAG standard", "Wide compatibility"],
+      ru: ["Стандарт STANAG", "Широкая совместимость"]
+    }
+  },
+  {
+    id: "a762x54", cat: "ammo", year: 1891, period: "ww2", caliber: "Cartridge",
+    country: { ua: "Рос. імперія / СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "7.62×54 мм R", en: "7.62×54mmR", ru: "7.62×54 мм R" },
+    specs: { caliber: "7.62×54 мм R", weight: "21.8 г", length: "77.16 мм", muzzleVel: "820–830 м/с" },
+    desc: {
+      ua: "Потужний гвинтівковий набій із закраїною для СВД та ПКМ.",
+      en: "Rimmed full-power cartridge used in SVD and PKM.",
+      ru: "Мощный винтовочный патрон с закраиной для СВД и ПКМ."
+    },
+    features: {
+      ua: ["Висока енергія", "Фланцева гільза"],
+      en: ["High energy", "Rimmed case"],
+      ru: ["Высокая энергия", "Фланцевая гильза"]
+    }
+  },
+  // Mines (7)
+  {
+    id: "tm62p3", cat: "mines", year: 1962, period: "coldwar", caliber: "Anti-tank",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ТМ-62П3 (з МВП-62)", en: "TM-62P3 (with MVP-62)", ru: "ТМ-62П3 (с МВП-62)" },
+    specs: {
+      type: "Протитанкова, протигусенична", weight: "8 кг", expWeight: "6.5 / 7.5 кг",
+      diameter: "310 мм", height: "85 мм", trigger: "150 кгс", body: "Поліетиленовий"
+    },
+    desc: {
+      ua: "Призначена для мінування місцевості проти танків та іншої рухомої наземної техніки. Підривник МВП-62 має мінімальний вміст металу.",
+      en: "Anti-tank, anti-track mine in a polyethylene body. The MVP-62 fuze contains minimal metal.",
+      ru: "Предназначена для минирования местности против танков и другой техники. Взрыватель МВП-62 имеет минимальное содержание металла."
+    },
+    features: {
+      ua: ["Сумісна з МВЧ-62, МВП-62, МВП-62М, МВН-72, МВН-80", "Мінімальний вміст металу"],
+      en: ["Compatible with MVCh-62, MVP-62, MVN-72/80 fuzes", "Minimal metal content"],
+      ru: ["Совместима с МВЧ-62, МВП-62, МВП-62М, МВН-72, МВН-80", "Минимальное содержание металла"]
+    }
+  },
+  {
+    id: "m19", cat: "mines", year: 1965, period: "coldwar", caliber: "Anti-tank",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M19", en: "M19", ru: "M19" },
+    specs: {
+      type: "Протитанкова, протигусенична", weight: "12.5 кг", expWeight: "9.5 кг (тротил)",
+      length: "332×332 мм", height: "75 мм", trigger: "136–227 кгс", body: "Пластмаса"
+    },
+    desc: {
+      ua: "Протигусенична пластикова міна без самоліквідатора. Має поворотну ручку S (безпечно) / A (бойове); погано виявляється металодетекторами.",
+      en: "Plastic-bodied anti-tank mine without self-destruct. Features S (safe) / A (armed) switch and low metal signature.",
+      ru: "Противогусеничная пластиковая мина без самоликвидатора. Плохо обнаруживается металлодетекторами."
+    },
+    features: {
+      ua: ["Положення S (безпечно) / A (бойове)", "Без самоліквідатора"],
+      en: ["S (safe) / A (armed) selector", "No self-destruct"],
+      ru: ["Положения S (безопасно) / A (боевое)", "Без самоликвидатора"]
+    }
+  },
+  {
+    id: "tm46", cat: "mines", year: 1946, period: "coldwar", caliber: "Anti-tank",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ТМ-46", en: "TM-46", ru: "ТМ-46" },
+    specs: {
+      type: "Протитанкова, протигусенична", weight: "8.6 кг", expWeight: "5.7 кг",
+      diameter: "305 мм", height: "108 мм", trigger: "120–400 кгс", body: "Метал"
+    },
+    desc: {
+      ua: "Металева протигусенична міна. Використовується з підривниками МВМ або МВШ-46; може встановлюватись на невилучення.",
+      en: "Metal-bodied anti-tank mine used with MVM or MVSh-46 fuzes; supports anti-handling setup.",
+      ru: "Металлическая противогусеничная мина. Используется с МВМ или МВШ-46; возможна установка на неизвлекаемость."
+    },
+    features: {
+      ua: ["Механізми детонації: МВМ та МВШ-46", "Можливість установки на невилучення"],
+      en: ["MVM & MVSh-46 fuzes", "Anti-handling option"],
+      ru: ["Взрыватели МВМ и МВШ-46", "Установка на неизвлекаемость"]
+    }
+  },
+  {
+    id: "ptm3", cat: "mines", year: 1988, period: "coldwar", caliber: "Anti-tank",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ПТМ-3 (КПТМ-3)", en: "PTM-3 (KPTM-3)", ru: "ПТМ-3 (КПТМ-3)" },
+    specs: {
+      type: "Протитанкова, кумулятивна", weight: "4.9 кг", expWeight: "1.8 кг (ТГ-40)",
+      length: "330 мм", width: "84 мм", height: "84 мм", body: "Метал"
+    },
+    desc: {
+      ua: "Кумулятивна міна дистанційного мінування. Підривник реагує на зміну магнітного поля або наїзд; час бойової роботи 16–24 год.",
+      en: "Scatterable shaped-charge anti-tank mine with magnetic/pressure fuze and 16–24 h self-destruct.",
+      ru: "Кумулятивная мина дистанционного минирования с магнитным датчиком и самоликвидацией через 16–24 ч."
+    },
+    features: {
+      ua: ["Час переведення у бойовий стан: 60 с", "Самоліквідація: 16–24 год"],
+      en: ["Arming time: 60 s", "Self-destruct: 16–24 h"],
+      ru: ["Время приведения в боевое положение: 60 с", "Самоликвидация: 16–24 ч"]
+    }
+  },
+  {
+    id: "mon50", cat: "mines", year: 1965, period: "coldwar", caliber: "Anti-personnel",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "МОН-50", en: "MON-50", ru: "МОН-50" },
+    specs: {
+      type: "Протипіхотна", weight: "2 кг", expWeight: "0.7 кг (ПВВ-5А)",
+      length: "226 мм", height: "155 мм", width: "35 мм", body: "Пластик", radius: "50–58 м"
+    },
+    desc: {
+      ua: "Спрямована протипіхотна осколкова міна. Містить 485 циліндричних або 540 кулькових осколків.",
+      en: "Directional anti-personnel fragmentation mine containing 485 cylindrical or 540 ball fragments.",
+      ru: "Направленная противопехотная осколочная мина (485 цилиндрических или 540 шариковых осколков)."
+    },
+    features: {
+      ua: ["Ширина зони ураження на 50–58 м: 45–54 м", "Керований підрив оператором"],
+      en: ["Zone width at 50–58 m: 45–54 m", "Command-detonated"],
+      ru: ["Ширина зоны поражения на 50–58 м: 45–54 м", "Управляемый подрыв"]
+    }
+  },
+  {
+    id: "m18a1", cat: "mines", year: 1960, period: "coldwar", caliber: "Anti-personnel",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M18A1 Claymore", en: "M18A1 Claymore", ru: "M18A1 Claymore" },
+    specs: {
+      type: "Протипіхотна, направленої дії", weight: "1.59 кг", expWeight: "0.68 кг (C4)",
+      length: "216×172×35 мм", body: "Пластик", radius: "50 м"
+    },
+    desc: {
+      ua: "Протипіхотний вибуховий пристрій направленої дії. Уламки вилітають з опуклої сторони корпусу.",
+      en: "Directional anti-personnel mine projecting fragments from its convex face.",
+      ru: "Противопехотное взрывное устройство направленного действия."
+    },
+    features: {
+      ua: ["Застосування у керованому/некерованому варіанті", "Заряд C4 — 0.68 кг"],
+      en: ["Command or tripwire initiation", "0.68 kg C4 charge"],
+      ru: ["Управляемый и неуправляемый варианты", "Заряд C4 — 0.68 кг"]
+    }
+  },
+  {
+    id: "mon90", cat: "mines", year: 1965, period: "coldwar", caliber: "Anti-personnel",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "МОН-90", en: "MON-90", ru: "МОН-90" },
+    specs: {
+      type: "Протипіхотна", weight: "12.1 кг", expWeight: "6.2 кг (ПВВ-4)",
+      length: "345.6 мм", height: "202 мм", width: "153 мм", body: "Пластик", radius: "90/99 м"
+    },
+    desc: {
+      ua: "Важка спрямована протипіхотна міна. Містить 2000 роликових елементів діаметром 7 мм; сектор ураження 54°.",
+      en: "Heavy directional fragmentation mine with 2,000 roller fragments across a 54° arc.",
+      ru: "Тяжёлая направленная противопехотная мина (2000 роликов 7 мм, сектор 54°)."
+    },
+    features: {
+      ua: ["2000 роликів Ø 7 мм", "Висота зони ураження до 8 м"],
+      en: ["2,000 Ø 7 mm rollers", "Vertical zone up to 8 m"],
+      ru: ["2000 роликов Ø 7 мм", "Высота зоны поражения до 8 м"]
+    }
+  }
+];
+
+// Quiz levels with concrete silhouette filenames
+const QUIZ_LEVELS = {
+  1: [
+    { cat: "pistols", answerId: "pm", img: "assets/images/quiz/silhouette_pm.png", options: ["glock17", "pm", "m1911"] },
+    { cat: "assault", answerId: "ak74", img: "assets/images/quiz/silhouette_ak74.png", options: ["m4a1", "bren2", "ak74"] },
+    { cat: "mg", answerId: "pkm", img: "assets/images/quiz/silhouette_pkm.png", options: ["fnmag", "pkm", "m249"] },
+    { cat: "gl", answerId: "rpg7", img: "assets/images/quiz/silhouette_rpg7.png", options: ["m79", "at4", "rpg7"] },
+    { cat: "mines", answerId: "mon50", img: "assets/images/quiz/silhouette_mon50.png", options: ["tm62p3", "mon50", "m18a1"] }
+  ],
+  2: [
+    { cat: "pistols", answerId: "glock17", img: "assets/images/quiz/silhouette_glock17.png", options: ["pm", "m1911", "glock17"] },
+    { cat: "smg", answerId: "mp5", img: "assets/images/quiz/silhouette_mp5.png", options: ["uzi", "mp5", "p90"] },
+    { cat: "rifles", answerId: "svd", img: "assets/images/quiz/silhouette_svd.png", options: ["m24", "barrett", "svd"] },
+    { cat: "shotguns", answerId: "benellim4", img: "assets/images/quiz/silhouette_benellim4.png", options: ["mossberg500", "benellim4", "rem870"] },
+    { cat: "gl", answerId: "m79", img: "assets/images/quiz/silhouette_m79.png", options: ["rpg7", "at4", "m79"] }
+  ]
+};
+
+// Safe localStorage helpers
+function safeGetJson(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : fallback;
+    return Array.isArray(fallback) ? (Array.isArray(parsed) ? parsed : fallback) : (parsed ?? fallback);
+  } catch (e) {
+    return fallback;
+  }
+}
+
+// State
+let lang = localStorage.getItem("arms_lang") || "ua";
+if (!I18N[lang]) lang = "ua";
+let savedIds = safeGetJson("arms_saved", []);
+let completedLevels = safeGetJson("arms_quiz_completed_levels", []);
+let activeCat = "pistols";
+let activeTab = "library";
+let activeFilters = { periods: [], calibers: [], countries: [] };
+let quizScreen = "menu"; // menu | levels | rules | play | results
+let activeQuizLevel = 1;
+let quizIdx = 0;
+let quizResults = [];
+let quizTimer = null;
+let quizTimeLeft = 10;
+
+const t = () => I18N[lang];
+const locCaliber = (c) => (t().calMap && t().calMap[c]) ? t().calMap[c] : c;
+const isSaved = (id) => savedIds.includes(id);
+
+function toggleSave(id, e) {
+  if (e) e.stopPropagation();
+  if (isSaved(id)) savedIds = savedIds.filter(x => x !== id);
+  else savedIds.push(id);
+  try { localStorage.setItem("arms_saved", JSON.stringify(savedIds)); } catch (err) {}
+  renderCurrentView();
+}
+
+function fallbackSvg(cat) {
+  if (cat === "mines") {
+    return `<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="10" width="40" height="22" rx="4"/><path d="M18 32v4M46 32v4M26 10V6h12v4"/></svg>`;
+  }
+  if (cat === "ammo") {
+    return `<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 34V16l6-10 6 10v18z"/><line x1="26" y1="22" x2="38" y2="22"/></svg>`;
+  }
+  return `<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18h40l8 4-2 4h-12l-3 9h-6l2-9H18l-2 5H10l2-7H6z"/></svg>`;
+}
+
+function weaponCardHtml(w) {
+  const saved = isSaved(w.id);
+  return `
+    <div class="card" onclick="openDossier('${w.id}')">
+      <div class="card-thumb">
+        <img src="assets/images/${w.id}.png" alt="${w.name[lang]}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <span style="display:none">${fallbackSvg(w.cat)}</span>
+      </div>
+      <div class="card-body">
+        <div class="card-name">${w.name[lang]}</div>
+        <div class="badges">
+          <span class="badge accent">${locCaliber(w.caliber)}</span>
+          <span class="badge">${w.country[lang]}</span>
+          <span class="badge">${w.year}${t().yr ? " " + t().yr : ""}</span>
+        </div>
+      </div>
+      <button class="save-icon-btn ${saved ? "saved" : ""}" onclick="toggleSave('${w.id}', event)" aria-label="Save">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="${saved ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4-7 4V4a1 1 0 0 1 1-1z"/></svg>
+      </button>
+    </div>`;
+}
+
+function renderHeaderAndNav() {
+  document.documentElement.lang = lang === "ua" ? "uk" : lang;
+  document.getElementById("hdr-title").textContent = t().appTitle;
+  document.getElementById("lang-code").textContent = lang.toUpperCase();
+  document.querySelectorAll(".lang-opt").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+  document.getElementById("nav-library").textContent = t().nav.library;
+  document.getElementById("nav-search").textContent = t().nav.search;
+  document.getElementById("nav-saved").textContent = t().nav.saved;
+  document.getElementById("nav-quiz").textContent = t().nav.quiz;
+  document.getElementById("lbl-filter").textContent = t().filter;
+  document.getElementById("search-input").placeholder = t().searchPh;
+  document.getElementById("saved-title").textContent = t().nav.saved;
+  document.getElementById("flt-title").textContent = t().filter;
+  document.getElementById("flt-apply").textContent = t().apply;
+  document.getElementById("flt-reset").textContent = t().reset;
+  document.getElementById("info-title").textContent = t().info.title;
+  document.getElementById("info-ver-lbl").textContent = t().info.ver;
+  document.getElementById("info-tech-lbl").textContent = t().info.tech;
+  document.getElementById("info-tech-val").textContent = t().info.techVal;
+  document.getElementById("info-mail-lbl").textContent = t().info.mail;
+  document.getElementById("info-mail-val").textContent = t().info.mailVal;
+}
+
+function renderLibrary() {
+  const strip = document.getElementById("cat-strip");
+  strip.innerHTML = CATS_ORDER.map(c =>
+    `<button class="cat-chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${t().cats[c]}</button>`
+  ).join("");
+  let items = WEAPONS_DB.filter(w => w.cat === activeCat);
+  if (activeFilters.periods.length) items = items.filter(w => activeFilters.periods.includes(w.period));
+  if (activeFilters.calibers.length) items = items.filter(w => activeFilters.calibers.includes(w.caliber));
+  if (activeFilters.countries.length) items = items.filter(w => activeFilters.countries.includes(w.country.en));
+  const loc = lang === "ua" ? "uk" : lang;
+  items.sort((a, b) => a.name[lang].localeCompare(b.name[lang], loc, { numeric: true, sensitivity: "base" }));
+  document.getElementById("lib-cat-title").textContent = t().cats[activeCat];
+  document.getElementById("lib-count").textContent = `${t().found}: ${items.length}`;
+  document.getElementById("lib-cards").innerHTML = items.length
+    ? items.map(weaponCardHtml).join("")
+    : `<div class="empty">${t().searchEmpty}</div>`;
+}
+
+function renderSearch() {
+  const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+  const items = WEAPONS_DB.filter(w => {
+    if (!q) return true;
+    const blob = [w.name.ua, w.name.en, w.name.ru, w.country.ua, w.country.en, w.country.ru, w.caliber, locCaliber(w.caliber), w.year].join(" ").toLowerCase();
+    return blob.includes(q);
+  });
+  document.getElementById("search-count").textContent = `${t().found}: ${items.length}`;
+  document.getElementById("search-cards").innerHTML = items.length
+    ? items.map(weaponCardHtml).join("")
+    : `<div class="empty">${t().searchEmpty}</div>`;
+}
+
+function renderSaved() {
+  const items = WEAPONS_DB.filter(w => savedIds.includes(w.id));
+  document.getElementById("saved-title").textContent = t().nav.saved;
+  document.getElementById("saved-count").textContent = `${items.length}`;
+  document.getElementById("saved-cards").innerHTML = items.length
+    ? items.map(weaponCardHtml).join("")
+    : `<div class="empty">${t().savedEmpty}</div>`;
+}
+
+function stopQuizTimer() {
+  if (quizTimer) { clearInterval(quizTimer); quizTimer = null; }
+}
+
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function renderQuiz() {
+  const root = document.getElementById("quiz-root");
+  const qt = t().quiz;
+  if (quizScreen === "menu") {
+    stopQuizTimer();
+    root.innerHTML = `
+      <div class="quiz-banner">
+        <span class="badge accent">${qt.badge}</span>
+        <h2>${qt.title}</h2>
+        <p>${qt.subtitle}</p>
+      </div>
+      <button class="quiz-mode" onclick="quizScreen='levels';renderQuiz();">
+        <div class="quiz-mode-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+          </svg>
+        </div>
+        <div class="quiz-mode-body">
+          <div class="quiz-mode-title">${qt.modeSil}</div>
+          <div class="quiz-mode-desc">${qt.modeSilDesc}</div>
+        </div>
+        <span class="badge accent">${qt.open}</span>
+      </button>
+      <button class="quiz-mode disabled" disabled>
+        <div class="quiz-mode-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/>
+          </svg>
+        </div>
+        <div class="quiz-mode-body">
+          <div class="quiz-mode-title">${qt.modeTth}</div>
+          <div class="quiz-mode-desc">${qt.modeTthDesc}</div>
+        </div>
+        <span class="badge">${qt.soon}</span>
+      </button>
+      <button class="quiz-mode disabled" disabled>
+        <div class="quiz-mode-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/>
+          </svg>
+        </div>
+        <div class="quiz-mode-body">
+          <div class="quiz-mode-title">${qt.modeHist}</div>
+          <div class="quiz-mode-desc">${qt.modeHistDesc}</div>
+        </div>
+        <span class="badge">${qt.soon}</span>
+      </button>`;
+    return;
+  }
+  if (quizScreen === "levels") {
+    stopQuizTimer();
+    let grid = "";
+    for (let i = 1; i <= 10; i++) {
+      const done = completedLevels.includes(i);
+      const isUnlocked = i === 1 || (i === 2 && completedLevels.includes(1));
+      const cls = done ? "done" : (isUnlocked ? "open" : "locked");
+      const badge = done ? qt.done : (isUnlocked ? qt.open : (i === 2 ? qt.lockedLvl2 : qt.soon));
+      const checkIcon = done
+        ? `<span class="lvl-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`
+        : "";
+      grid += `<button class="lvl-card ${cls}" ${isUnlocked ? `onclick="openQuizLevel(${i})"` : "disabled"}>
+        ${checkIcon}
+        <div class="lvl-num">${i}</div>
+        <span class="lvl-badge">${badge}</span>
+      </button>`;
+    }
+    root.innerHTML = `
+      <div class="quiz-top">
+        <button class="back-btn" onclick="quizScreen='menu';renderQuiz();">← ${qt.back}</button>
+        <div class="section-title">${qt.pickLevel}</div>
+      </div>
+      <div class="levels-grid">${grid}</div>`;
+    return;
+  }
+  if (quizScreen === "rules") {
+    stopQuizTimer();
+    const questions = QUIZ_LEVELS[activeQuizLevel] || QUIZ_LEVELS[1];
+    const best = localStorage.getItem(`arms_quiz_lvl${activeQuizLevel}_best`) || "0";
+    root.innerHTML = `
+      <div class="quiz-top">
+        <button class="back-btn" onclick="quizScreen='levels';renderQuiz();">← ${qt.back}</button>
+        <div class="section-title">${qt.level} ${activeQuizLevel}</div>
+      </div>
+      <div class="quiz-banner">
+        <h2>${qt.rulesTitle} ${activeQuizLevel}</h2>
+        <ul class="dossier-ul">${qt.rules.map(r => `<li>${r}</li>`).join("")}</ul>
+        <div style="margin-top:12px;color:var(--accent);font-weight:700;">${qt.best}: ${best} / ${questions.length}</div>
+      </div>
+      <button class="primary-btn" onclick="startQuizPlay()">${qt.start}</button>`;
+    return;
+  }
+  if (quizScreen === "play") {
+    const questions = QUIZ_LEVELS[activeQuizLevel] || QUIZ_LEVELS[1];
+    const q = questions[quizIdx];
+    const shuffledOptions = shuffleArray(q.options);
+    const optsHtml = shuffledOptions.map(id => {
+      const w = WEAPONS_DB.find(x => x.id === id);
+      return `<button class="quiz-opt" data-id="${id}" onclick="answerQuiz('${id}')">${w.name[lang]}</button>`;
+    }).join("");
+    root.innerHTML = `
+      <div class="quiz-top">
+        <button class="back-btn" onclick="stopQuizTimer();quizScreen='levels';renderQuiz();">← ${qt.back}</button>
+        <div style="font-weight:800;">${qt.qOf} ${quizIdx + 1} / ${questions.length}</div>
+        <div id="quiz-sec" style="color:var(--accent);font-weight:800;">10${qt.sec}</div>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+      <div class="quiz-img-box">
+        <img src="${q.img}" alt="silhouette" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+        <span style="display:none;color:var(--muted);transform:scale(1.6)">${fallbackSvg(q.cat)}</span>
+        <span style="position:absolute;bottom:6px;font-size:11px;color:var(--muted);opacity:0.7;">${q.img}</span>
+      </div>
+      <div id="quiz-opts">${optsHtml}</div>`;
+    return;
+  }
+  if (quizScreen === "results") {
+    stopQuizTimer();
+    const questions = QUIZ_LEVELS[activeQuizLevel] || QUIZ_LEVELS[1];
+    if (!completedLevels.includes(activeQuizLevel)) {
+      completedLevels.push(activeQuizLevel);
+      try { localStorage.setItem("arms_quiz_completed_levels", JSON.stringify(completedLevels)); } catch (err) {}
+    }
+    const score = quizResults.filter(r => r.status === "ok").length;
+    const bestKey = `arms_quiz_lvl${activeQuizLevel}_best`;
+    const prev = parseInt(localStorage.getItem(bestKey) || "0", 10);
+    if (score > prev) {
+      try { localStorage.setItem(bestKey, String(score)); } catch (err) {}
+    }
+    const rows = quizResults.map((r, i) => {
+      const w = WEAPONS_DB.find(x => x.id === r.answerId);
+      const st = r.status === "ok" ? `<span class="res-ok">${qt.statusOk}</span>`
+        : r.status === "timeout" ? `<span class="res-bad">${qt.statusTime}</span>`
+        : `<span class="res-bad">${qt.statusErr}</span>`;
+      return `<div class="res-item"><span>${i + 1}. ${w.name[lang]}</span>${st}</div>`;
+    }).join("");
+    root.innerHTML = `
+      <div class="quiz-banner" style="text-align:center;">
+        <h2>${qt.results}</h2>
+        <div style="font-size:36px;font-weight:800;color:var(--accent);margin:6px 0;">${score} / ${questions.length}</div>
+        <p>${qt.best}: ${Math.max(score, prev)} / ${questions.length}</p>
+      </div>
+      ${rows}
+      <button class="primary-btn" onclick="startQuizPlay()">${qt.retry}</button>
+      <button class="secondary-btn" onclick="quizScreen='levels';renderQuiz();">${qt.toLevels}</button>`;
+  }
+}
+
+function openQuizLevel(lvl) {
+  activeQuizLevel = lvl;
+  quizScreen = "rules";
+  renderQuiz();
+}
+
+function startQuizPlay() {
+  stopQuizTimer();
+  quizIdx = 0;
+  quizResults = [];
+  quizScreen = "play";
+  renderQuiz();
+  startQuestionTimer();
+}
+
+function startQuestionTimer() {
+  stopQuizTimer();
+  quizTimeLeft = 10;
+  quizTimer = setInterval(() => {
+    quizTimeLeft -= 0.1;
+    const secEl = document.getElementById("quiz-sec");
+    const fill = document.getElementById("timer-fill");
+    if (secEl) secEl.textContent = `${Math.max(0, Math.ceil(quizTimeLeft))}${t().quiz.sec}`;
+    if (fill) fill.style.width = `${Math.max(0, (quizTimeLeft / 10) * 100)}%`;
+    if (quizTimeLeft <= 0) {
+      stopQuizTimer();
+      answerQuiz(null);
+    }
+  }, 100);
+}
+
+function answerQuiz(chosenId) {
+  stopQuizTimer();
+  const questions = QUIZ_LEVELS[activeQuizLevel] || QUIZ_LEVELS[1];
+  const q = questions[quizIdx];
+  const btns = document.querySelectorAll(".quiz-opt");
+  btns.forEach(b => {
+    b.disabled = true;
+    if (b.dataset.id === q.answerId) b.classList.add("correct");
+    else if (b.dataset.id === chosenId) b.classList.add("wrong");
+  });
+  const status = chosenId === null ? "timeout" : (chosenId === q.answerId ? "ok" : "err");
+  quizResults.push({ answerId: q.answerId, status });
+  setTimeout(() => {
+    if (activeTab !== "quiz" || quizScreen !== "play") return;
+    if (quizIdx + 1 < questions.length) {
+      quizIdx++;
+      renderQuiz();
+      startQuestionTimer();
+    } else {
+      quizScreen = "results";
+      renderQuiz();
+    }
+  }, 850);
+}
+
+function setCat(c) {
+  activeCat = c;
+  renderLibrary();
+}
+
+function renderCurrentView() {
+  renderHeaderAndNav();
+  renderLibrary();
+  renderSearch();
+  renderSaved();
+  renderQuiz();
+}
+
+function openDossier(id) {
+  const w = WEAPONS_DB.find(x => x.id === id);
+  if (!w) return;
+  document.getElementById("dos-title").textContent = w.name[lang];
+  const sp = t().specs;
+  const specRows = Object.entries(w.specs).map(([k, v]) =>
+    `<div class="spec-box"><div class="spec-lbl">${sp[k] || k}</div><div class="spec-val">${v}</div></div>`
+  ).join("");
+  const saved = isSaved(w.id);
+  document.getElementById("dos-content").innerHTML = `
+    <div class="dossier-img">
+      <img src="assets/images/${w.id}.png" alt="${w.name[lang]}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+      <span style="display:none;color:var(--muted);transform:scale(1.4)">${fallbackSvg(w.cat)}</span>
+      <span class="img-path">assets/images/${w.id}.png</span>
+    </div>
+    <div class="badges" style="margin-bottom:8px;">
+      <span class="badge accent">${locCaliber(w.caliber)}</span>
+      <span class="badge">${w.country[lang]}</span>
+      <span class="badge">${t().periods[w.period]}</span>
+      <span class="badge">${w.year}${t().yr ? " " + t().yr : ""}</span>
+    </div>
+    <div class="specs-grid">${specRows}</div>
+    <div class="dossier-h">${t().history}</div>
+    <p class="dossier-p">${w.desc[lang]}</p>
+    <div class="dossier-h">${t().features}</div>
+    <ul class="dossier-ul">${w.features[lang].map(f => `<li>${f}</li>`).join("")}</ul>
+    <button class="primary-btn" onclick="toggleSave('${w.id}');openDossier('${w.id}');">${saved ? t().savedItem : t().saveItem}</button>`;
+  document.getElementById("dossier-modal").classList.add("open");
+}
+
+function openFilterModal() {
+  const periods = ["ww2", "coldwar", "modern"];
+  const uniqueCalibers = [...new Set(WEAPONS_DB.map(w => w.caliber))];
+  const uniqueCountries = [...new Map(WEAPONS_DB.map(w => [w.country.en, w.country[lang]])).entries()];
+
+  document.getElementById("flt-content").innerHTML = `
+    <div class="filter-group">
+      <div class="filter-group-title">${t().period}</div>
+      ${periods.map(p => `
+        <label class="chk-row">
+          <input type="checkbox" data-group="periods" value="${p}" ${activeFilters.periods.includes(p) ? "checked" : ""} />
+          <span>${t().periods[p]}</span>
+        </label>`).join("")}
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-title">${t().caliber}</div>
+      ${uniqueCalibers.map(c => `
+        <label class="chk-row">
+          <input type="checkbox" data-group="calibers" value="${c}" ${activeFilters.calibers.includes(c) ? "checked" : ""} />
+          <span>${locCaliber(c)}</span>
+        </label>`).join("")}
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-title">${t().country}</div>
+      ${uniqueCountries.map(([enKey, locLabel]) => `
+        <label class="chk-row">
+          <input type="checkbox" data-group="countries" value="${enKey}" ${activeFilters.countries.includes(enKey) ? "checked" : ""} />
+          <span>${locLabel}</span>
+        </label>`).join("")}
+    </div>`;
+  document.getElementById("filter-modal").classList.add("open");
+}
+
+// Events
+document.querySelectorAll(".nav-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    stopQuizTimer();
+    activeTab = btn.dataset.tab;
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b === btn));
+    document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === `view-${activeTab}`));
+    if (activeTab === "saved") renderSaved();
+    if (activeTab === "search") renderSearch();
+    if (activeTab === "library") renderLibrary();
+    if (activeTab === "quiz") renderQuiz();
+  });
+});
+
+document.getElementById("lang-btn").addEventListener("click", (e) => {
+  e.stopPropagation();
+  document.getElementById("lang-menu").classList.toggle("open");
+});
+document.querySelectorAll(".lang-opt").forEach(opt => {
+  opt.addEventListener("click", () => {
+    lang = opt.dataset.lang;
+    try { localStorage.setItem("arms_lang", lang); } catch (err) {}
+    document.getElementById("lang-menu").classList.remove("open");
+    renderCurrentView();
+  });
+});
+document.addEventListener("click", () => document.getElementById("lang-menu").classList.remove("open"));
+
+document.getElementById("search-input").addEventListener("input", renderSearch);
+document.getElementById("open-filter-btn").addEventListener("click", openFilterModal);
+document.getElementById("flt-apply").addEventListener("click", () => {
+  activeFilters.periods = [...document.querySelectorAll('#flt-content input[data-group="periods"]:checked')].map(i => i.value);
+  activeFilters.calibers = [...document.querySelectorAll('#flt-content input[data-group="calibers"]:checked')].map(i => i.value);
+  activeFilters.countries = [...document.querySelectorAll('#flt-content input[data-group="countries"]:checked')].map(i => i.value);
+  document.getElementById("filter-modal").classList.remove("open");
+  renderLibrary();
+});
+document.getElementById("flt-reset").addEventListener("click", () => {
+  activeFilters = { periods: [], calibers: [], countries: [] };
+  document.getElementById("filter-modal").classList.remove("open");
+  renderLibrary();
+});
+
+document.getElementById("info-btn").addEventListener("click", () => document.getElementById("info-modal").classList.add("open"));
+["dos", "flt", "info"].forEach(p => {
+  document.getElementById(`${p}-close`).addEventListener("click", () => {
+    document.getElementById(`${p === "dos" ? "dossier" : p === "flt" ? "filter" : "info"}-modal`).classList.remove("open");
+  });
+});
+document.querySelectorAll(".backdrop").forEach(bd => {
+  bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
+});
+
+document.addEventListener("DOMContentLoaded", renderCurrentView);
+renderCurrentView();
+</script>
+</body>
+</html>
