@@ -67,7 +67,7 @@ jobs:
           fi
       - name: Build debug APK
         run: |
-          python3 -c 'from pathlib import Path; p=Path("android/app/src/main/java/ua/encyclopedia/weapons/MainActivity.java"); s=p.read_text(); p.write_text(s.replace("super.onCreate(savedInstanceState);", "super.onCreate(savedInstanceState);\n    getWindow().getDecorView().setSystemUiVisibility(0x1706);"))'
+          python3 -c 'from pathlib import Path; p=next(Path("android/app/src/main/java").rglob("MainActivity.java"),None); s=p.read_text() if p else ""; t="    @Override public void onWindowFocusChanged(boolean hasFocus){super.onWindowFocusChanged(hasFocus);if(hasFocus)getWindow().getDecorView().setSystemUiVisibility(0x1706);}\n}"; p and "onWindowFocusChanged" not in s and p.write_text(s.rsplit("}",1)[0]+t)'
           cd android
           chmod +x gradlew
           ./gradlew assembleDebug
