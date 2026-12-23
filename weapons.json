@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pm",
+    "name": "ПМ (Макаров)",
+    "category": "Пистолеты",
+    "caliber": "9x18 мм ПМ",
+    "muzzleVelocity": "315 м/с",
+    "isPro": false
+  },
+  {
+    "id": "glock-17",
+    "name": "Glock 17",
+    "category": "Пистолеты",
+    "caliber": "9x19 мм Parabellum",
+    "muzzleVelocity": "375 м/с",
+    "isPro": false
+  },
+  {
+    "id": "svd",
+    "name": "СВД",
+    "category": "Снайперские винтовки",
+    "caliber": "7.62x54 мм R",
+    "muzzleVelocity": "830 м/с",
+    "isPro": true
+  }
+]
