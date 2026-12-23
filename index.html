@@ -11,32 +11,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
-    html, body, #app, #root, .app, .container, .wrapper {
-    width: 100% !important;
-    max-width: 100% !important;
-    margin-left: 0 !important;
-    margin-right: 0 !important;
-    box-sizing: border-box !important;
-  }
-
-  nav, [class*="nav"], [class*="bottom"], [class*="tabbar"], [class*="footer"] {
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    transform: none !important;
-  }
-
-  body > div:last-child, body > nav, body > footer, [class*="bottom-nav"], [class*="tab-bar"] {
-    position: fixed !important;
-    left: 0 !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    width: 100vw !important;
-    max-width: 100vw !important;
-    margin: 0 !important;
-    transform: none !important;
-  }
     :root {
       --bg: #171610;
       --header-bg: #353224;
@@ -63,7 +37,7 @@
 
     .app {
       display: flex; flex-direction: column;
-      height: 100dvh; max-width: 600px; margin: 0 auto;
+      height: 100dvh; width: 100%; max-width: 600px; margin: 0 auto;
       background: var(--bg); position: relative;
     }
 
@@ -126,7 +100,7 @@
     /* Main scroll area */
     .main {
       flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
-      padding: 12px 12px calc(16px + 68px + var(--safe-bottom));
+      padding: 12px 12px calc(16px + 72px + var(--safe-bottom));
     }
     .view { display: none; }
     .view.active { display: block; }
@@ -198,6 +172,41 @@
       border-color: var(--accent); background: var(--accent-soft); color: var(--accent);
     }
 
+    /* Knowledge Base list */
+    .kb-list { display: flex; flex-direction: column; gap: 10px; }
+    .kb-item {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden;
+    }
+    .kb-item.open { border-color: var(--accent); }
+    .kb-head {
+      width: 100%; background: none; border: none; color: var(--text);
+      font-family: inherit; text-align: left; padding: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      cursor: pointer;
+    }
+    .kb-title { font-size: 19px; font-weight: 800; line-height: 1.15; margin: 0 0 4px; }
+    .kb-summary { font-size: 14px; color: var(--muted); line-height: 1.35; }
+    .kb-chevron {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: #171610; border: 1px solid var(--border);
+      color: var(--accent); display: flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800; flex-shrink: 0;
+      transition: transform 0.18s ease;
+    }
+    .kb-item.open .kb-chevron { transform: rotate(180deg); }
+    .kb-body {
+      display: none; padding: 0 14px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .kb-item.open .kb-body { display: block; }
+    .kb-sec { margin-top: 10px; }
+    .kb-sec-h {
+      font-size: 14px; font-weight: 800; color: var(--accent);
+      text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 3px;
+    }
+    .kb-sec-p { font-size: 15px; line-height: 1.45; color: var(--text); margin: 0; }
+
     /* Search */
     .search-box {
       width: 100%; background: var(--surface); border: 1px solid var(--border);
@@ -218,19 +227,23 @@
       position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
       width: 100%; max-width: 600px;
       background: var(--header-bg); border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px calc(6px + var(--safe-bottom)); z-index: 30;
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 2px calc(6px + var(--safe-bottom)); z-index: 30;
     }
     .nav-btn {
       background: none; border: none; color: var(--muted);
       font-family: inherit; font-size: 11px; font-weight: 700;
-      text-transform: uppercase; letter-spacing: 0.03em;
+      text-transform: uppercase; letter-spacing: 0.02em;
       display: flex; flex-direction: column; align-items: center; gap: 3px;
-      padding: 6px 2px; cursor: pointer; position: relative;
+      padding: 6px 2px; cursor: pointer; position: relative; min-width: 0;
     }
+    .nav-btn span {
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+    }
+    .nav-btn svg { flex-shrink: 0; }
     .nav-btn.active { color: var(--accent); }
     .nav-btn.active::before {
-      content: ""; position: absolute; top: -6px; width: 32px; height: 3px;
+      content: ""; position: absolute; top: -6px; width: 28px; height: 3px;
       background: var(--accent); border-radius: 0 0 3px 3px;
     }
 
@@ -463,13 +476,19 @@
       <div class="cards" id="saved-cards"></div>
     </section>
 
+    <!-- Knowledge Base -->
+    <section class="view" id="view-knowledge">
+      <div class="section-head">
+        <h2 class="section-title" id="knowledge-title"></h2>
+        <div class="section-sub" id="knowledge-count"></div>
+      </div>
+      <div class="kb-list" id="knowledge-root"></div>
+    </section>
+
     <!-- Quiz -->
     <section class="view" id="view-quiz">
       <div id="quiz-root"></div>
     </section>
-    <section class="view" id="view-knowledge">
-  <div id="knowledge-root"></div>
-</section>
   </main>
 
   <!-- Bottom Nav -->
@@ -487,12 +506,12 @@
       <span id="nav-saved"></span>
     </button>
     <button class="nav-btn" data-tab="knowledge">
- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-</svg>
-  <span id="nav-knowledge">База знань</span>
-</button>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      </svg>
+      <span id="nav-knowledge"></span>
+    </button>
     <button class="nav-btn" data-tab="quiz">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.8 2.1c-.9.5-1.3 1-1.3 2"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
       <span id="nav-quiz"></span>
@@ -550,7 +569,7 @@
 const I18N = {
   ua: {
     appTitle: "ЕНЦИКЛОПЕДІЯ ОЗБРОЄНЬ",
-    nav: { library: "Бібліотека", search: "Пошук", saved: "Збережені", quiz: "Вікторина" },
+    nav: { library: "Бібліотека", search: "Пошук", saved: "Збережені", knowledge: "База знань", quiz: "Вікторина" },
     found: "Знайдено", filter: "Фільтр", apply: "Застосувати", reset: "Скинути",
     searchPh: "Пошук за назвою, калібром, країною...",
     savedEmpty: "Немає збережених зразків. Натисніть закладку на картці.",
@@ -613,7 +632,7 @@ const I18N = {
   },
   en: {
     appTitle: "WEAPONS ENCYCLOPEDIA",
-    nav: { library: "Library", search: "Search", saved: "Saved", quiz: "Quiz" },
+    nav: { library: "Library", search: "Search", saved: "Saved", knowledge: "Knowledge Base", quiz: "Quiz" },
     found: "Found", filter: "Filter", apply: "Apply", reset: "Reset",
     searchPh: "Search by name, caliber, country...",
     savedEmpty: "No saved items yet. Tap the bookmark icon on any card.",
@@ -676,7 +695,7 @@ const I18N = {
   },
   ru: {
     appTitle: "ЭНЦИКЛОПЕДИЯ ВООРУЖЕНИЙ",
-    nav: { library: "Библиотека", search: "Поиск", saved: "Сохранённые", quiz: "Викторина" },
+    nav: { library: "Библиотека", search: "Поиск", saved: "Сохранённые", knowledge: "База знаний", quiz: "Викторина" },
     found: "Найдено", filter: "Фильтр", apply: "Применить", reset: "Сбросить",
     searchPh: "Поиск по названию, калибру, стране...",
     savedEmpty: "Нет сохранённых образцов. Нажмите закладку на карточке.",
@@ -739,10 +758,52 @@ const I18N = {
   }
 };
 
+const KNOWLEDGE_ARTICLES = [
+  {
+    id: "ballistics-intro",
+    category: { ua: "Балістика", en: "Ballistics", ru: "Баллистика" },
+    title: {
+      ua: "Що таке балістика?",
+      en: "What is Ballistics?",
+      ru: "Что такое баллистика?"
+    },
+    summary: {
+      ua: "Наука про рух і взаємодію снарядів: від каналу ствола до контакту з ціллю.",
+      en: "The science of projectile motion and interaction: from bore to target impact.",
+      ru: "Наука о движении и взаимодействии снарядов: от канала ствола до контакта с целью."
+    },
+    sections: {
+      ua: [
+        { heading: "Визначення", body: "Балістика — це наука, яка вивчає рух і зіткнення снарядів (куль, бомб, ракет та інших тіл) під дією різних сил у просторі. Базується на фізиці, математиці, хімії та інженерії для моделювання й прогнозування траєкторії та взаємодії з об’єктами." },
+        { heading: "Внутрішня балістика", body: "Вивчає процеси руху снаряда всередині каналу зброї під час пострілу, включаючи вибух пороху та прискорення снаряда." },
+        { heading: "Проміжна балістика", body: "Вивчає перехідний етап, коли снаряд залишає канал ствола: порохові гази ще продовжують впливати на нього, і починається взаємодія з навколишнім повітрям." },
+        { heading: "Зовнішня балістика", body: "Вивчає рух снаряда в повітрі після вильоту зі ствола і до моменту його зіткнення з ціллю." },
+        { heading: "Термінальна балістика", body: "Вивчає поведінку снаряда в момент контакту з ціллю та наслідки цього зіткнення." },
+        { heading: "Інші види балістики", body: "Також розрізняють раневу, експериментальну та кримінальну балістику." }
+      ],
+      en: [
+        { heading: "Definition", body: "Ballistics is the science that studies the motion and impact of projectiles (bullets, bombs, rockets, and other bodies) under various forces in space. It relies on physics, mathematics, chemistry, and engineering to model and predict trajectories and target interactions." },
+        { heading: "Internal Ballistics", body: "Studies projectile motion inside the barrel during firing, including propellant combustion and acceleration." },
+        { heading: "Intermediate Ballistics", body: "Studies the transitional phase as the projectile exits the bore, while propellant gases still act on it and airflow interaction begins." },
+        { heading: "External Ballistics", body: "Studies the projectile's flight in air from muzzle exit until target impact." },
+        { heading: "Terminal Ballistics", body: "Studies projectile behavior upon hitting a target and the effects of that impact." },
+        { heading: "Other Branches", body: "Also includes wound (forensic/medical), experimental, and forensic ballistics." }
+      ],
+      ru: [
+        { heading: "Определение", body: "Баллистика — наука, изучающая движение и столкновение снарядов (пуль, бомб, ракет и других тел) под действием различных сил в пространстве. Опирается на физику, математику, химию и инженерию для моделирования траектории и взаимодействия с целями." },
+        { heading: "Внутренняя баллистика", body: "Изучает процессы движения снаряда внутри канала ствола при выстреле, включая горение пороха и разгон снаряда." },
+        { heading: "Промежуточная баллистика", body: "Изучает переходный этап выхода снаряда из канала ствола, когда пороховые газы ещё воздействуют на него и начинается взаимодействие с воздухом." },
+        { heading: "Внешняя баллистика", body: "Изучает полёт снаряда в воздухе после вылета из ствола до момента столкновения с целью." },
+        { heading: "Терминальная баллистика", body: "Изучает поведение снаряда в момент контакта с целью и последствия этого столкновения." },
+        { heading: "Другие виды баллистики", body: "Также выделяют раневую, экспериментальную и криминалистическую баллистику." }
+      ]
+    }
+  }
+];
+
 const CATS_ORDER = ["pistols", "smg", "assault", "rifles", "mg", "shotguns", "gl", "ammo", "mines"];
 
 const WEAPONS_DB = [
-  // Pistols (5)
   {
     id: "pm", cat: "pistols", year: 1951, period: "coldwar", caliber: "9×18 мм",
     country: { ua: "СРСР", en: "USSR", ru: "СССР" },
@@ -823,7 +884,6 @@ const WEAPONS_DB = [
       ru: ["Полимерная рамка", "Малый вес", "Сменные накладки рукоятки"]
     }
   },
-  // SMG (3)
   {
     id: "mp5", cat: "smg", year: 1966, period: "coldwar", caliber: "9×19 мм",
     country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
@@ -872,7 +932,6 @@ const WEAPONS_DB = [
       ru: ["Схема булл-пап", "Магазин на 50 патронов"]
     }
   },
-  // Assault (3)
   {
     id: "ak74", cat: "assault", year: 1974, period: "coldwar", caliber: "5.45×39 мм",
     country: { ua: "СРСР", en: "USSR", ru: "СССР" },
@@ -921,7 +980,6 @@ const WEAPONS_DB = [
       ru: ["Двустороннее управление", "Складной приклад"]
     }
   },
-  // Rifles (3)
   {
     id: "svd", cat: "rifles", year: 1963, period: "coldwar", caliber: "7.62×54 мм R",
     country: { ua: "СРСР", en: "USSR", ru: "СССР" },
@@ -970,7 +1028,6 @@ const WEAPONS_DB = [
       ru: ["Антиматериальная", "Массивный ДТК"]
     }
   },
-  // Machine Guns (3)
   {
     id: "pkm", cat: "mg", year: 1969, period: "coldwar", caliber: "7.62×54 мм R",
     country: { ua: "СРСР", en: "USSR", ru: "СССР" },
@@ -1019,7 +1076,6 @@ const WEAPONS_DB = [
       ru: ["Двойное питание", "Сошки в комплекте"]
     }
   },
-  // Shotguns (3)
   {
     id: "mossberg500", cat: "shotguns", year: 1961, period: "coldwar", caliber: "12 калібр",
     country: { ua: "США", en: "USA", ru: "США" },
@@ -1068,7 +1124,6 @@ const WEAPONS_DB = [
       ru: ["Система ARGO", "Полуавтомат"]
     }
   },
-  // Grenade Launchers (3)
   {
     id: "rpg7", cat: "gl", year: 1961, period: "coldwar", caliber: "40 мм",
     country: { ua: "СРСР", en: "USSR", ru: "СССР" },
@@ -1117,7 +1172,6 @@ const WEAPONS_DB = [
       ru: ["Одноразовый", "Готов к выстрелу"]
     }
   },
-  // Ammo (3)
   {
     id: "a545", cat: "ammo", year: 1974, period: "coldwar", caliber: "Cartridge",
     country: { ua: "СРСР", en: "USSR", ru: "СССР" },
@@ -1166,7 +1220,6 @@ const WEAPONS_DB = [
       ru: ["Высокая энергия", "Фланцевая гильза"]
     }
   },
-  // Mines (7)
   {
     id: "tm62p3", cat: "mines", year: 1962, period: "coldwar", caliber: "Anti-tank",
     country: { ua: "СРСР", en: "USSR", ru: "СССР" },
@@ -1302,7 +1355,6 @@ const WEAPONS_DB = [
   }
 ];
 
-// Quiz levels with concrete silhouette filenames
 const QUIZ_LEVELS = {
   1: [
     { cat: "pistols", answerId: "pm", img: "assets/images/quiz/silhouette_pm.png", options: ["glock17", "pm", "m1911"] },
@@ -1320,7 +1372,6 @@ const QUIZ_LEVELS = {
   ]
 };
 
-// Safe localStorage helpers
 function safeGetJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -1331,7 +1382,6 @@ function safeGetJson(key, fallback) {
   }
 }
 
-// State
 let lang = localStorage.getItem("arms_lang") || "ua";
 if (!I18N[lang]) lang = "ua";
 let savedIds = safeGetJson("arms_saved", []);
@@ -1339,7 +1389,8 @@ let completedLevels = safeGetJson("arms_quiz_completed_levels", []);
 let activeCat = "pistols";
 let activeTab = "library";
 let activeFilters = { periods: [], calibers: [], countries: [] };
-let quizScreen = "menu"; // menu | levels | rules | play | results
+let openArticles = new Set();
+let quizScreen = "menu";
 let activeQuizLevel = 1;
 let quizIdx = 0;
 let quizResults = [];
@@ -1356,6 +1407,12 @@ function toggleSave(id, e) {
   else savedIds.push(id);
   try { localStorage.setItem("arms_saved", JSON.stringify(savedIds)); } catch (err) {}
   renderCurrentView();
+}
+
+function toggleArticle(id) {
+  if (openArticles.has(id)) openArticles.delete(id);
+  else openArticles.add(id);
+  renderKnowledgeBase();
 }
 
 function fallbackSvg(cat) {
@@ -1398,10 +1455,12 @@ function renderHeaderAndNav() {
   document.getElementById("nav-library").textContent = t().nav.library;
   document.getElementById("nav-search").textContent = t().nav.search;
   document.getElementById("nav-saved").textContent = t().nav.saved;
+  document.getElementById("nav-knowledge").textContent = t().nav.knowledge;
   document.getElementById("nav-quiz").textContent = t().nav.quiz;
   document.getElementById("lbl-filter").textContent = t().filter;
   document.getElementById("search-input").placeholder = t().searchPh;
   document.getElementById("saved-title").textContent = t().nav.saved;
+  document.getElementById("knowledge-title").textContent = t().nav.knowledge;
   document.getElementById("flt-title").textContent = t().filter;
   document.getElementById("flt-apply").textContent = t().apply;
   document.getElementById("flt-reset").textContent = t().reset;
@@ -1451,6 +1510,44 @@ function renderSaved() {
   document.getElementById("saved-cards").innerHTML = items.length
     ? items.map(weaponCardHtml).join("")
     : `<div class="empty">${t().savedEmpty}</div>`;
+}
+
+function renderKnowledgeBase() {
+  const root = document.getElementById("knowledge-root");
+  const countEl = document.getElementById("knowledge-count");
+  if (!root) return;
+  if (countEl) countEl.textContent = `${KNOWLEDGE_ARTICLES.length}`;
+
+  root.innerHTML = KNOWLEDGE_ARTICLES.map(art => {
+    const isOpen = openArticles.has(art.id);
+    const title = (art.title && (art.title[lang] || art.title.ua || art.title.en)) || "";
+    const cat = (art.category && (art.category[lang] || art.category.ua || art.category.en)) || "";
+    const summary = (art.summary && (art.summary[lang] || art.summary.ua || art.summary.en)) || "";
+    const sections = (art.sections && (art.sections[lang] || art.sections.ua || art.sections.en)) || [];
+
+    const secsHtml = sections.map(s => `
+      <div class="kb-sec">
+        <div class="kb-sec-h">${s.heading}</div>
+        <p class="kb-sec-p">${s.body}</p>
+      </div>
+    `).join("");
+
+    return `
+      <article class="kb-item ${isOpen ? "open" : ""}">
+        <button class="kb-head" type="button" onclick="toggleArticle('${art.id}')" aria-expanded="${isOpen}">
+          <div>
+            <div class="badges" style="margin-bottom:5px;">
+              <span class="badge accent">${cat}</span>
+            </div>
+            <h3 class="kb-title">${title}</h3>
+            <div class="kb-summary">${summary}</div>
+          </div>
+          <span class="kb-chevron">▾</span>
+        </button>
+        <div class="kb-body">${secsHtml}</div>
+      </article>
+    `;
+  }).join("");
 }
 
 function stopQuizTimer() {
@@ -1575,7 +1672,6 @@ function renderQuiz() {
       <div class="quiz-img-box">
         <img src="${q.img}" alt="silhouette" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
         <span style="display:none;color:var(--muted);transform:scale(1.6)">${fallbackSvg(q.cat)}</span>
-       
       </div>
       <div id="quiz-opts">${optsHtml}</div>`;
     return;
@@ -1678,6 +1774,7 @@ function renderCurrentView() {
   renderLibrary();
   renderSearch();
   renderSaved();
+  renderKnowledgeBase();
   renderQuiz();
 }
 
@@ -1754,7 +1851,10 @@ document.querySelectorAll(".nav-btn").forEach(btn => {
     if (activeTab === "saved") renderSaved();
     if (activeTab === "search") renderSearch();
     if (activeTab === "library") renderLibrary();
+    if (activeTab === "knowledge") renderKnowledgeBase();
     if (activeTab === "quiz") renderQuiz();
+    const mainEl = document.querySelector(".main");
+    if (mainEl) mainEl.scrollTop = 0;
   });
 });
 
@@ -1797,27 +1897,26 @@ document.querySelectorAll(".backdrop").forEach(bd => {
   bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
 });
 
-  <script>
+// WeaponPro & catalog loader (kept clean inside main script)
 (function () {
-  const PRO_STORAGE_KEY = 'weapon_enc_pro_unlocked';
-
+  const PRO_STORAGE_KEY = "weapon_enc_pro_unlocked";
   window.WeaponPro = {
-    isUnlocked: () => localStorage.getItem(PRO_STORAGE_KEY) === '1',
+    isUnlocked: () => localStorage.getItem(PRO_STORAGE_KEY) === "1",
     unlockMock: () => {
-      localStorage.setItem(PRO_STORAGE_KEY, '1');
-      window.dispatchEvent(new Event('weapon-pro-changed'));
+      localStorage.setItem(PRO_STORAGE_KEY, "1");
+      window.dispatchEvent(new Event("weapon-pro-changed"));
     },
     resetMock: () => {
       localStorage.removeItem(PRO_STORAGE_KEY);
-      window.dispatchEvent(new Event('weapon-pro-changed'));
+      window.dispatchEvent(new Event("weapon-pro-changed"));
     },
-    canOpenItem: (item) => !item || !item.isPro || localStorage.getItem(PRO_STORAGE_KEY) === '1'
+    canOpenItem: (item) => !item || !item.isPro || localStorage.getItem(PRO_STORAGE_KEY) === "1"
   };
 
   window.loadWeaponsCatalog = async function () {
     try {
-      const res = await fetch('./weapons.json', { cache: 'no-store' });
-      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const res = await fetch("./weapons.json", { cache: "no-store" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
       const data = await res.json();
       window.__WEAPONS_JSON__ = Array.isArray(data) ? data : [];
       return window.__WEAPONS_JSON__;
@@ -1828,98 +1927,8 @@ document.querySelectorAll(".backdrop").forEach(bd => {
 
   window.loadWeaponsCatalog();
 })();
-</script>
-  <script>
-(function () {
-  const KNOWLEDGE_ARTICLES = [
-    {
-      id: 'ballistics-intro',
-      title: 'Що таке балістика?',
-      category: 'Балістика',
-      isPro: false,
-      summary: 'Наука про рух і взаємодію снарядів: від каналу ствола до контакту з ціллю.',
-      sections: [
-        {
-          heading: 'Визначення',
-          body: 'Балістика — це наука, яка вивчає рух і зіткнення снарядів (куль, бомб, ракет та інших тіл) під дією різних сил у просторі. Базується на фізиці, математиці, хімії та інженерії для моделювання й прогнозування траєкторії та взаємодії з об’єктами.'
-        },
-        {
-          heading: 'Внутрішня балістика',
-          body: 'Вивчає процеси руху снаряда всередині каналу зброї під час пострілу, включаючи вибух пороху та прискорення снаряда.'
-        },
-        {
-          heading: 'Проміжна балістика',
-          body: 'Вивчає перехідний етап, коли снаряд залишає канал ствола: порохові гази ще продовжують впливати на нього, і починається взаємодія з навколишнім повітрям.'
-        },
-        {
-          heading: 'Зовнішня балістика',
-          body: 'Вивчає рух снаряда в повітрі після вильоту зі ствола і до моменту його зіткнення з ціллю.'
-        },
-        {
-          heading: 'Термінальна балістика',
-          body: 'Вивчає поведінку снаряда в момент контакту з ціллю та наслідки цього зіткнення.'
-        },
-        {
-          heading: 'Інші види балістики',
-          body: 'Також розрізняють раневу, експериментальну та кримінальну балістику.'
-        }
-      ]
-    }
-  ];
 
-  function renderKnowledgeBase() {
-    const root = document.getElementById('knowledge-root');
-    if (!root) return;
-
-    const unlocked = window.WeaponPro && typeof window.WeaponPro.isUnlocked === 'function'
-      ? window.WeaponPro.isUnlocked()
-      : false;
-
-    root.innerHTML = KNOWLEDGE_ARTICLES.map((art) => {
-      const locked = Boolean(art.isPro) && !unlocked;
-      const badge = art.isPro
-        ? '<span style="font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid #b59449;color:#e5c575;margin-left:8px;">PRO</span>'
-        : '';
-
-      const sectionsHtml = locked
-        ? '<div style="font-size:13px;opacity:.85;margin-top:6px;">Розділ доступний у Pro-версії.</div>'
-        : (art.sections || []).map((s) =>
-            '<div style="margin-top:10px;">' +
-            '<div style="font-weight:700;font-size:14px;">' + s.heading + '</div>' +
-            '<div style="font-size:13px;opacity:.92;margin-top:3px;line-height:1.45;">' + s.body + '</div>' +
-            '</div>'
-          ).join('');
-
-      return (
-        '<article data-article-id="' + art.id + '" style="padding:14px;margin-bottom:12px;border:1px solid #4a4533;border-radius:12px;background:#252319;">' +
-        '<div style="font-weight:700;font-size:16px;">' + art.title + badge + '</div>' +
-        '<div style="font-size:13px;opacity:.82;margin-top:4px;">' + art.summary + '</div>' +
-        sectionsHtml +
-        '</article>'
-      );
-    }).join('');
-  }
-
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.nav-btn[data-tab="knowledge"]');
-    if (!btn) return;
-    document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
-    btn.classList.add('active');
-    document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
-    const view = document.getElementById('view-knowledge');
-    if (view) view.classList.add('active');
-    renderKnowledgeBase();
-  });
-
-  window.addEventListener('weapon-pro-changed', renderKnowledgeBase);
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', renderKnowledgeBase);
-  } else {
-    renderKnowledgeBase();
-  }
-})();
-</script>
+window.addEventListener("weapon-pro-changed", renderKnowledgeBase);
 document.addEventListener("DOMContentLoaded", renderCurrentView);
 renderCurrentView();
 </script>
