@@ -1787,6 +1787,38 @@ document.querySelectorAll(".backdrop").forEach(bd => {
   bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
 });
 
+  <script>
+(function () {
+  const PRO_STORAGE_KEY = 'weapon_enc_pro_unlocked';
+
+  window.WeaponPro = {
+    isUnlocked: () => localStorage.getItem(PRO_STORAGE_KEY) === '1',
+    unlockMock: () => {
+      localStorage.setItem(PRO_STORAGE_KEY, '1');
+      window.dispatchEvent(new Event('weapon-pro-changed'));
+    },
+    resetMock: () => {
+      localStorage.removeItem(PRO_STORAGE_KEY);
+      window.dispatchEvent(new Event('weapon-pro-changed'));
+    },
+    canOpenItem: (item) => !item || !item.isPro || localStorage.getItem(PRO_STORAGE_KEY) === '1'
+  };
+
+  window.loadWeaponsCatalog = async function () {
+    try {
+      const res = await fetch('./weapons.json', { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      window.__WEAPONS_JSON__ = Array.isArray(data) ? data : [];
+      return window.__WEAPONS_JSON__;
+    } catch (e) {
+      return window.__WEAPONS_JSON__ || [];
+    }
+  };
+
+  window.loadWeaponsCatalog();
+})();
+</script>
 document.addEventListener("DOMContentLoaded", renderCurrentView);
 renderCurrentView();
 </script>
