@@ -30,6 +30,7 @@ jobs:
           rm -rf www
           mkdir -p www
           cp index.html www/
+          if [ -f weapons.json ]; then cp weapons.json www/; fi
           if [ -d assets ]; then cp -r assets www/; fi
 
       - name: Init Capacitor and Android project
