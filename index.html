@@ -144,7 +144,7 @@
     }
     .card-thumb {
       width: 82px; height: 64px; border-radius: 10px;
-      background: #171610; border: 1px solid var(--border);
+      background: #ffffff; border: 1px solid var(--border);
       display: flex; align-items: center; justify-content: center;
       overflow: hidden; flex-shrink: 0; position: relative;
     }
@@ -186,7 +186,7 @@
       display: flex; align-items: center; justify-content: space-between; gap: 12px;
       cursor: pointer;
     }
-    .kb-title { font-size: 19px; font-weight: 800; line-height: 1.15; margin: 0 0 4px; }
+    .kb-title { font-size: 19px; font-weight: 800; line-height: 1.15; margin: 0; }
     .kb-summary { font-size: 14px; color: var(--muted); line-height: 1.35; }
     .kb-chevron {
       width: 28px; height: 28px; border-radius: 8px;
@@ -782,13 +782,13 @@ const KNOWLEDGE_ARTICLES = [
       ru: "Что такое баллистика?"
     },
     summary: {
-      ua: "Наука про рух і взаємодію снарядів: від каналу ствола до контакту з ціллю.",
-      en: "The science of projectile motion and interaction: from bore to target impact.",
-      ru: "Наука о движении и взаимодействии снарядов: от канала ствола до контакта с целью."
+      ua: "",
+      en: "",
+      ru: ""
     },
     sections: {
       ua: [
-        { heading: "Визначення", body: "Балістика — це наука, яка вивчає рух і зіткнення снарядів (куль, бомб, ракет та інших тіл) під дією різних сил у просторі. Базується на фізиці, математиці, хімії та інженерії для моделювання й прогнозування траєкторії та взаємодії з об’єктами." },
+        { heading: "Балістика", body: "Балістика — це наука, яка вивчає рух і зіткнення снарядів (куль, бомб, ракет та інших тіл) під дією різних сил у просторі. Базується на фізиці, математиці, хімії та інженерії для моделювання й прогнозування траєкторії та взаємодії з об’єктами." },
         { heading: "Внутрішня балістика", body: "Вивчає процеси руху снаряда всередині каналу зброї під час пострілу, включаючи вибух пороху та прискорення снаряда." },
         { heading: "Проміжна балістика", body: "Вивчає перехідний етап, коли снаряд залишає канал ствола: порохові гази ще продовжують впливати на нього, і починається взаємодія з навколишнім повітрям." },
         { heading: "Зовнішня балістика", body: "Вивчає рух снаряда в повітрі після вильоту зі ствола і до моменту його зіткнення з ціллю." },
@@ -796,7 +796,7 @@ const KNOWLEDGE_ARTICLES = [
         { heading: "Інші види балістики", body: "Також розрізняють раневу, експериментальну та кримінальну балістику." }
       ],
       en: [
-        { heading: "Definition", body: "Ballistics is the science that studies the motion and impact of projectiles (bullets, bombs, rockets, and other bodies) under various forces in space. It relies on physics, mathematics, chemistry, and engineering to model and predict trajectories and target interactions." },
+        { heading: "Ballistics", body: "Ballistics is the science that studies the motion and impact of projectiles (bullets, bombs, rockets, and other bodies) under various forces in space. It relies on physics, mathematics, chemistry, and engineering to model and predict trajectories and target interactions." },
         { heading: "Internal Ballistics", body: "Studies projectile motion inside the barrel during firing, including propellant combustion and acceleration." },
         { heading: "Intermediate Ballistics", body: "Studies the transitional phase as the projectile exits the bore, while propellant gases still act on it and airflow interaction begins." },
         { heading: "External Ballistics", body: "Studies the projectile's flight in air from muzzle exit until target impact." },
@@ -804,7 +804,7 @@ const KNOWLEDGE_ARTICLES = [
         { heading: "Other Branches", body: "Also includes wound (forensic/medical), experimental, and forensic ballistics." }
       ],
       ru: [
-        { heading: "Определение", body: "Баллистика — наука, изучающая движение и столкновение снарядов (пуль, бомб, ракет и других тел) под действием различных сил в пространстве. Опирается на физику, математику, химию и инженерию для моделирования траектории и взаимодействия с целями." },
+        { heading: "Баллистика", body: "Баллистика — наука, изучающая движение и столкновение снарядов (пуль, бомб, ракет и других тел) под действием различных сил в пространстве. Опирается на физику, математику, химию и инженерию для моделирования траектории и взаимодействия с целями." },
         { heading: "Внутренняя баллистика", body: "Изучает процессы движения снаряда внутри канала ствола при выстреле, включая горение пороха и разгон снаряда." },
         { heading: "Промежуточная баллистика", body: "Изучает переходный этап выхода снаряда из канала ствола, когда пороховые газы ещё воздействуют на него и начинается взаимодействие с воздухом." },
         { heading: "Внешняя баллистика", body: "Изучает полёт снаряда в воздухе после вылета из ствола до момента столкновения с целью." },
@@ -1653,7 +1653,7 @@ function renderKnowledgeBase() {
               <span class="badge accent">${cat}</span>
             </div>
             <h3 class="kb-title">${title}</h3>
-            <div class="kb-summary">${summary}</div>
+            ${summary ? `<div class="kb-summary" style="margin-top:4px;">${summary}</div>` : ""}
           </div>
           <span class="kb-chevron">▾</span>
         </button>
