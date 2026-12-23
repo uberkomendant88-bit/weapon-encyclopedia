@@ -66,18 +66,19 @@
       margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
     }
     .info-btn {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: var(--surface); border: 1px solid var(--border);
-      color: var(--accent); font-weight: 800; font-size: 16px;
+      background: #171610; border: 1px solid var(--border);
+      color: var(--text); font-family: inherit;
+      font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 6px 12px; border-radius: 999px; line-height: 1.15;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; font-family: inherit;
+      cursor: pointer;
     }
     .lang-wrap { position: relative; }
     .lang-btn {
       background: #171610; border: 1px solid var(--border);
       color: var(--text); font-family: inherit;
       font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
-      padding: 6px 10px; border-radius: 999px;
+      padding: 6px 10px; border-radius: 999px; line-height: 1.15;
       display: flex; align-items: center; gap: 4px; cursor: pointer;
     }
     .lang-menu {
@@ -277,7 +278,7 @@
     /* Dossier */
     .dossier-img {
       width: 100%; height: 170px; border-radius: 14px;
-      background: #171610; border: 1px solid var(--border);
+      background: #ffffff; border: 1px solid var(--border);
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       margin-bottom: 12px; overflow: hidden; position: relative;
     }
@@ -455,7 +456,6 @@
           <h2 class="section-title" id="lib-cat-title"></h2>
           <div class="section-sub" id="lib-count"></div>
         </div>
-        <button class="filter-btn" id="open-filter-btn">☰ <span id="lbl-filter"></span></button>
       </div>
       <div class="cards" id="lib-cards"></div>
     </section>
@@ -463,7 +463,10 @@
     <!-- Search -->
     <section class="view" id="view-search">
       <input class="search-box" id="search-input" type="search" />
-      <div class="section-sub" id="search-count" style="margin-bottom:10px;"></div>
+      <div class="section-head" style="margin-top:0;">
+        <div class="section-sub" id="search-count"></div>
+        <button class="filter-btn" id="open-filter-btn">☰ <span id="lbl-filter"></span></button>
+      </div>
       <div class="cards" id="search-cards"></div>
     </section>
 
@@ -581,7 +584,8 @@ const I18N = {
       length: "Довжина", width: "Ширина", height: "Висота", trigger: "Зусилля спрацювання",
       body: "Матеріал корпусу", radius: "Радіус ураження", caliber: "Калібр",
       range: "Прицільна дальність", rof: "Скорострільність", cap: "Магазин / Стрічка",
-      muzzleVel: "Початкова швидкість кулі"
+      muzzleVel: "Початкова швидкість кулі",
+      fuseDelay: "Час сповільнення", burnTime: "Час димоутворення"
     },
     info: {
       title: "Інформація про додаток",
@@ -619,6 +623,7 @@ const I18N = {
       mg: "Кулемети",
       shotguns: "Гладкоствольні рушниці",
       gl: "Гранатомети",
+      grenades: "Гранати",
       ammo: "Боєприпаси",
       mines: "Міни"
     },
@@ -626,7 +631,9 @@ const I18N = {
     calMap: {
       "Anti-personnel": "Протипіхотна",
       "Anti-tank": "Протитанкова",
-      "Cartridge": "Набій"
+      "Cartridge": "Набій",
+      "Fragmentation": "Осколкова",
+      "Smoke": "Димова"
     }
   },
   en: {
@@ -644,7 +651,8 @@ const I18N = {
       length: "Length", width: "Width", height: "Height", trigger: "Activation force",
       body: "Body material", radius: "Lethal radius", caliber: "Caliber",
       range: "Effective range", rof: "Rate of fire", cap: "Magazine / Belt",
-      muzzleVel: "Muzzle velocity"
+      muzzleVel: "Muzzle velocity",
+      fuseDelay: "Fuse delay", burnTime: "Burn time"
     },
     info: {
       title: "App Information",
@@ -682,6 +690,7 @@ const I18N = {
       mg: "Machine Guns",
       shotguns: "Shotguns",
       gl: "Grenade Launchers",
+      grenades: "Grenades",
       ammo: "Ammunition",
       mines: "Mines"
     },
@@ -689,7 +698,9 @@ const I18N = {
     calMap: {
       "Anti-personnel": "Anti-personnel",
       "Anti-tank": "Anti-tank",
-      "Cartridge": "Cartridge"
+      "Cartridge": "Cartridge",
+      "Fragmentation": "Fragmentation",
+      "Smoke": "Smoke"
     }
   },
   ru: {
@@ -707,7 +718,8 @@ const I18N = {
       length: "Длина", width: "Ширина", height: "Высота", trigger: "Усилие срабатывания",
       body: "Материал корпуса", radius: "Радиус поражения", caliber: "Калибр",
       range: "Прицельная дальность", rof: "Скорострельность", cap: "Магазин / Лента",
-      muzzleVel: "Начальная скорость пули"
+      muzzleVel: "Начальная скорость пули",
+      fuseDelay: "Время замедления", burnTime: "Время дымообразования"
     },
     info: {
       title: "Информация о приложении",
@@ -745,6 +757,7 @@ const I18N = {
       mg: "Пулемёты",
       shotguns: "Гладкоствольные ружья",
       gl: "Гранатомёты",
+      grenades: "Гранаты",
       ammo: "Боеприпасы",
       mines: "Мины"
     },
@@ -752,7 +765,9 @@ const I18N = {
     calMap: {
       "Anti-personnel": "Противопехотная",
       "Anti-tank": "Противотанковая",
-      "Cartridge": "Патрон"
+      "Cartridge": "Патрон",
+      "Fragmentation": "Осколочная",
+      "Smoke": "Дымовая"
     }
   }
 };
@@ -800,7 +815,7 @@ const KNOWLEDGE_ARTICLES = [
   }
 ];
 
-const CATS_ORDER = ["pistols", "smg", "assault", "rifles", "mg", "shotguns", "gl", "ammo", "mines"];
+const CATS_ORDER = ["pistols", "smg", "assault", "rifles", "mg", "shotguns", "gl", "grenades", "ammo", "mines"];
 
 const WEAPONS_DB = [
   {
@@ -1351,6 +1366,102 @@ const WEAPONS_DB = [
       en: ["2,000 Ø 7 mm rollers", "Vertical zone up to 8 m"],
       ru: ["2000 роликов Ø 7 мм", "Высота зоны поражения до 8 м"]
     }
+  },
+  {
+    id: "dm51", cat: "grenades", year: 1978, period: "coldwar", caliber: "Fragmentation",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "DM51", en: "DM51", ru: "DM51" },
+    specs: {
+      type: "Універсальна (наступальна / оборонна)", weight: "0.435 кг (0.154 кг без сорочки)",
+      expWeight: "0.06 кг (ТЕН / PETN)", diameter: "57 мм", height: "107 мм",
+      fuseDelay: "3–5 с", radius: "10 м"
+    },
+    desc: {
+      ua: "Німецька універсальна ручна граната модульної конструкції. Завдяки знімній осколковій сорочці може застосовуватися як оборонна (з сорочкою, ~6500 сталевих кульок) або як наступальна (без сорочки).",
+      en: "German modular dual-purpose hand grenade. With its removable fragmentation sleeve (~6,500 steel balls) it serves as a defensive grenade, and without the sleeve as an offensive grenade.",
+      ru: "Немецкая универсальная ручная граната модульной конструкции. Благодаря съёмной осколочной рубашке (~6500 стальных шариков) применяется как оборонительная или наступательная."
+    },
+    features: {
+      ua: ["Знімна осколкова сорочка (~6500 кульок)", "Універсальне застосування", "Вибухова речовина — ТЕН (PETN)"],
+      en: ["Removable fragmentation sleeve (~6,500 pellets)", "Offensive & defensive roles", "PETN explosive fill"],
+      ru: ["Съёмная осколочная рубашка (~6500 шариков)", "Универсальное применение", "Взрывчатое вещество — ТЭН (PETN)"]
+    }
+  },
+  {
+    id: "m67", cat: "grenades", year: 1968, period: "coldwar", caliber: "Fragmentation",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M67", en: "M67", ru: "M67" },
+    specs: {
+      type: "Осколкова", weight: "0.4 кг", expWeight: "0.18 кг (Composition B)",
+      diameter: "64 мм", height: "90 мм", fuseDelay: "4–5 с", radius: "15 м (суцільне — 5 м)"
+    },
+    desc: {
+      ua: "Стандартна американська осколкова ручна граната сферичної форми (за що отримала прізвисько «бейсбольний м'яч»). Зручна для далекого та точного метання, оснащена підривником M213 із додатковою запобіжною скобою.",
+      en: "Standard US spherical fragmentation hand grenade nicknamed the 'baseball'. Easy to throw accurately, equipped with an M213 fuze and secondary safety clip.",
+      ru: "Стандартная американская осколочная ручная граната сферической формы. Удобна для дальнего и точного броска, оснащена запалом M213 с дополнительной предохранительной скобой."
+    },
+    features: {
+      ua: ["Сферичний сталевий корпус", "Заряд Composition B (180 г)", "Дальність метання до 35–40 м"],
+      en: ["Spherical steel body", "180 g Composition B fill", "Throwing range up to 35–40 m"],
+      ru: ["Сферический стальной корпус", "Заряд Composition B (180 г)", "Дальность броска до 35–40 м"]
+    }
+  },
+  {
+    id: "f1", cat: "grenades", year: 1939, period: "ww2", caliber: "Fragmentation",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "Ф-1", en: "F-1", ru: "Ф-1" },
+    specs: {
+      type: "Оборонна, осколкова", weight: "0.6 кг", expWeight: "0.06 кг (тротил)",
+      diameter: "55 мм", height: "117 мм", fuseDelay: "3.2–4.2 с", radius: "до 200 м"
+    },
+    desc: {
+      ua: "Ручна оборонна осколкова граната з масивним чавунним корпусом, розрахована на ураження живої сили в оборонному бою. Через великий розліт важких уламків метання здійснюється лише з укриття.",
+      en: "Defensive fragmentation hand grenade with a heavy cast-iron body. Due to the wide scatter of heavy fragments, it is thrown strictly from cover.",
+      ru: "Ручная оборонительная осколочная граната с массивным чугунным корпусом. Из-за большого разлёта тяжёлых осколков метание производится только из укрытия."
+    },
+    features: {
+      ua: ["Чавунний корпус із насічками", "Запал УЗРГМ / УЗРГМ-2", "Метання лише з укриття"],
+      en: ["Segmented cast-iron body", "UZRGM / UZRGM-2 fuze", "Thrown from cover only"],
+      ru: ["Чугунный корпус с насечками", "Запал УЗРГМ / УЗРГМ-2", "Метание только из укрытия"]
+    }
+  },
+  {
+    id: "rgd5", cat: "grenades", year: 1954, period: "coldwar", caliber: "Fragmentation",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "РГД-5", en: "RGD-5", ru: "РГД-5" },
+    specs: {
+      type: "Наступальна, осколкова", weight: "0.31 кг", expWeight: "0.11 кг (тротил)",
+      diameter: "56 мм", height: "117 мм", fuseDelay: "3.2–4.2 с", radius: "25 м"
+    },
+    desc: {
+      ua: "Ручна наступальна осколкова граната дистанційної дії. Завдяки малій вазі та помірному радіусу розльоту легких уламків дозволяє безпечно застосовувати її під час наступу без обов'язкового укриття.",
+      en: "Offensive fragmentation hand grenade. Its light weight and limited fragment dispersion radius allow soldiers to use it while advancing.",
+      ru: "Ручная наступательная осколочная граната дистанционного действия. Малый вес и умеренный радиус разлёта осколков позволяют применять её в наступлении."
+    },
+    features: {
+      ua: ["Легка та зручна для метання (до 40–50 м)", "Запал УЗРГМ / УЗРГМ-2", "Тонкостінний сталевий корпус"],
+      en: ["Lightweight (40–50 m throw)", "UZRGM / UZRGM-2 fuze", "Thin sheet-steel body"],
+      ru: ["Лёгкая и удобная для броска (40–50 м)", "Запал УЗРГМ / УЗРГМ-2", "Тонкостенный стальной корпус"]
+    }
+  },
+  {
+    id: "m18", cat: "grenades", year: 1943, period: "ww2", caliber: "Smoke",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M18 (Димова)", en: "M18 (Smoke)", ru: "M18 (Дымовая)" },
+    specs: {
+      type: "Димова, сигнальна", weight: "0.538 кг", expWeight: "0.326 кг (димова суміш)",
+      diameter: "64 мм", height: "146 мм", fuseDelay: "1.2–2 с", burnTime: "50–90 с"
+    },
+    desc: {
+      ua: "Американська кольорова димова граната для постановки димових завіс, цілевказання та подачі сигналів (зокрема для авіації та евакуації). Випускається з димом червоного, зеленого, жовтого та фіолетового кольорів.",
+      en: "US colored smoke grenade used for screening, target marking, and signaling (including air support and medevac). Available in red, green, yellow, and violet smoke.",
+      ru: "Американская цветная дымовая граната для постановки дымовых завес, целеуказания и подачи сигналов. Выпускается с красным, зелёным, жёлтым и фиолетовым дымом."
+    },
+    features: {
+      ua: ["4 основні кольори диму", "Запал M201A1", "Стійка димова завіса протягом 50–90 с"],
+      en: ["4 standard smoke colors", "M201A1 fuze", "50–90 seconds dense smoke output"],
+      ru: ["4 основных цвета дыма", "Запал M201A1", "Плотная дымовая завеса 50–90 с"]
+    }
   }
 ];
 
@@ -1418,6 +1529,9 @@ function fallbackSvg(cat) {
   if (cat === "mines") {
     return `<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2"><rect x="12" y="10" width="40" height="22" rx="4"/><path d="M18 32v4M46 32v4M26 10V6h12v4"/></svg>`;
   }
+  if (cat === "grenades") {
+    return `<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="32" cy="24" rx="10" ry="12"/><path d="M28 12V7h8v5M36 9h7l2 6"/></svg>`;
+  }
   if (cat === "ammo") {
     return `<svg viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 34V16l6-10 6 10v18z"/><line x1="26" y1="22" x2="38" y2="22"/></svg>`;
   }
@@ -1477,9 +1591,6 @@ function renderLibrary() {
     `<button class="cat-chip ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${t().cats[c]}</button>`
   ).join("");
   let items = WEAPONS_DB.filter(w => w.cat === activeCat);
-  if (activeFilters.periods.length) items = items.filter(w => activeFilters.periods.includes(w.period));
-  if (activeFilters.calibers.length) items = items.filter(w => activeFilters.calibers.includes(w.caliber));
-  if (activeFilters.countries.length) items = items.filter(w => activeFilters.countries.includes(w.country.en));
   const loc = lang === "ua" ? "uk" : lang;
   items.sort((a, b) => a.name[lang].localeCompare(b.name[lang], loc, { numeric: true, sensitivity: "base" }));
   document.getElementById("lib-cat-title").textContent = t().cats[activeCat];
@@ -1491,11 +1602,14 @@ function renderLibrary() {
 
 function renderSearch() {
   const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
-  const items = WEAPONS_DB.filter(w => {
+  let items = WEAPONS_DB.filter(w => {
     if (!q) return true;
     const blob = [w.name.ua, w.name.en, w.name.ru, w.country.ua, w.country.en, w.country.ru, w.caliber, locCaliber(w.caliber), w.year].join(" ").toLowerCase();
     return blob.includes(q);
   });
+  if (activeFilters.periods.length) items = items.filter(w => activeFilters.periods.includes(w.period));
+  if (activeFilters.calibers.length) items = items.filter(w => activeFilters.calibers.includes(w.caliber));
+  if (activeFilters.countries.length) items = items.filter(w => activeFilters.countries.includes(w.country.en));
   document.getElementById("search-count").textContent = `${t().found}: ${items.length}`;
   document.getElementById("search-cards").innerHTML = items.length
     ? items.map(weaponCardHtml).join("")
@@ -1790,7 +1904,6 @@ function openDossier(id) {
     <div class="dossier-img">
       <img src="assets/images/${w.id}.png" alt="${w.name[lang]}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
       <span style="display:none;color:var(--muted);transform:scale(1.4)">${fallbackSvg(w.cat)}</span>
-      <span class="img-path">assets/images/${w.id}.png</span>
     </div>
     <div class="badges" style="margin-bottom:8px;">
       <span class="badge accent">${locCaliber(w.caliber)}</span>
@@ -1878,12 +1991,12 @@ document.getElementById("flt-apply").addEventListener("click", () => {
   activeFilters.calibers = [...document.querySelectorAll('#flt-content input[data-group="calibers"]:checked')].map(i => i.value);
   activeFilters.countries = [...document.querySelectorAll('#flt-content input[data-group="countries"]:checked')].map(i => i.value);
   document.getElementById("filter-modal").classList.remove("open");
-  renderLibrary();
+  renderSearch();
 });
 document.getElementById("flt-reset").addEventListener("click", () => {
   activeFilters = { periods: [], calibers: [], countries: [] };
   document.getElementById("filter-modal").classList.remove("open");
-  renderLibrary();
+  renderSearch();
 });
 
 document.getElementById("info-btn").addEventListener("click", () => document.getElementById("info-modal").classList.add("open"));
