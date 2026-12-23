@@ -1829,6 +1829,97 @@ document.querySelectorAll(".backdrop").forEach(bd => {
   window.loadWeaponsCatalog();
 })();
 </script>
+  <script>
+(function () {
+  const KNOWLEDGE_ARTICLES = [
+    {
+      id: 'ballistics-intro',
+      title: 'Що таке балістика?',
+      category: 'Балістика',
+      isPro: false,
+      summary: 'Наука про рух і взаємодію снарядів: від каналу ствола до контакту з ціллю.',
+      sections: [
+        {
+          heading: 'Визначення',
+          body: 'Балістика — це наука, яка вивчає рух і зіткнення снарядів (куль, бомб, ракет та інших тіл) під дією різних сил у просторі. Базується на фізиці, математиці, хімії та інженерії для моделювання й прогнозування траєкторії та взаємодії з об’єктами.'
+        },
+        {
+          heading: 'Внутрішня балістика',
+          body: 'Вивчає процеси руху снаряда всередині каналу зброї під час пострілу, включаючи вибух пороху та прискорення снаряда.'
+        },
+        {
+          heading: 'Проміжна балістика',
+          body: 'Вивчає перехідний етап, коли снаряд залишає канал ствола: порохові гази ще продовжують впливати на нього, і починається взаємодія з навколишнім повітрям.'
+        },
+        {
+          heading: 'Зовнішня балістика',
+          body: 'Вивчає рух снаряда в повітрі після вильоту зі ствола і до моменту його зіткнення з ціллю.'
+        },
+        {
+          heading: 'Термінальна балістика',
+          body: 'Вивчає поведінку снаряда в момент контакту з ціллю та наслідки цього зіткнення.'
+        },
+        {
+          heading: 'Інші види балістики',
+          body: 'Також розрізняють раневу, експериментальну та кримінальну балістику.'
+        }
+      ]
+    }
+  ];
+
+  function renderKnowledgeBase() {
+    const root = document.getElementById('knowledge-root');
+    if (!root) return;
+
+    const unlocked = window.WeaponPro && typeof window.WeaponPro.isUnlocked === 'function'
+      ? window.WeaponPro.isUnlocked()
+      : false;
+
+    root.innerHTML = KNOWLEDGE_ARTICLES.map((art) => {
+      const locked = Boolean(art.isPro) && !unlocked;
+      const badge = art.isPro
+        ? '<span style="font-size:11px;padding:2px 6px;border-radius:6px;border:1px solid #b59449;color:#e5c575;margin-left:8px;">PRO</span>'
+        : '';
+
+      const sectionsHtml = locked
+        ? '<div style="font-size:13px;opacity:.85;margin-top:6px;">Розділ доступний у Pro-версії.</div>'
+        : (art.sections || []).map((s) =>
+            '<div style="margin-top:10px;">' +
+            '<div style="font-weight:700;font-size:14px;">' + s.heading + '</div>' +
+            '<div style="font-size:13px;opacity:.92;margin-top:3px;line-height:1.45;">' + s.body + '</div>' +
+            '</div>'
+          ).join('');
+
+      return (
+        '<article data-article-id="' + art.id + '" style="padding:14px;margin-bottom:12px;border:1px solid #4a4533;border-radius:12px;background:#252319;">' +
+        '<div style="font-weight:700;font-size:16px;">' + art.title + badge + '</div>' +
+        '<div style="font-size:13px;opacity:.82;margin-top:4px;">' + art.summary + '</div>' +
+        sectionsHtml +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.nav-btn[data-tab="knowledge"]');
+    if (!btn) return;
+    document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
+    const view = document.getElementById('view-knowledge');
+    if (view) view.classList.add('active');
+    renderKnowledgeBase();
+  });
+
+  window.addEventListener('weapon-pro-changed', renderKnowledgeBase);
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderKnowledgeBase);
+  } else {
+    renderKnowledgeBase();
+  }
+})();
+</script>
 document.addEventListener("DOMContentLoaded", renderCurrentView);
 renderCurrentView();
 </script>
