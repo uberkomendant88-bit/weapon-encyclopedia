@@ -602,7 +602,7 @@ const I18N = {
       modeTth: "За ТТХ", modeTthDesc: "Визначення зразка за калібром, масою та дальністю",
       modeHist: "За історією", modeHistDesc: "Рік прийняття, країна-розробник та застосування",
       soon: "Скоро", open: "Відкрито", done: "Пройдено", back: "Назад",
-      lockedLvl2: "Пройдіть 1 рівень",
+      lockedPrev: "Пройдіть {n} рівень", lvl6Sub: "(Пістолети)",
       pickLevel: "Оберіть рівень", level: "Рівень",
       rulesTitle: "Правила рівня",
       rules: [
@@ -633,7 +633,9 @@ const I18N = {
       "Anti-tank": "Протитанкова",
       "Cartridge": "Набій",
       "Fragmentation": "Осколкова",
-      "Smoke": "Димова"
+      "Smoke": "Димова",
+      "Stun": "Світлошумова",
+      "Tear gas": "Сльозогінна"
     }
   },
   en: {
@@ -669,7 +671,7 @@ const I18N = {
       modeTth: "By Specs", modeTthDesc: "Identify by caliber, weight, and range",
       modeHist: "By History", modeHistDesc: "Year of adoption, country, and service",
       soon: "Soon", open: "Open", done: "Done", back: "Back",
-      lockedLvl2: "Complete Level 1",
+      lockedPrev: "Complete Level {n}", lvl6Sub: "(Pistols)",
       pickLevel: "Select Level", level: "Level",
       rulesTitle: "Level Rules",
       rules: [
@@ -700,7 +702,9 @@ const I18N = {
       "Anti-tank": "Anti-tank",
       "Cartridge": "Cartridge",
       "Fragmentation": "Fragmentation",
-      "Smoke": "Smoke"
+      "Smoke": "Smoke",
+      "Stun": "Stun",
+      "Tear gas": "Tear gas"
     }
   },
   ru: {
@@ -736,7 +740,7 @@ const I18N = {
       modeTth: "По ТТХ", modeTthDesc: "Определение образца по калибру, массе и дальности",
       modeHist: "По истории", modeHistDesc: "Год принятия, страна-разработчик и применение",
       soon: "Скоро", open: "Открыто", done: "Пройдено", back: "Назад",
-      lockedLvl2: "Пройдите 1 уровень",
+      lockedPrev: "Пройдите {n} уровень", lvl6Sub: "(Пистолеты)",
       pickLevel: "Выберите уровень", level: "Уровень",
       rulesTitle: "Правила уровня",
       rules: [
@@ -767,7 +771,9 @@ const I18N = {
       "Anti-tank": "Противотанковая",
       "Cartridge": "Патрон",
       "Fragmentation": "Осколочная",
-      "Smoke": "Дымовая"
+      "Smoke": "Дымовая",
+      "Stun": "Светошумовая",
+      "Tear gas": "Слезоточивая"
     }
   }
 };
@@ -2006,6 +2012,272 @@ const WEAPONS_DB = [
       en: ["Dual semi-auto / pump-action modes", "Top-folding metal stock with hook", "Perforated heat shield"],
       ru: ["Двойной режим: полуавтомат / помпа", "Складной вверх металлический приклад", "Перфорированный кожух ствола"]
     }
+  },
+  {
+    id: "rgo", cat: "grenades", year: 1981, period: "coldwar", caliber: "Fragmentation",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "РГО", en: "RGO", ru: "РГО" },
+    specs: {
+      type: "Оборонна, осколкова", weight: "0.53 кг", expWeight: "0.092 кг (А-ІХ-1)",
+      diameter: "60 мм", height: "113 мм", fuseDelay: "удар / 3.2–4.2 с", radius: "до 50 м (уламки до 100 м)"
+    },
+    desc: {
+      ua: "Ручна граната оборонна з ударно-дистанційним запалом УДЗ. Має подвійний сталевий корпус із внутрішньою насічкою; спрацьовує при ударі об перешкоду або самоліквідується через 3.2–4.2 с.",
+      en: "Soviet defensive fragmentation hand grenade with an impact/time UDZ fuze. Features a double-layer pre-fragmented steel body and detonates on impact or after 3.2–4.2 s.",
+      ru: "Ручная граната оборонительная с ударно-дистанционным запалом УДЗ. Имеет двойной стальной корпус с внутренней насечкой; срабатывает при ударе или через 3.2–4.2 с."
+    },
+    features: {
+      ua: ["Ударно-дистанційний запал УДЗ", "Подвійний сталевий корпус (~700 уламків)", "Зведення запалу через 1–1.8 с після кидка"],
+      en: ["UDZ impact/delay fuze", "Double-layer steel body (~700 fragments)", "Arms 1–1.8 s after release"],
+      ru: ["Ударно-дистанционный запал УДЗ", "Двойной стальной корпус (~700 осколков)", "Взведение через 1–1.8 с после броска"]
+    }
+  },
+  {
+    id: "rgn", cat: "grenades", year: 1981, period: "coldwar", caliber: "Fragmentation",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "РГН", en: "RGN", ru: "РГН" },
+    specs: {
+      type: "Наступальна, осколкова", weight: "0.31 кг", expWeight: "0.114 кг (А-ІХ-1)",
+      diameter: "60 мм", height: "113 мм", fuseDelay: "удар / 3.2–4.2 с", radius: "до 15 м"
+    },
+    desc: {
+      ua: "Ручна граната наступальна з ударно-дистанційним запалом УДЗ та алюмінієвим корпусом. Призначена для ураження живої сили в наступі, вибухає при ударі об ціль або за таймером самоліквідації.",
+      en: "Soviet offensive fragmentation hand grenade with an aluminum body and UDZ impact/delay fuze. Designed for assault operations, detonating on impact or via self-destruct timer.",
+      ru: "Ручная граната наступательная с алюминиевым корпусом и ударно-дистанционным запалом УДЗ. Предназначена для применения в наступлении."
+    },
+    features: {
+      ua: ["Легкий алюмінієвий корпус", "Ударно-дистанційний запал УДЗ", "Безпечний радіус розльоту уламків для наступу"],
+      en: ["Lightweight aluminum body", "UDZ impact/delay fuze", "Limited fragment radius for assault use"],
+      ru: ["Лёгкий алюминиевый корпус", "Ударно-дистанционный запал УДЗ", "Ограниченный радиус разлёта осколков"]
+    }
+  },
+  {
+    id: "rg42", cat: "grenades", year: 1942, period: "ww2", caliber: "Fragmentation",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "РГ-42", en: "RG-42", ru: "РГ-42" },
+    specs: {
+      type: "Наступальна, осколкова", weight: "0.42 кг", expWeight: "0.11 кг (тротил)",
+      diameter: "55 мм", height: "121 мм", fuseDelay: "3.2–4.2 с", radius: "25 м"
+    },
+    desc: {
+      ua: "Ручна наступальна осколкова граната часів Другої світової війни з простим циліндричним жестяним корпусом та згорнутою всередині сталевою стрічкою з насічками для утворення уламків.",
+      en: "WWII-era Soviet offensive fragmentation grenade with a simple cylindrical sheet-metal body and an internal pre-scored steel fragmentation liner.",
+      ru: "Ручная наступательная осколочная граната времён Второй мировой войны с простым цилиндрическим корпусом и внутренней стальной лентой с насечками."
+    },
+    features: {
+      ua: ["Простий циліндричний корпус", "Запал УЗРГ / УЗРГМ", "Внутрішня осколкова стрічка"],
+      en: ["Simple cylindrical body", "UZRG / UZRGM fuze", "Internal fragmentation liner"],
+      ru: ["Простой цилиндрический корпус", "Запал УЗРГ / УЗРГМ", "Внутренняя осколочная лента"]
+    }
+  },
+  {
+    id: "rkg3", cat: "grenades", year: 1950, period: "coldwar", caliber: "Anti-tank",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "РКГ-3", en: "RKG-3", ru: "РКГ-3" },
+    specs: {
+      type: "Протитанкова, кумулятивна", weight: "1.07 кг", expWeight: "0.567 кг (ТГ-40)",
+      diameter: "56 мм", height: "362 мм", fuseDelay: "ударної дії", radius: "бронепробиття до 170–220 мм"
+    },
+    desc: {
+      ua: "Ручна кумулятивна граната для ураження бронетехніки та укріплень. У польоті з руків'я розкривається стабілізуючий парашут, який орієнтує гранату дном уперед для правильного спрацювання кумулятивного заряду.",
+      en: "Soviet anti-tank shaped-charge hand grenade. A drogue parachute deploys in flight from the handle to ensure a nose-first impact against armored targets.",
+      ru: "Ручная кумулятивная граната для поражения бронетехники и укреплений. В полёте раскрывается стабилизирующий парашют, направляющий гранату перпендикулярно броне."
+    },
+    features: {
+      ua: ["Стабілізуючий парашут у руків'ї", "Кумулятивний заряд (пробиття до 220 мм у версії ЕМ)", "Спрацьовування миттєво при ударі"],
+      en: ["Drogue parachute stabilizer", "Shaped-charge warhead (up to 220 mm RHA in EM)", "Instantaneous impact detonation"],
+      ru: ["Стабилизирующий парашют в рукоятке", "Кумулятивный заряд (до 220 мм в версии ЕМ)", "Мгновенное срабатывание при ударе"]
+    }
+  },
+  {
+    id: "zarya3", cat: "grenades", year: 2012, period: "modern", caliber: "Stun",
+    country: { ua: "Росія", en: "Russia", ru: "Россия" },
+    name: { ua: "Заря-3", en: "Zarya-3", ru: "Заря-3" },
+    specs: {
+      type: "Світлошумова", weight: "0.175 кг", diameter: "70 мм", height: "130 мм",
+      fuseDelay: "3.5–4.5 с", radius: "до 10 м (психофізіологічний вплив)"
+    },
+    desc: {
+      ua: "Світлошумова граната нелетальної дії, призначена для тимчасового виведення з ладу противника за рахунок яскравого спалаху та потужного акустичного імпульсу (до 170 дБ) під час штурмових дій.",
+      en: "Non-lethal stun (flashbang) grenade designed to temporarily disorient targets with an intense flash and acoustic blast (up to 170 dB) during close-quarters operations.",
+      ru: "Светошумовая граната нелетального действия, предназначенная для временного ослепления и оглушения (до 170 дБ) при штурмовых операциях."
+    },
+    features: {
+      ua: ["Безкорпусна / безосколкова конструкція", "Звуковий тиск до 170 дБ", "Яскравий світловий спалах"],
+      en: ["Fragment-free polymer body", "Up to 170 dB acoustic blast", "Blinding flash output"],
+      ru: ["Безосколочная конструкция", "Звуковое давление до 170 дБ", "Яркая световая вспышка"]
+    }
+  },
+  {
+    id: "k51", cat: "grenades", year: 1975, period: "coldwar", caliber: "Tear gas",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "К-51", en: "K-51", ru: "К-51" },
+    specs: {
+      type: "Аерозольна, сльозогінна (CS)", weight: "0.5 кг", diameter: "60 мм", height: "135 мм",
+      fuseDelay: "3–4 с", burnTime: "16 с"
+    },
+    desc: {
+      ua: "Ручна аерозольна граната дратівливої дії з пластиковим корпусом та металевим дном. Після спрацювання утворює щільну хмару сльозогінного газу (CS) для витіснення противника з укриттів і приміщень.",
+      en: "Soviet tear-gas (CS) aerosol hand grenade with a plastic body and metal base. Releases a dense cloud of irritating gas to flush personnel from enclosed spaces.",
+      ru: "Ручная аэрозольная граната раздражающего действия с пластиковым корпусом. Создаёт плотное облако слезоточивого газа (CS) для вытеснения из укрытий."
+    },
+    features: {
+      ua: ["Наповнювач — газ CS", "Герметичний пластиковий корпус", "Інтенсивне газовиділення протягом ~16 с"],
+      en: ["CS tear-gas agent", "Sealed plastic casing", "Rapid ~16 s gas dispersion"],
+      ru: ["Наполнитель — газ CS", "Герметичный пластиковый корпус", "Интенсивное газовыделение ~16 с"]
+    }
+  },
+  {
+    id: "m26", cat: "grenades", year: 1952, period: "coldwar", caliber: "Fragmentation",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M26", en: "M26", ru: "M26" },
+    specs: {
+      type: "Осколкова", weight: "0.454 кг", expWeight: "0.164 кг (Composition B)",
+      diameter: "57 мм", height: "99 мм", fuseDelay: "4–5 с", radius: "15 м (суцільне — 5 м)"
+    },
+    desc: {
+      ua: "Американська осколкова ручна граната лимоноподібної форми («Lemon»), створена на основі досвіду Корейської війни. Замість чавунного корпусу використовує тонкий сталевий корпус із навитою всередині насіченою дротяною спіраллю.",
+      en: "US fragmentation hand grenade nicknamed the 'Lemon'. Replaced cast-iron fragmentation with a thin sheet-steel body lined with a notched wire coil for uniform fragments.",
+      ru: "Американская осколочная ручная граната лимонообразной формы. Внутри тонкого стального корпуса размещена навитая проволочная спираль с насечками для равномерного дробления."
+    },
+    features: {
+      ua: ["Внутрішня насічена дротяна спіраль", "Заряд Composition B", "Широко застосовувалася у В'єтнамі"],
+      en: ["Internal notched fragmentation coil", "Composition B explosive fill", "Widely used in the Vietnam War"],
+      ru: ["Внутренняя насечённая проволочная спираль", "Заряд Composition B", "Широко применялась во Вьетнаме"]
+    }
+  },
+  {
+    id: "m84", cat: "grenades", year: 1995, period: "modern", caliber: "Stun",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M84", en: "M84", ru: "M84" },
+    specs: {
+      type: "Світлошумова", weight: "0.236 кг", diameter: "44 мм", height: "133 мм",
+      fuseDelay: "1–2.3 с", radius: "до 5–10 м"
+    },
+    desc: {
+      ua: "Основна світлошумова граната Збройних сил США та спецпідрозділів НАТО. Перфорований сталевий корпус не руйнується при спрацюванні, випускаючи потужний спалах (6–8 млн кандел) і гуркіт (170–180 дБ).",
+      en: "Standard-issue stun grenade of the US Armed Forces and NATO special units. Its perforated steel body remains intact while emitting a 6–8 million candela flash and 170–180 dB bang.",
+      ru: "Основная светошумовая граната Вооружённых сил США и спецподразделений НАТО. Перфорированный стальной корпус не разрушается, выдавая вспышку и хлопок 170–180 дБ."
+    },
+    features: {
+      ua: ["Нерозривний перфорований корпус", "Звук 170–180 дБ і спалах 6–8 млн кд", "Запал M201A1"],
+      en: ["Non-fragmenting perforated steel body", "170–180 dB blast & 6–8M candela flash", "M201A1 fuze"],
+      ru: ["Неразрушаемый перфорированный корпус", "Звук 170–180 дБ и вспышка 6–8 млн кд", "Запал M201A1"]
+    }
+  },
+  {
+    id: "tm62m", cat: "mines", year: 1962, period: "coldwar", caliber: "Anti-tank",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ТМ-62М (з МВЧ-62)", en: "TM-62M (with MVCh-62)", ru: "ТМ-62М (с МВЧ-62)" },
+    specs: {
+      type: "Протитанкова, протигусенична", weight: "9.5 кг", expWeight: "7.5 / 8.5 кг (тротил / морська суміш)",
+      diameter: "320 мм", height: "128 мм", trigger: "150 кгс", body: "Метал"
+    },
+    desc: {
+      ua: "Призначена для мінування місцевості проти танків та іншої рухомої наземної техніки противника, для виведення з ладу гусеничної та колісної техніки. Може споряджатися підривниками серії МВЧ-62, МВП-62, МВП-62М, МВН-72, МВН-80.",
+      en: "Metal-bodied anti-tank, anti-track mine designed to disable tracked and wheeled vehicles. Compatible with MVCh-62, MVP-62, MVP-62M, MVN-72, and MVN-80 fuzes.",
+      ru: "Предназначена для минирования местности против танков и другой подвижной наземной техники для вывода из строя гусеничной и колёсной техники. Совместима с взрывателями серии МВЧ-62, МВП-62, МВН-72/80."
+    },
+    features: {
+      ua: ["Металевий корпус", "Сумісна з підривниками МВЧ-62, МВП-62, МВП-62М, МВН-72, МВН-80", "Підривник МВП-62 має мінімальний вміст металу"],
+      en: ["Metal body", "Compatible with MVCh-62, MVP-62/62M, MVN-72/80 fuzes", "MVP-62 fuze has minimal metal content"],
+      ru: ["Металлический корпус", "Совместима с МВЧ-62, МВП-62, МВП-62М, МВН-72, МВН-80", "Взрыватель МВП-62 имеет минимальное содержание металла"]
+    }
+  },
+  {
+    id: "mpt23p2", cat: "mines", year: 2023, period: "modern", caliber: "Anti-tank",
+    country: { ua: "Україна", en: "Ukraine", ru: "Украина" },
+    name: { ua: "МПТ-23П2", en: "MPT-23P2", ru: "МПТ-23П2" },
+    specs: {
+      type: "Протитранспортна", weight: "10 кг", expWeight: "5–7.6 кг",
+      diameter: "324 мм", height: "90 мм", body: "Пластик"
+    },
+    desc: {
+      ua: "Протитранспортна міна, призначена для виведення з ладу гусеничної та колісної техніки ворога. Спрацьовує в момент наїзду катка (колеса) на підривник. Може встановлюватися на ґрунт, у ґрунт чи сніг вручну, засобами механізації або дистанційного мінування.",
+      en: "Anti-vehicle mine designed to disable enemy tracked and wheeled vehicles upon pressure on the fuze. Can be laid manually, mechanically, or remotely on/in soil or snow.",
+      ru: "Противотранспортная мина для вывода из строя гусеничной и колёсной техники. Срабатывает при наезде катка (колеса) на взрыватель; устанавливается вручную, механизированно или дистанционно."
+    },
+    features: {
+      ua: ["Дископодібний корпус зі спеціального пластику", "Отвір під підривники різних принципів ініціалізації", "Боковий отвір для додаткового детонатора"],
+      en: ["Disc-shaped special plastic body", "Central well for various fuze types", "Side port for auxiliary detonator"],
+      ru: ["Дискообразный корпус из специального пластика", "Отверстие под взрыватели разных типов", "Боковое отверстие для дополнительного детонатора"]
+    }
+  },
+  {
+    id: "dm31", cat: "mines", year: 1988, period: "coldwar", caliber: "Anti-tank",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "DM31", en: "DM31", ru: "DM31" },
+    specs: {
+      type: "Протитанкова, протиднищева (неконтактна)", weight: "8.4 кг", expWeight: "3.9 кг (Comp. B)",
+      diameter: "254 мм", height: "134 мм", body: "Пластик"
+    },
+    desc: {
+      ua: "Протитанкова протиднищева міна з неконтактним підривним пристроєм. При наближенні цілі ближче 3 м електромагнітний датчик активує підривник, і міна вибухає під нижньою проєкцією цілі. При розрядженні живлення (~40 діб) висувається червоний маркер безпечного стану.",
+      en: "Full-width anti-tank belly-attack mine with a non-contact electromagnetic influence fuze (activates within 3 m). After ~40 days when the battery depletes, a red safe-state marker extends.",
+      ru: "Противотанковая противоднищевая мина с неконтактным электромагнитным взрывателем (реагирует ближе 3 м). Через ~40 суток при разряде батареи выдвигается красный маркер безопасного состояния."
+    },
+    features: {
+      ua: ["Електромагнітний неконтактний датчик (<3 м)", "Заборонено наближатись із металевими предметами без червоного маркера", "Червоний маркер розрядження (~40 діб)"],
+      en: ["Non-contact electromagnetic sensor (<3 m)", "No metal objects or vehicles within 3 m unless red marker is visible", "Red safe-state indicator after ~40 days"],
+      ru: ["Электромагнитный неконтактный датчик (<3 м)", "Запрещено приближаться с металлическими предметами без красного маркера", "Красный маркер разряда (~40 суток)"]
+    }
+  },
+  {
+    id: "dm22", cat: "mines", year: 1998, period: "modern", caliber: "Anti-tank",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "DM22", en: "DM22", ru: "DM22" },
+    specs: {
+      type: "Протитанкова, протибортова", weight: "9.6 кг", expWeight: "1.26 кг",
+      diameter: "128 мм", length: "857 мм", trigger: "5 кгс", body: "Метал"
+    },
+    desc: {
+      ua: "Протитанкова протибортова міна, що вражає ціль у бокову проєкцію. Приводиться в дію за допомогою світловоду (оптоволоконного кабелю). При правильному встановленні корпус міни завжди знаходиться над поверхнею.",
+      en: "German off-route anti-tank mine attacking a vehicle's side armor. Triggered via an optical-fiber sensor cable; when properly emplaced, the mine body sits above ground on a tripod.",
+      ru: "Противотанковая противобортовая мина, поражающая цель в боковую проекцию. Приводится в действие через оптоволоконный кабель; при установке корпус всегда находится над поверхностью."
+    },
+    features: {
+      ua: ["Ініціація через оптоволоконний кабель", "Категорично заборонено перерізати проводи", "Підходити можна лише з боку бокових проєкцій"],
+      en: ["Fiber-optic trigger cable", "Never cut any wires near the mine", "Approach only from the side projections"],
+      ru: ["Инициация через оптоволоконный кабель", "Категорически запрещено перерезать провода", "Подходить только со стороны боковых проекций"]
+    }
+  },
+  {
+    id: "ozm72", cat: "mines", year: 1973, period: "coldwar", caliber: "Anti-personnel",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ОЗМ-72", en: "OZM-72", ru: "ОЗМ-72" },
+    specs: {
+      type: "Протипіхотна, вистрибуюча", weight: "5 кг", expWeight: "0.66 кг (тротил)",
+      diameter: "106 мм", height: "172 мм", body: "Метал", radius: "25 м (уламки до 50 м)"
+    },
+    desc: {
+      ua: "Протипіхотна вистрибуюча осколкова міна кругового ураження. При спрацьовуванні підривника (штатний МУВ-4) вибивний заряд викидає бойову частину на висоту 0.6–0.9 м, де вона підривається за допомогою натяжного троса, розкидаючи 2400 готових уламків.",
+      en: "Bounding anti-personnel fragmentation mine. Upon fuze activation (standard MUV-4), a propelling charge launches the warhead 0.6–0.9 m into the air before a tether triggers detonation, dispersing 2,400 preformed fragments.",
+      ru: "Противопехотная выпрыгивающая осколочная мина кругового поражения. При срабатывании (штатный МУВ-4) боевая часть подбрасывается на 0.6–0.9 м и подрывается натяжным тросом, разбрасывая 2400 готовых осколков."
+    },
+    features: {
+      ua: ["Висота підриву: 0.6–0.9 м", "2400 готових уламків (роликів або кульок)", "Радіус суцільного ураження — 25 м, політ уламків — 50 м"],
+      en: ["Detonation height: 0.6–0.9 m", "2,400 preformed roller/ball fragments", "Lethal radius 25 m (fragments to 50 m)"],
+      ru: ["Высота подрыва: 0.6–0.9 м", "2400 готовых осколков (роликов или шариков)", "Радиус сплошного поражения — 25 м, полёт осколков — 50 м"]
+    }
+  },
+  {
+    id: "m14mine", cat: "mines", year: 1955, period: "coldwar", caliber: "Anti-personnel",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M14 (Міна)", en: "M14 (Mine)", ru: "M14 (Мина)" },
+    specs: {
+      type: "Протипіхотна, фугасна, натискної дії", weight: "130 г", expWeight: "30 г (тетрил)",
+      diameter: "56 мм", height: "40 мм", trigger: "8–25 кгс", body: "Пластмаса"
+    },
+    desc: {
+      ua: "Американська протипіхотна фугасна міна натискної дії, прийнята на озброєння у 1955 році. Встановлюється тільки вручну; призначена для виведення з ладу особового складу шляхом ураження нижньої частини ноги при натисканні на кришку.",
+      en: "American blast anti-personnel pressure mine adopted in 1955. Emplaced manually to incapacitate personnel by injuring the lower leg when pressure is applied to the top cap.",
+      ru: "Американская противопехотная фугасная мина нажимного действия, принятая на вооружение в 1955 году. Устанавливается только вручную, поражает нижнюю часть ноги при нажатии на крышку."
+    },
+    features: {
+      ua: ["Мінімальний вміст металу (пластиковий корпус)", "Діаметр датчика цілі — 38 мм", "Температурний діапазон: від −40 до +50 °C"],
+      en: ["Minimal metal content (plastic body)", "38 mm pressure plate diameter", "Operating temperature: −40 to +50 °C"],
+      ru: ["Минимальное содержание металла (пластиковый корпус)", "Диаметр датчика цели — 38 мм", "Температурный диапазон: от −40 до +50 °C"]
+    }
   }
 ];
 
@@ -2023,6 +2295,34 @@ const QUIZ_LEVELS = {
     { cat: "rifles", answerId: "svd", img: "assets/images/quiz/silhouette_svd.png", options: ["m24", "barrett", "svd"] },
     { cat: "shotguns", answerId: "benellim4", img: "assets/images/quiz/silhouette_benellim4.png", options: ["mossberg500", "benellim4", "rem870"] },
     { cat: "gl", answerId: "m79", img: "assets/images/quiz/silhouette_m79.png", options: ["rpg7", "at4", "m79"] }
+  ],
+  3: [
+    { cat: "assault", answerId: "m4a1", img: "assets/images/quiz/silhouette_m4a1.png", options: ["m4a1", "akm", "hk416"] },
+    { cat: "rifles", answerId: "barrett", img: "assets/images/quiz/silhouette_barrett.png", options: ["barrett", "m24", "m14"] },
+    { cat: "smg", answerId: "p90", img: "assets/images/quiz/silhouette_p90.png", options: ["p90", "uzi", "mp7"] },
+    { cat: "mg", answerId: "m249", img: "assets/images/quiz/silhouette_m249.png", options: ["m249", "rpk", "fnmag"] },
+    { cat: "grenades", answerId: "f1", img: "assets/images/quiz/silhouette_f1.png", options: ["f1", "rgd5", "m67"] }
+  ],
+  4: [
+    { cat: "smg", answerId: "ppsh41", img: "assets/images/quiz/silhouette_ppsh41.png", options: ["ppsh41", "pp19", "ump45"] },
+    { cat: "assault", answerId: "scarl", img: "assets/images/quiz/silhouette_scarl.png", options: ["scarl", "g36", "bren2"] },
+    { cat: "shotguns", answerId: "spas12", img: "assets/images/quiz/silhouette_spas12.png", options: ["spas12", "mossberg500", "saiga12k"] },
+    { cat: "gl", answerId: "at4", img: "assets/images/quiz/silhouette_at4.png", options: ["at4", "rpg7", "m79"] },
+    { cat: "mines", answerId: "m18a1", img: "assets/images/quiz/silhouette_m18a1.png", options: ["m18a1", "tm62m", "ozm72"] }
+  ],
+  5: [
+    { cat: "assault", answerId: "aks74u", img: "assets/images/quiz/silhouette_aks74u.png", options: ["aks74u", "asval", "ak12"] },
+    { cat: "rifles", answerId: "vss", img: "assets/images/quiz/silhouette_vss.png", options: ["vss", "fnfal", "svd"] },
+    { cat: "mg", answerId: "dp27", img: "assets/images/quiz/silhouette_dp27.png", options: ["dp27", "rpd", "m240b"] },
+    { cat: "smg", answerId: "uzi", img: "assets/images/quiz/silhouette_uzi.png", options: ["uzi", "mac10", "mp5"] },
+    { cat: "grenades", answerId: "m67", img: "assets/images/quiz/silhouette_m67.png", options: ["m67", "dm51", "rgo"] }
+  ],
+  6: [
+    { cat: "pistols", answerId: "m1911", img: "assets/images/quiz/silhouette_m1911.png", options: ["m1911", "tt33", "p226"] },
+    { cat: "pistols", answerId: "berettam9", img: "assets/images/quiz/silhouette_berettam9.png", options: ["berettam9", "hkusp", "glock17"] },
+    { cat: "pistols", answerId: "tt33", img: "assets/images/quiz/silhouette_tt33.png", options: ["tt33", "pm", "aps"] },
+    { cat: "pistols", answerId: "aps", img: "assets/images/quiz/silhouette_aps.png", options: ["aps", "fort12", "waltherpp"] },
+    { cat: "pistols", answerId: "p226", img: "assets/images/quiz/silhouette_p226.png", options: ["p226", "hksfp9", "rugersr9"] }
   ]
 };
 
@@ -2161,6 +2461,8 @@ function renderSearch() {
   if (activeFilters.periods.length) items = items.filter(w => activeFilters.periods.includes(getPeriod(w.year)));
   if (activeFilters.calibers.length) items = items.filter(w => activeFilters.calibers.includes(w.caliber));
   if (activeFilters.countries.length) items = items.filter(w => activeFilters.countries.includes(w.country.en));
+  const loc = lang === "ua" ? "uk" : lang;
+  items.sort((a, b) => a.name[lang].localeCompare(b.name[lang], loc, { numeric: true, sensitivity: "base" }));
   document.getElementById("search-count").textContent = `${t().found}: ${items.length}`;
   document.getElementById("search-cards").innerHTML = items.length
     ? items.map(weaponCardHtml).join("")
@@ -2280,16 +2582,18 @@ function renderQuiz() {
     stopQuizTimer();
     let grid = "";
     for (let i = 1; i <= 10; i++) {
+      const hasLevel = Boolean(QUIZ_LEVELS[i]);
       const done = completedLevels.includes(i);
-      const isUnlocked = i === 1 || (i === 2 && completedLevels.includes(1));
+      const isUnlocked = hasLevel && (i === 1 || completedLevels.includes(i - 1));
       const cls = done ? "done" : (isUnlocked ? "open" : "locked");
-      const badge = done ? qt.done : (isUnlocked ? qt.open : (i === 2 ? qt.lockedLvl2 : qt.soon));
+      const badge = done ? qt.done : (isUnlocked ? qt.open : (hasLevel ? qt.lockedPrev.replace("{n}", i - 1) : qt.soon));
+      const lvlLabel = i === 6 ? `6 <span style="font-size:15px;font-weight:700;display:block;margin-top:2px;">${qt.lvl6Sub}</span>` : `${i}`;
       const checkIcon = done
         ? `<span class="lvl-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`
         : "";
       grid += `<button class="lvl-card ${cls}" ${isUnlocked ? `onclick="openQuizLevel(${i})"` : "disabled"}>
         ${checkIcon}
-        <div class="lvl-num">${i}</div>
+        <div class="lvl-num">${lvlLabel}</div>
         <span class="lvl-badge">${badge}</span>
       </button>`;
     }
@@ -2308,10 +2612,10 @@ function renderQuiz() {
     root.innerHTML = `
       <div class="quiz-top">
         <button class="back-btn" onclick="quizScreen='levels';renderQuiz();">← ${qt.back}</button>
-        <div class="section-title">${qt.level} ${activeQuizLevel}</div>
+        <div class="section-title">${qt.level} ${activeQuizLevel}${activeQuizLevel === 6 ? " " + qt.lvl6Sub : ""}</div>
       </div>
       <div class="quiz-banner">
-        <h2>${qt.rulesTitle} ${activeQuizLevel}</h2>
+        <h2>${qt.rulesTitle} ${activeQuizLevel}${activeQuizLevel === 6 ? " " + qt.lvl6Sub : ""}</h2>
         <ul class="dossier-ul">${qt.rules.map(r => `<li>${r}</li>`).join("")}</ul>
         <div style="margin-top:12px;color:var(--accent);font-weight:700;">${qt.best}: ${best} / ${questions.length}</div>
       </div>
