@@ -1246,6 +1246,202 @@ const KNOWLEDGE_ARTICLES = [
         }
       ]
     }
+  },
+  {
+    "id": "firearm-actions-guide",
+    "category": {
+      "ua": "Будова зброї",
+      "en": "Mechanics",
+      "ru": "Устройство"
+    },
+    "title": {
+      "ua": "Як працює автоматика зброї: головні схеми простими словами",
+      "en": "How Firearm Actions Work: Main Systems Explained",
+      "ru": "Как работает автоматика оружия: главные схемы простыми словами"
+    },
+    "summary": {
+      "ua": "",
+      "en": "",
+      "ru": ""
+    },
+    "sections": {
+      "ua": [
+        {
+          "heading": "Що таке схема автоматики",
+          "body": "У момент пострілу порох миттєво згорає і перетворюється на розпечені гази під величезним тиском. Ці гази не лише виштовхують кулю зі ствола, а й виконують корисну роботу всередині самої зброї: відкривають затвор, викидають стріляну гільзу, зводять ударний механізм і досилають новий набій.\n\nТе, яким саме способом енергія пострілу передається механізмам, і називається схемою автоматики."
+        },
+        {
+          "heading": "1. Вільний затвор (Blowback)",
+          "body": "Приклади з бази: ПМ, Walther PP, MP 40, ППШ-41, Uzi, Sten Mk II.\n\nНайпростіша та надійна схема. Затвор узагалі ніяк не зчіплюється зі стволом — його утримує на місці лише власна маса та поворотна пружина.\n• Як працює: під час пострілу гільза тисне прямо на дзеркало затвора і штовхає його назад. Поки важкий затвор зсувається на перші міліметри, куля вже встигає покинути ствол, а тиск падає до безпечного.\n• Плюси: мінімум деталей, простота виробництва, висока надійність.\n• Мінуси: підходить лише для відносно слабких пістолетних набоїв (9×18, 9×19, 7.62×25). Для автоматного набою затвор довелося б робити занадто важким."
+        },
+        {
+          "heading": "2. Напіввільний затвор (Delayed Blowback)",
+          "body": "Приклади з бази: HK MP5, KRISS Vector.\n\nЩоб стріляти потужнішими набоями без газовідводу і при цьому не робити затвор надмірно важким, конструктори додали механізм сповільнення відкату.\n• Як працює: у легендарному HK MP5 використовуються два сталеві ролики. У момент пострілу вони впираються у виїмки ствольної коробки та штучно гальмують відкриття затвора, поки тиск у стволі не знизиться. У KRISS Vector замість роликів затвор перенаправляється вниз (система Super V), що заодно гасить підкидання ствола.\n• Плюси: висока купчастість стрільби (немає важкого поршня, що б'є всередині), компактність.\n• Мінуси: складніша й дорожча механіка, чутливість до забруднення та типу набоїв."
+        },
+        {
+          "heading": "3. Віддача ствола (Короткий хід ствола)",
+          "body": "Приклади з бази: Glock 17, Colt M1911, SIG Sauer P226, MG 3, M2 Browning.\n\nГоловна схема для сучасних потужних пістолетів (9×19, .45 ACP) та багатьох кулеметів.\n• Як працює: у момент пострілу ствол і затвор жорстко зчеплені разом. Під дією віддачі вони проходять назад короткий шлях (кілька міліметрів), поки куля вилітає зі ствола. Потім ствол зупиняється і розчіплюється із затвором, а затвор за інерцією йде далі назад, викидаючи гільзу. У MG 3 та MG 42 зчеплення ствола із затвором відбувається за допомогою роликів (роликове замикання), що дає величезну скорострільність.\n• Плюси: витримує потужні набої при компактних розмірах і невеликій вазі.\n• Мінуси: рухомий ствол конструктивно складніший за нерухомий."
+        },
+        {
+          "heading": "4. Газовідвід із довгим ходом поршня (Long-Stroke Gas Piston)",
+          "body": "Приклади з бази: АК-74, АКМ, ПКМ, M249 SAW, M1 Garand.\n\nНайвідоміша «армійська» схема, що прославилася безвідмовністю в бруді, піску та морозі.\n• Як працює: у стінці ствола є невеликий отвір. Коли куля проходить повз нього, частина порохових газів потрапляє в газову камеру і штовхає поршень, жорстко з'єднаний із затворною рамою. Поршень рухається назад разом із рамою на всю довжину її ходу — звідси й назва «довгий хід».\n• Плюси: величезна енергія відкату «перемелює» бруд і нагар; порохові гази майже не потрапляють усередину ствольної коробки.\n• Мінуси: масивна рухома група створює відчутний імпульс віддачі та коливання зброї під час стрільби чергами."
+        },
+        {
+          "heading": "5. Газовідвід із коротким ходом поршня (Short-Stroke Gas Piston)",
+          "body": "Приклади з бази: HK416, FN SCAR-L / H, CZ Bren 2, HK G36, СВД, СКС.\n\nЗолотий стандарт більшості сучасних штурмових гвинтівок і марксманських систем.\n• Як працює: порохові гази штовхають легкий поршень, але він не з'єднаний жорстко із затворною рамою. Поршень проходить лише 1–2 сантиметри, різко передає короткий імпульс («поштовх») затворній рамі й одразу повертається на місце під дією власної пружини, а рама далі відкочується за інерцією.\n• Плюси: менше рухомої маси → м'якша віддача та вища точність порівняно з довгим ходом; ствольна коробка залишається чистою і менше гріється.\n• Мінуси: більше дрібних деталей, ніж у класичному АК."
+        },
+        {
+          "heading": "6. Прямий газовідвід (Direct Impingement)",
+          "body": "Приклади з бази: M16A1, M4A1.\n\nФірмова схема платформи AR-15, розроблена Юджином Стоунером.\n• Як працює: тут узагалі немає окремого газового поршня і штока. Порохові гази зі ствола тонкою газовою трубкою подаються напряму всередину затворної рами, де й виконують роль поршня, штовхаючи її назад.\n• Плюси: мінімальна вага, майже немає зміщення центру ваги під час пострілу, дуже м'яка лінійна віддача та висока точність стрільби.\n• Мінуси: гарячі порохові гази й нагар потрапляють прямо у ствольну коробку, тому зброя потребує регулярнішого чищення та змащення (особливо при стрільбі з глушником)."
+        },
+        {
+          "heading": "Коротка шпаргалка",
+          "body": "• Потрібна максимальна простота під пістолетний набій → вільний затвор (ПМ, MP 40).\n• Потрібна живучість у будь-яких умовах → газовідвід із довгим ходом поршня (АК-74, ПКМ).\n• Потрібен баланс точності, чистоти та надійності → короткий хід поршня (HK416, SCAR, Bren 2).\n• Потрібні мінімальна вага і м'яка віддача → прямий газовідвід (M4A1, M16A1)."
+        }
+      ],
+      "en": [
+        {
+          "heading": "What Is an Operating System?",
+          "body": "When a round fires, propellant burns instantaneously into high-pressure gas. That gas not only drives the bullet down the barrel, it also powers the firearm's internal cycle: unlocking the bolt, extracting and ejecting the spent casing, cocking the hammer/striker, and chambering a fresh round.\n\nThe mechanical method used to harness firing energy is called the operating system (or action)."
+        },
+        {
+          "heading": "1. Simple Blowback",
+          "body": "Catalog examples: PM, Walther PP, MP 40, PPSh-41, Uzi, Sten Mk II.\n\nThe simplest and most straightforward design. The bolt is never mechanically locked to the barrel — it is held closed solely by its own mass and the recoil spring.\n• How it works: upon firing, the casing pushes directly against the bolt face, driving it rearward. By the time the heavy bolt moves the first few millimeters, the bullet has left the barrel and chamber pressure has dropped safely.\n• Pros: minimal parts, low cost, high reliability.\n• Cons: suited only to lower-pressure pistol cartridges (9×18, 9×19, 7.62×25). A rifle-caliber blowback bolt would be impractically heavy."
+        },
+        {
+          "heading": "2. Delayed Blowback",
+          "body": "Catalog examples: HK MP5, KRISS Vector.\n\nTo handle hotter loads without a gas system or an overly heavy bolt, designers add a mechanical delay that slows bolt opening.\n• How it works: the iconic HK MP5 uses two steel rollers wedged into receiver recesses to resist rearward movement until pressure subsides. The KRISS Vector redirects bolt travel downward (Super V system), simultaneously mitigating muzzle climb.\n• Pros: high accuracy (no heavy reciprocating gas piston) and compact profile.\n• Cons: more complex and expensive machining; more sensitive to fouling and ammo variation."
+        },
+        {
+          "heading": "3. Short Recoil (Recoil-Operated)",
+          "body": "Catalog examples: Glock 17, Colt M1911, SIG Sauer P226, MG 3, M2 Browning.\n\nThe dominant system for modern full-power service pistols (9×19, .45 ACP) and many machine guns.\n• How it works: barrel and slide/bolt are locked together at ignition. Under recoil, both travel rearward a few millimeters while the bullet exits. The barrel then stops and unlocks, allowing the slide/bolt to continue back under momentum to cycle the next round. The MG 3 and MG 42 use roller-locked short recoil to achieve blistering rates of fire.\n• Pros: handles powerful cartridges in a compact, lightweight package.\n• Cons: a moving barrel is mechanically more complex than a fixed one."
+        },
+        {
+          "heading": "4. Long-Stroke Gas Piston",
+          "body": "Catalog examples: AK-74, AKM, PKM, M249 SAW, M1 Garand.\n\nThe most famous military action, prized for relentless reliability in mud, sand, and freezing cold.\n• How it works: a small gas port in the barrel taps propellant gas into a gas block, pushing a piston that is rigidly attached to the bolt carrier. The piston travels rearward with the carrier for the entire length of the stroke.\n• Pros: heavy reciprocating mass powers through dirt and carbon; propellant gas stays mostly out of the receiver.\n• Cons: higher reciprocating mass creates more felt recoil and muzzle movement during automatic fire."
+        },
+        {
+          "heading": "5. Short-Stroke Gas Piston",
+          "body": "Catalog examples: HK416, FN SCAR-L / H, CZ Bren 2, HK G36, SVD, SKS.\n\nThe gold standard of most modern assault and designated marksman rifles.\n• How it works: gas drives a lightweight piston that is NOT rigidly attached to the bolt carrier. The piston moves only 1–2 cm, delivers a sharp impulse to the carrier, and immediately returns under its own spring while the carrier cycles on inertia.\n• Pros: less reciprocating mass means softer recoil and better accuracy than long-stroke; the receiver stays cleaner and cooler.\n• Cons: more small parts than a classic AK."
+        },
+        {
+          "heading": "6. Direct Impingement (DI)",
+          "body": "Catalog examples: M16A1, M4A1.\n\nThe signature system of Eugene Stoner's AR-15 platform.\n• How it works: there is no separate external piston or operating rod. Propellant gas travels through a thin gas tube directly into the bolt carrier group, where the bolt and carrier themselves act as an inline piston.\n• Pros: minimal weight, virtually no shifting center of gravity, very soft linear recoil, and high inherent accuracy.\n• Cons: hot gas and carbon enter the receiver directly, requiring more regular cleaning and lubrication (especially when suppressed)."
+        },
+        {
+          "heading": "Quick Cheat Sheet",
+          "body": "• Maximum simplicity for pistol rounds → Simple blowback (PM, MP 40).\n• Extreme reliability in harsh environments → Long-stroke piston (AK-74, PKM).\n• Balance of accuracy, cleanliness & reliability → Short-stroke piston (HK416, SCAR, Bren 2).\n• Minimal weight & soft linear recoil → Direct impingement (M4A1, M16A1)."
+        }
+      ],
+      "ru": [
+        {
+          "heading": "Что такое схема автоматики",
+          "body": "В момент выстрела порох мгновенно сгорает и превращается в раскалённые газы под огромным давлением. Эти газы не только выталкивают пулю из ствола, но и совершают полезную работу внутри самого оружия: открывают затвор, выбрасывают стреляную гильзу, взводят ударный механизм и досылают новый патрон.\n\nТо, каким именно способом энергия выстрела передаётся механизмам, и называется схемой автоматики."
+        },
+        {
+          "heading": "1. Свободный затвор (Blowback)",
+          "body": "Примеры из базы: ПМ, Walther PP, MP 40, ППШ-41, Uzi, Sten Mk II.\n\nСамая простая и надёжная схема. Затвор вообще никак не сцепляется со стволом — его удерживает на месте только собственная масса и возвратная пружина.\n• Как работает: при выстреле гильза давит прямо на зеркало затвора и толкает его назад. Пока тяжёлый затвор сдвигается на первые миллиметры, пуля уже успевает покинуть ствол, а давление падает до безопасного.\n• Плюсы: минимум деталей, простота производства, высокая надёжность.\n• Минусы: подходит только для относительно слабых пистолетных патронов (9×18, 9×19, 7.62×25). Для автоматного патрона затвор пришлось бы делать слишком тяжёлым."
+        },
+        {
+          "heading": "2. Полусвободный затвор (Delayed Blowback)",
+          "body": "Примеры из базы: HK MP5, KRISS Vector.\n\nЧтобы стрелять более мощными патронами без газоотвода и при этом не делать затвор чрезмерно тяжёлым, конструкторы добавили механизм замедления отката.\n• Как работает: в легендарном HK MP5 используются два стальных ролика. В момент выстрела они упираются в выемки ствольной коробки и искусственно тормозят открытие затвора, пока давление в стволе не снизится. В KRISS Vector вместо роликов затвор перенаправляется вниз (система Super V), что заодно гасит подброс ствола.\n• Плюсы: высокая кучность стрельбы (нет тяжёлого поршня, бьющего внутри), компактность.\n• Минусы: более сложная и дорогая механика, чувствительность к загрязнению и типу патронов."
+        },
+        {
+          "heading": "3. Отдача ствола (Короткий ход ствола)",
+          "body": "Примеры из базы: Glock 17, Colt M1911, SIG Sauer P226, MG 3, M2 Browning.\n\nГлавная схема для современных мощных пистолетов (9×19, .45 ACP) и многих пулемётов.\n• Как работает: в момент выстрела ствол и затвор жёстко сцеплены вместе. Под действием отдачи они проходят назад короткий путь (несколько миллиметров), пока пуля вылетает из ствола. Затем ствол останавливается и расцепляется с затвором, а затвор по инерции уходит дальше назад, выбрасывая гильзу. В MG 3 и MG 42 сцепление ствола с затвором происходит с помощью роликов (роликовое запирание), что позволяет достичь огромной скорострельности.\n• Плюсы: выдерживает мощные патроны при компактных размерах и небольшом весе.\n• Минусы: подвижный ствол конструктивно сложнее неподвижного."
+        },
+        {
+          "heading": "4. Газоотвод с длинным ходом поршня (Long-Stroke Gas Piston)",
+          "body": "Примеры из базы: АК-74, АКМ, ПКМ, M249 SAW, M1 Garand.\n\nСамая известная «армейская» схема, прославившаяся своей безотказностью в грязи, песке и морозе.\n• Как работает: в стенке ствола есть небольшое отверстие. Когда пуля проходит мимо него, часть пороховых газов попадает в газовую камеру и толкает поршень, жёстко соединённый с затворной рамой. Поршень движется назад вместе с рамой на всю длину её хода — отсюда и название «длинный ход».\n• Плюсы: огромная энергия отката «перемалывает» грязь и нагар; пороховые газы почти не попадают внутрь ствольной коробки.\n• Минусы: массивная подвижная группа создаёт ощутимый импульс отдачи и колебания оружия при стрельбе очередями."
+        },
+        {
+          "heading": "5. Газоотвод с коротким ходом поршня (Short-Stroke Gas Piston)",
+          "body": "Примеры из базы: HK416, FN SCAR-L / H, CZ Bren 2, HK G36, СВД, СКС.\n\nЗолотой стандарт большинства современных штурмовых винтовок и марксманских систем.\n• Как работает: пороховые газы толкают лёгкий поршень, но он не соединён жёстко с затворной рамой. Поршень проходит всего 1–2 сантиметра, резко передаёт короткий импульс («пинок») затворной раме и сразу возвращается на место под действием собственной пружины, а рама дальше откатывается по инерции.\n• Плюсы: меньше подвижной массы → мягче отдача и выше точность по сравнению с длинным ходом; ствольная коробка остаётся чистой и меньше греется.\n• Минусы: больше мелких деталей, чем в классическом АК."
+        },
+        {
+          "heading": "6. Прямой газоотвод (Direct Impingement)",
+          "body": "Примеры из базы: M16A1, M4A1.\n\nФирменная схема платформы AR-15, разработанная Юджином Стоунером.\n• Как работает: здесь вообще нет отдельного газового поршня и штока. Пороховые газы из ствола по тонкой газовой трубке подаются напрямую внутрь затворной рамы, где и выполняют роль поршня, толкая её назад.\n• Плюсы: минимальный вес, почти нет смещения центра тяжести при выстреле, очень мягкая линейная отдача и высокая точность стрельбы.\n• Минусы: горячие пороховые газы и нагар попадают прямо в ствольную коробку, поэтому оружие требует более регулярной чистки и смазки (особенно при стрельбе с глушителем)."
+        },
+        {
+          "heading": "Короткая шпаргалка",
+          "body": "• Нужна максимальная простота под пистолетный патрон → свободный затвор (ПМ, MP 40).\n• Нужна живучесть в любых условиях → газоотвод с длинным ходом поршня (АК-74, ПКМ).\n• Нужен баланс точности, чистоты и надёжности → короткий ход поршня (HK416, SCAR, Bren 2).\n• Нужны минимальный вес и мягкая отдача → прямой газоотвод (M4A1, M16A1)."
+        }
+      ]
+    }
+  },
+  {
+    "id": "bullpup-guide",
+    "category": {
+      "ua": "Будова зброї",
+      "en": "Mechanics",
+      "ru": "Устройство"
+    },
+    "title": {
+      "ua": "Схема булл-пап (Bullpup): плюси, мінуси та міфи",
+      "en": "Bullpup Layout: Pros, Cons & Myths",
+      "ru": "Схема булл-пап (Bullpup): плюсы, минусы и мифы"
+    },
+    "summary": {
+      "ua": "",
+      "en": "",
+      "ru": ""
+    },
+    "sections": {
+      "ua": [
+        {
+          "heading": "Що таке булл-пап",
+          "body": "Булл-пап (bullpup) — це компонування зброї, за якого ударно-спусковий механізм і магазин розташовані у прикладі, позаду спускового гачка та пістолетної ручки.\n\nГоловна ідея проста: прибрати «порожній» простір звичайного приклада і зсунути затворну групу максимально назад. У результаті зброя стає помітно коротшою, але довжина ствола залишається такою самою, як у повнорозмірної гвинтівки.\n\nПриклади з нашої бази: Вулкан-М («Малюк»), FN F2000, FN P90, Kel-Tec KSG."
+        },
+        {
+          "heading": "Головні плюси",
+          "body": "• Компактність без втрати балістики: наприклад, український «Малюк» має такий самий повноцінний ствол, як АК-74, але коротший за нього більш ніж на 20 см. Куля зберігає повну початкову швидкість і купчастість, а зі зброєю набагато зручніше працювати в будівлях, окопах і всередині бронетехніки.\n• Зручний баланс: центр ваги зміщений ближче до плеча стрільця, а не тягне ствол донизу. Це дозволяє довше утримувати зброю на вазі й навіть стріляти однією рукою, якщо друга зайнята або поранена.\n• Менші габарити з глушником: звичайний автомат із «банкою» перетворюється на незручне «весло», а булл-пап із глушником за довжиною приблизно дорівнює стандартному карабіну."
+        },
+        {
+          "heading": "Головні мінуси",
+          "body": "• «Важчий» спуск: спусковий гачок розташований далеко від самого УСМ, тому їх з'єднує довга тяга. Через це спуск у більшості булл-папів відчувається менш чітким і тугішим, ніж у класичних гвинтівок.\n• Повільніше та незвичніше перезаряджання: магазин вставляється під пахвою, поза полем зору стрільця. Щоб довести зміну магазина до автоматизму (особливо у стресі та в бронежилеті), потрібно більше тренувань.\n• Близькість затвора до обличчя: гільзи викидаються просто біля щоки, а звук роботи автоматики й порохові гази відчуваються сильніше.\n• Проблема стрільби з «незручного» плеча: у класичних булл-папах при перекладанні на ліве плече гарячі гільзи можуть летіти прямо в обличчя. Сучасні конструктори вирішують це по-різному: у FN F2000 гільзи виводяться вперед через спеціальний канал, а у FN P90 та Kel-Tec KSG — суворо вниз.\n• Не можна скласти приклад: оскільки всередині приклада знаходиться вся механіка, зробити зброю ще коротшою для транспортування неможливо."
+        },
+        {
+          "heading": "Популярні міфи про булл-папи",
+          "body": "• Міф 1: «Булл-пап — це суперсучасна розробка XXI століття».\nНасправді перші патенти та дослідні зразки з'явилися ще на початку XX століття (британський карабін Thorneycroft 1901 року), а масовий перехід армій почався в 1970-х (австрійський Steyr AUG, французький FAMAS).\n• Міф 2: «З булл-папа неможливо стріляти шульзі».\nЦе справедливо лише для старих моделей без переналаштування. У сучасних зразках або передбачено викид гільз уперед/вниз (FN F2000, FN P90, Kel-Tec KSG), або затвор і шторку можна переставити на інший бік.\n• Міф 3: «Булл-пап повністю замінить класику».\nПрактика показала зворотне: багато армій (наприклад, Франція, яка змінила FAMAS на HK416) повернулися до класичного компонування заради простоти навчання, ергономіки та зручної модульності. Булл-пап залишився чудовим спеціалізованим інструментом — особливо для спецпідрозділів, штурмових груп і екіпажів техніки."
+        }
+      ],
+      "en": [
+        {
+          "heading": "What Is a Bullpup?",
+          "body": "A bullpup is a firearm configuration in which the action and magazine are positioned inside the buttstock, behind the trigger and pistol grip.\n\nThe core idea is simple: eliminate the 'empty' space of a traditional stock and shift the receiver all the way back. The weapon becomes significantly shorter overall while keeping the exact same full-length barrel as a conventional rifle.\n\nCatalog examples: Malyuk (Vulcan-M), FN F2000, FN P90, Kel-Tec KSG."
+        },
+        {
+          "heading": "Main Advantages",
+          "body": "• Compact size without ballistic loss: Ukraine's Malyuk, for example, keeps the full barrel length of an AK-74 while being over 20 cm shorter. Bullets retain full muzzle velocity and accuracy, yet the rifle is far easier to maneuver in buildings, trenches, and armored vehicles.\n• Rearward balance: the center of gravity sits close to the shooter's shoulder instead of pulling the muzzle down, reducing fatigue and making one-handed control easier if the support hand is busy or injured.\n• Suppressor-friendly length: adding a suppressor turns a conventional rifle into an unwieldy pole, whereas a suppressed bullpup stays roughly the length of a standard carbine."
+        },
+        {
+          "heading": "Main Drawbacks",
+          "body": "• Heavier trigger feel: because the trigger sits far ahead of the actual fire-control group, a long linkage bar connects them — often resulting in a heavier, less crisp trigger pull than conventional rifles.\n• Less intuitive reloads: the magazine well sits under the armpit out of the shooter's peripheral vision, requiring more practice to master under stress and in body armor.\n• Action close to the face: ejection occurs right beside the cheek, making mechanical noise and gas blowback more noticeable.\n• Off-shoulder shooting challenges: switching to the weak shoulder on older bullpups can send hot brass into the shooter's face. Modern designs solve this via forward ejection tubes (FN F2000) or downward ejection (FN P90, Kel-Tec KSG).\n• No folding stock: since the receiver occupies the stock, the weapon cannot be folded shorter for transport."
+        },
+        {
+          "heading": "Common Bullpup Myths",
+          "body": "• Myth 1: 'Bullpups are a 21st-century invention.'\nIn reality, early patents and prototypes date back to the early 1900s (such as the 1901 British Thorneycroft carbine), and widespread military adoption began in the 1970s (Steyr AUG, FAMAS).\n• Myth 2: 'Left-handed shooters can't use bullpups.'\nThat only applies to older fixed-ejection designs. Modern bullpups either eject forward/downward (FN F2000, FN P90, Kel-Tec KSG) or allow quick left/right bolt conversion.\n• Myth 3: 'Bullpups will completely replace conventional rifles.'\nExperience proved otherwise: several militaries (including France replacing the FAMAS with the HK416) returned to conventional layouts for simpler training, ergonomics, and modularity. Bullpups remain an outstanding specialized tool — especially for SOF, assault teams, and vehicle crews."
+        }
+      ],
+      "ru": [
+        {
+          "heading": "Что такое булл-пап",
+          "body": "Булл-пап (bullpup) — это компоновка оружия, при которой ударно-спусковой механизм и магазин расположены в прикладе, позади спускового крючка и пистолетной рукоятки.\n\nГлавная идея проста: убрать «пустое» пространство обычного приклада и сдвинуть затворную группу максимально назад. В результате оружие становится заметно короче, но длина ствола остаётся такой же, как у полноразмерной винтовки.\n\nПримеры из нашей базы: Вулкан-М («Малюк»), FN F2000, FN P90, Kel-Tec KSG."
+        },
+        {
+          "heading": "Главные плюсы",
+          "body": "• Компактность без потери баллистики: например, украинский «Малюк» имеет такой же полноценный ствол, как АК-74, но при этом короче его более чем на 20 см. Пуля сохраняет полную начальную скорость и кучность, а с оружием гораздо удобнее работать в зданиях, окопах и внутри бронетехники.\n• Удобный баланс: центр тяжести смещён ближе к плечу стрелка, а не тянет ствол вниз. Это позволяет дольше удерживать оружие на весу и даже стрелять с одной руки, если вторая занята или ранена.\n• Меньше габариты с глушителем: обычный автомат с «банкой» превращается в неудобное «весло», а булл-пап с глушителем по длине примерно равен стандартному карабину."
+        },
+        {
+          "heading": "Главные минусы",
+          "body": "• Более «тяжёлый» спуск: спусковой крючок находится далеко от самого УСМ, поэтому их соединяет длинная тяга. Из-за этого спуск у большинства булл-папов ощущается менее чётким и более тугим, чем у классических винтовок.\n• Медленнее и непривычнее перезарядка: магазин вставляется под мышкой, вне поля зрения стрелка. Чтобы довести смену магазина до автоматизма (особенно в стрессе и в бронежилете), нужно больше тренировок.\n• Близость затвора к лицу: гильзы выбрасываются прямо возле щеки, а звук работы автоматики и пороховые газы ощущаются сильнее.\n• Проблема стрельбы с «неудобного» плеча: в классических булл-папах при перекладке на левое плечо горячие гильзы могут лететь прямо в лицо. Современные конструкторы решают это по-разному: у FN F2000 гильзы выводятся вперёд через специальный канал, а у FN P90 и Kel-Tec KSG — строго вниз.\n• Нельзя сложить приклад: поскольку внутри приклада находится вся механика, сделать оружие ещё короче для транспортировки невозможно."
+        },
+        {
+          "heading": "Популярные мифы о булл-папах",
+          "body": "• Миф 1: «Булл-пап — это суперсовременная разработка XXI века».\nНа самом деле первые патенты и опытные образцы появились ещё в начале XX века (британский карабин Thorneycroft 1901 года), а массовый переход армий начался в 1970-х (австрийский Steyr AUG, французский FAMAS).\n• Миф 2: «Из булл-папа невозможно стрелять левше».\nЭто справедливо только для старых моделей без перенастройки. В современных образцах либо предусмотрен выброс гильз вперёд/вниз (FN F2000, FN P90, Kel-Tec KSG), либо затвор и шторку можно переставить на другую сторону.\n• Миф 3: «Булл-пап полностью заменит классику».\nПрактика показала обратное: многие армии (например, Франция, сменившая FAMAS на HK416) вернулись к классической компоновке ради простоты обучения, эргономики и удобной модульности. Булл-пап остался отличным специализированным инструментом — особенно для спецподразделений, штурмовых групп и экипажей техники."
+        }
+      ]
+    }
   }
 ];
 
