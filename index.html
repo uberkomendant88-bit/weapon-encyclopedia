@@ -660,7 +660,8 @@ const I18N = {
       "Fragmentation": "Осколкова",
       "Smoke": "Димова",
       "Stun": "Світлошумова",
-      "Tear gas": "Сльозогінна"
+      "Tear gas": "Сльозогінна",
+      "Thermobaric": "Термобарична"
     }
   },
   en: {
@@ -734,7 +735,8 @@ const I18N = {
       "Fragmentation": "Fragmentation",
       "Smoke": "Smoke",
       "Stun": "Stun",
-      "Tear gas": "Tear gas"
+      "Tear gas": "Tear gas",
+      "Thermobaric": "Thermobaric"
     }
   },
   ru: {
@@ -808,7 +810,8 @@ const I18N = {
       "Fragmentation": "Осколочная",
       "Smoke": "Дымовая",
       "Stun": "Светошумовая",
-      "Tear gas": "Слезоточивая"
+      "Tear gas": "Слезоточивая",
+      "Thermobaric": "Термобарическая"
     }
   }
 };
@@ -1142,6 +1145,104 @@ const KNOWLEDGE_ARTICLES = [
         {
           "heading": "Разновидности по длине патронника (гильзы)",
           "body": "Патроны 12 калибра также различаются по длине раскрытой (стреляной) гильзы:\n• 12/65 мм — старый охотничий стандарт.\n• 12/70 мм (2¾\") — главный мировой стандарт для большинства ружей.\n• 12/76 мм «Magnum» (3\") — усиленный патрон с увеличенной навеской.\n• 12/89 мм «Super Magnum» (3½\") — мощный патрон, созданный в основном под стальную дробь.\n\nПравило безопасности: в ружьё можно заряжать патрон равной или меньшей длины, чем указано на стволе (в патронник 12/76 можно ставить 12/70), но нельзя использовать более длинный патрон в коротком патроннике — это резко повышает давление и может привести к разрыву ствола."
+        }
+      ]
+    }
+  },
+  {
+    "id": "calibers-guide",
+    "category": {
+      "ua": "Боєприпаси",
+      "en": "Ammunition",
+      "ru": "Боеприпасы"
+    },
+    "title": {
+      "ua": "Калібри набоїв: як читати маркування та чим вони відрізняються",
+      "en": "Cartridge Calibers: How to Read Markings & Differences",
+      "ru": "Калибры патронов: как читать маркировку и чем они отличаются"
+    },
+    "summary": {
+      "ua": "",
+      "en": "",
+      "ru": ""
+    },
+    "sections": {
+      "ua": [
+        {
+          "heading": "Що таке калібр",
+          "body": "Калібр — це головна характеристика набою та зброї, яка показує їхню сумісність і безпосередньо впливає на віддачу, дальність та потужність пострілу. Новачків часто плутає те, що поруч стоять зовсім різні позначення: 9×19 мм, .45 ACP, 7.62×54 мм R і 12/70. Насправді все просто — у світі склалися три основні системи маркування."
+        },
+        {
+          "heading": "Три головні системи позначення",
+          "body": "• Метрична система (Європа, Україна, колишній СРСР): розміри вказуються в міліметрах через знак множення. Перше число — діаметр кулі (або каналу ствола), друге — довжина гільзи. Наприклад, 9×19 мм — куля 9 мм і гільза 19 мм; 5.45×39 мм — куля 5,45 мм і гільза 39 мм. Іноді додають літери: R (rimmed) означає гільзу з виступаючою закраїною (як у 7.62×54 мм R), а NATO, ПМ, ТТ або Parabellum — стандарт чи модель.\n• Дюймова система (США, Велика Британія): калібр вимірюють у частках дюйма, а нуль перед крапкою зазвичай опускають. Щоб перевести дюйми в міліметри, достатньо помножити число на 25,4: .45 ACP ≈ 11,43 мм, .50 BMG ≈ 12,7 мм, .223 Rem ≈ 5,56 мм, .308 Win ≈ 7,62 мм. Слова поруч позначають розробника або тип набою (ACP, Remington, Winchester, BMG).\n• Гладкоствольна система (рушниці): використовується старовинна вагова система (12/70, 16, 20), де перше число показує, скільки круглих куль можна відлити з одного фунта свинцю, а друге — довжину гільзи в міліметрах. Тут діє зворотне правило: чим менше число, тим ширший ствол (детальніше — у статті про 12 калібр)."
+        },
+        {
+          "heading": "Чому «9 мм» і «7.62» не завжди однакові за діаметром?",
+          "body": "У нарізному стволі є виступи (поля) і заглиблення (нарізи). В одних країнах калібр історично вимірювали по полях (вужчій частині ствола), а в інших — по нарізах (ширшій частині).\n\nЧерез це реальний діаметр кулі може трохи відрізнятися від номінального числа в назві. Наприклад, обидва набої — 9×18 мм ПМ і 9×19 мм — називають «дев’ятками», але реальний діаметр кулі у ПМ становить 9,27 мм, а у 9×19 — 9,02 мм."
+        },
+        {
+          "heading": "Основні класи боєприпасів за призначенням",
+          "body": "• Пістолетні (9×18, 9×19, .45 ACP, 7.62×25, 7.65×17) — короткі набої для ближнього бою (зазвичай до 50–100 м), розраховані на компактну зброю та контрольовану віддачу.\n• Малокаліберні PDW (4.6×30, 5.7×28) — мініатюрні «гвинтівкові» за формою набої з високою швидкістю кулі для компактної зброї самооборони, здатної пробивати легкі бронежилети до 200 м.\n• Проміжні (5.45×39, 5.56×45, 7.62×39, а також дозвуковий 9×39) — «золота середина» між пістолетними та гвинтівковими: забезпечують ефективний вогонь на 300–500 м при помірній віддачі та вазі боєкомплекту.\n• Гвинтівково-кулеметні (7.62×51 NATO, 7.62×54 мм R) — повнорозмірні потужні набої з високою енергією для снайперських гвинтівок і єдиних кулеметів на дистанціях 600–1000 м і більше.\n• Великокаліберні (12.7×99 / .50 BMG) — важкі боєприпаси для ураження техніки, укриттів і цілей на наддалеких дистанціях (1500+ м)."
+        },
+        {
+          "heading": "Шпаргалка популярних відповідностей (дюйми ↔ міліметри)",
+          "body": "• .32 ACP = 7.65×17 мм\n• .45 ACP = 11.43×23 мм\n• .223 Remington ≈ 5.56×45 мм NATO\n• .308 Winchester ≈ 7.62×51 мм NATO\n• .50 BMG = 12.7×99 мм"
+        },
+        {
+          "heading": "Важливі правила сумісності",
+          "body": "• Однакова перша цифра не означає сумісність: 7.62×25, 7.62×39, 7.62×51 і 7.62×54 мм R — це чотири абсолютно різні боєприпаси різної довжини, форми та потужності. Те саме стосується 9×18 і 9×19.\n• Обережніше зі «схожими» парами: цивільний .223 Remington та армійський 5.56×45 мм NATO виглядають майже однаково, але у 5.56 NATO вищий робочий тиск і трохи інша геометрія патронника. Зі зброї під 5.56 NATO зазвичай можна стріляти набоями .223 Rem, а навпаки — небезпечно.\n• Головне правило: маркування на набої завжди має точно збігатися з маркуванням на стволі або ствольній коробці зброї."
+        }
+      ],
+      "en": [
+        {
+          "heading": "What is a Caliber",
+          "body": "Caliber is the primary specification of both ammunition and firearms, defining compatibility and directly shaping recoil, range, and stopping power. Beginners are often puzzled by seeing completely different notations side by side: 9×19mm, .45 ACP, 7.62×54mmR, and 12/70. In reality, it is straightforward — the world relies on three main marking systems."
+        },
+        {
+          "heading": "The Three Main Marking Systems",
+          "body": "• Metric system (Europe, Ukraine, former USSR): dimensions are listed in millimeters separated by a multiplication sign. The first number is the bullet (or bore) diameter; the second is the case length. For example, 9×19mm means a 9 mm bullet in a 19 mm case; 5.45×39mm means a 5.45 mm bullet in a 39 mm case. Letters may be added: R (rimmed) indicates a rimmed case (like 7.62×54mmR), while NATO, PM, TT, or Parabellum denote a standard or model.\n• Imperial / inch system (USA, UK): caliber is measured in fractions of an inch, typically omitting the leading zero. To convert inches to millimeters, multiply by 25.4: .45 ACP ≈ 11.43 mm, .50 BMG ≈ 12.7 mm, .223 Rem ≈ 5.56 mm, .308 Win ≈ 7.62 mm. Accompanying words identify the developer or type (ACP, Remington, Winchester, BMG).\n• Smoothbore gauge system (shotguns): uses a historic weight-based system (12/70, 16, 20), where the first number indicates how many equal lead spheres can be cast from one pound of lead, and the second gives the shell length in millimeters. Here the inverse rule applies: the smaller the number, the wider the barrel (see the dedicated 12 Gauge article for details)."
+        },
+        {
+          "heading": "Why '9mm' and '7.62' Don't Always Have the Same Exact Diameter",
+          "body": "Inside a rifled barrel there are raised ridges (lands) and recessed channels (grooves). Some countries historically measured caliber across the lands (the narrower diameter), while others measured across the grooves (the wider diameter).\n\nBecause of this, actual bullet diameter can differ slightly from the nominal name. For instance, both 9×18mm Makarov and 9×19mm Parabellum are called '9mm', yet a 9×18mm bullet actually measures 9.27 mm, while a 9×19mm bullet measures 9.02 mm."
+        },
+        {
+          "heading": "Main Ammunition Classes by Role",
+          "body": "• Pistol cartridges (9×18, 9×19, .45 ACP, 7.62×25, 7.65×17) — compact rounds for close-quarters use (typically up to 50–100 m), balancing compact weapon size with controllable recoil.\n• Small-caliber PDW rounds (4.6×30, 5.7×28) — miniature rifle-shaped high-velocity rounds built for personal defense weapons capable of penetrating light body armor out to 200 m.\n• Intermediate cartridges (5.45×39, 5.56×45, 7.62×39, plus subsonic 9×39) — the middle ground between pistol and full-power rifle rounds, enabling effective fire at 300–500 m with manageable recoil and lighter ammo loads.\n• Full-power rifle & MG cartridges (7.62×51 NATO, 7.62×54mmR) — high-energy rounds for sniper rifles and general-purpose machine guns at 600–1,000+ m.\n• Heavy / anti-materiel cartridges (12.7×99 / .50 BMG) — heavy rounds designed to defeat light armor, cover, and targets beyond 1,500 m."
+        },
+        {
+          "heading": "Quick Conversion Cheat Sheet (Inches ↔ Millimeters)",
+          "body": "• .32 ACP = 7.65×17 mm\n• .45 ACP = 11.43×23 mm\n• .223 Remington ≈ 5.56×45 mm NATO\n• .308 Winchester ≈ 7.62×51 mm NATO\n• .50 BMG = 12.7×99 mm"
+        },
+        {
+          "heading": "Key Compatibility Rules",
+          "body": "• Matching first numbers do NOT mean compatibility: 7.62×25, 7.62×39, 7.62×51, and 7.62×54mmR are four completely different cartridges in length, shape, and power. The same applies to 9×18 and 9×19.\n• Watch out for 'near-identical' pairs: civilian .223 Remington and military 5.56×45mm NATO look almost identical, but 5.56 NATO operates at higher pressure and uses slightly different chamber geometry. A 5.56 NATO rifle can safely fire .223 Rem, whereas firing 5.56 NATO in a .223 Rem chamber can be unsafe.\n• Golden rule: the headstamp and box marking must always exactly match the caliber stamped on the firearm's barrel or receiver."
+        }
+      ],
+      "ru": [
+        {
+          "heading": "Что такое калибр",
+          "body": "Калибр — это главная характеристика патрона и оружия, которая показывает их совместимость и напрямую влияет на отдачу, дальность и мощность выстрела. Новичков часто путает то, что рядом стоят совершенно непохожие обозначения: 9×19 мм, .45 ACP, 7.62×54 мм R и 12/70. На самом деле всё просто — в мире сложились три основные системы маркировки."
+        },
+        {
+          "heading": "Три главные системы обозначения",
+          "body": "• Метрическая система (Европа, Украина, бывший СССР): размеры указываются в миллиметрах через знак умножения. Первое число — диаметр пули (или канала ствола), второе — длина гильзы. Например, 9×19 мм — пуля 9 мм и гильза 19 мм; 5.45×39 мм — пуля 5,45 мм и гильза 39 мм. Иногда добавляют буквы: R (rimmed) означает гильзу с выступающей закраиной (как у 7.62×54 мм R), а NATO, ПМ, ТТ или Parabellum — стандарт или модель.\n• Дюймовая система (США, Великобритания): калибр измеряют в долях дюйма, причём ноль перед точкой обычно не пишут. Чтобы быстро перевести дюймы в миллиметры, достаточно умножить число на 25,4: .45 ACP ≈ 11,43 мм, .50 BMG ≈ 12,7 мм, .223 Rem ≈ 5,56 мм, .308 Win ≈ 7,62 мм. Слова рядом обозначают разработчика или тип патрона (ACP, Remington, Winchester, BMG).\n• Гладкоствольная система (ружья): используется старинная весовая система (12/70, 16, 20), где первая цифра показывает, сколько круглых пуль можно отлить из одного фунта свинца, а вторая — длину гильзы в миллиметрах. Здесь действует обратное правило: чем меньше число, тем шире ствол (подробнее — в отдельной статье про 12 калибр)."
+        },
+        {
+          "heading": "Почему «9 мм» и «7.62» не всегда одинаковы по диаметру?",
+          "body": "В нарезном стволе есть выступы (поля) и углубления (нарезы). В одних странах калибр исторически измеряли по полям (узкой части ствола), а в других — по нарезам (широкой части).\n\nИз-за этого реальный диаметр пули может слегка отличаться от номинального числа в названии. Например, оба патрона — 9×18 мм ПМ и 9×19 мм — называются «девятками», но реальный диаметр пули у ПМ составляет 9,27 мм, а у 9×19 — 9,02 мм."
+        },
+        {
+          "heading": "Основные классы боеприпасов по назначению",
+          "body": "• Пистолетные (9×18, 9×19, .45 ACP, 7.62×25, 7.65×17) — короткие патроны для ближнего боя (обычно до 50–100 м), рассчитанные на компактное оружие и контролируемую отдачу.\n• Малокалиберные PDW (4.6×30, 5.7×28) — миниатюрные «винтовочные» по форме патроны с высокой скоростью пули для компактного оружия самообороны, способного пробивать лёгкие бронежилеты на дистанции до 200 м.\n• Промежуточные (5.45×39, 5.56×45, 7.62×39, а также дозвуковой 9×39) — «золотая середина» между пистолетными и винтовочными: позволяют вести эффективный огонь на 300–500 м при умеренной отдаче и весе боекомплекта.\n• Винтовочно-пулемётные (7.62×51 NATO, 7.62×54 мм R) — полноразмерные мощные патроны с высокой энергией для снайперских винтовок и единых пулемётов на дистанциях 600–1000 м и более.\n• Крупнокалиберные (12.7×99 / .50 BMG) — тяжёлые боеприпасы для поражения техники, укрытий и целей на сверхдальних дистанциях (1500+ м)."
+        },
+        {
+          "heading": "Шпаргалка популярных соответствий (дюймы ↔ миллиметры)",
+          "body": "• .32 ACP = 7.65×17 мм\n• .45 ACP = 11.43×23 мм\n• .223 Remington ≈ 5.56×45 мм NATO\n• .308 Winchester ≈ 7.62×51 мм NATO\n• .50 BMG = 12.7×99 мм"
+        },
+        {
+          "heading": "Важные правила совместимости",
+          "body": "• Одинаковая первая цифра не означает совместимость: 7.62×25, 7.62×39, 7.62×51 и 7.62×54 мм R — это четыре совершенно разных боеприпаса разной длины, формы и мощности. То же самое касается 9×18 и 9×19.\n• Осторожнее с «похожими» парами: гражданский .223 Remington и армейский 5.56×45 мм NATO выглядят почти одинаково, но у 5.56 NATO выше рабочее давление и немного другая геометрия патронника. Из оружия под 5.56 NATO обычно можно стрелять патронами .223 Rem, а вот наоборот — небезопасно.\n• Главное правило: маркировка на патроне всегда должна точно совпадать с маркировкой на стволе или ствольной коробке оружия."
         }
       ]
     }
@@ -2828,6 +2929,763 @@ const WEAPONS_DB = [
       ua: ["Бронепробиття базової версії — до 260 мм", "Самоліквідатор на дистанції ~900 м"],
       en: ["Baseline armor penetration up to 260 mm RHA", "Self-destruct at ~900 m"],
       ru: ["Бронепробиваемость базовой версии — до 260 мм", "Самоликвидатор на дистанции ~900 м"]
+    }
+  },
+  {
+    "id": "tm83",
+    "cat": "mines",
+    "year": 1983,
+    "period": "coldwar",
+    "caliber": "Anti-tank",
+    "country": {
+      "ua": "СРСР",
+      "en": "USSR",
+      "ru": "СССР"
+    },
+    "name": {
+      "ua": "ТМ-83",
+      "en": "TM-83",
+      "ru": "ТМ-83"
+    },
+    "specs": {
+      "type": "Протитанкова, протибортова (ударне ядро)",
+      "weight": "20.4 кг",
+      "expWeight": "9.6 кг (ТГ-40/60)",
+      "length": "455 мм",
+      "width": "377 мм",
+      "height": "440 мм",
+      "range": "5–50 м",
+      "body": "Метал"
+    },
+    "desc": {
+      "ua": "Радянська протитанкова протибортова міна, що вражає бронетехніку в бокову проєкцію ударним ядром на дистанції від 5 до 50 метрів. Оснащена комбінованим сейсмічним та оптичним (інфрачервоним) датчиком цілі; також може застосовуватися у керованому варіанті.",
+      "en": "Soviet off-route anti-tank mine that engages armored vehicles from the side using an explosively formed penetrator (EFP) at distances of 5 to 50 m. Equipped with combined seismic and optical (infrared) sensors, or command-detonated.",
+      "ru": "Советская противотанковая противобортовая мина, поражающая бронетехнику в борт ударным ядром на дистанции от 5 до 50 метров. Оснащена комбинированным сейсмическим и оптическим (инфракрасным) датчиком цели; также применяется в управляемом варианте."
+    },
+    "features": {
+      "ua": [
+        "Ураження броні ударним ядром (до 100 мм на 50 м)",
+        "Сейсмічний + інфрачервоний датчик цілі",
+        "Час бойової роботи до 30 діб"
+      ],
+      "en": [
+        "EFP warhead (penetrates up to 100 mm RHA at 50 m)",
+        "Seismic + infrared dual target sensor",
+        "Active operational life up to 30 days"
+      ],
+      "ru": [
+        "Поражение брони ударным ядром (до 100 мм на 50 м)",
+        "Сейсмический и инфракрасный датчик цели",
+        "Время боевой работы до 30 суток"
+      ]
+    }
+  },
+  {
+    "id": "at2",
+    "cat": "mines",
+    "year": 1981,
+    "period": "coldwar",
+    "caliber": "Anti-tank",
+    "country": {
+      "ua": "Німеччина",
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "name": {
+      "ua": "AT2",
+      "en": "AT2",
+      "ru": "AT2"
+    },
+    "specs": {
+      "type": "Протитанкова, кумулятивна (дистанційна)",
+      "weight": "2.22 кг",
+      "expWeight": "0.91 кг (RDX/TNT)",
+      "diameter": "103.5 мм",
+      "height": "128 мм",
+      "body": "Метал / пластик"
+    },
+    "desc": {
+      "ua": "Німецька протитанкова протиднищева міна дистанційного мінування (встановлюється артилерією, РСЗВ або мінними загороджувачами). Після приземлення відкидні металеві лапки ставлять корпус у вертикальне положення; підривник спрацьовує від тонкого контактного штиря-антени або магнітного впливу.",
+      "en": "German scatterable anti-tank belly-attack mine deployed via artillery, MLRS, or mine-laying systems. Spring-loaded metal legs right the mine upon landing; initiated by a thin scratch-wire sensor or anti-handling device.",
+      "ru": "Немецкая противотанковая противоднищевая мина дистанционного минирования (устанавливается артиллерией, РСЗО или минными заградителями). После приземления откидные лапки ориентируют корпус вертикально; срабатывает от тонкого штыря-антенны."
+    },
+    "features": {
+      "ua": [
+        "Самоорієнтація на ґрунті за допомогою 5–6 пружинних лапок",
+        "Кумулятивний заряд (пробиття понад 140 мм)",
+        "Програмований самоліквідатор (від годин до 4 діб)"
+      ],
+      "en": [
+        "Self-righting spring metal legs",
+        "Shaped-charge warhead (>140 mm RHA penetration)",
+        "Programmable self-destruct timer (hours to 4 days)"
+      ],
+      "ru": [
+        "Самоориентация на грунте с помощью пружинных лапок",
+        "Кумулятивный заряд (пробитие более 140 мм)",
+        "Программируемый самоликвидатор (от часов до 4 суток)"
+      ]
+    }
+  },
+  {
+    "id": "pmn1",
+    "cat": "mines",
+    "year": 1950,
+    "period": "coldwar",
+    "caliber": "Anti-personnel",
+    "country": {
+      "ua": "СРСР",
+      "en": "USSR",
+      "ru": "СССР"
+    },
+    "name": {
+      "ua": "ПМН-1 (ПМН)",
+      "en": "PMN-1 (PMN)",
+      "ru": "ПМН-1 (ПМН)"
+    },
+    "specs": {
+      "type": "Протипіхотна, фугасна, натискної дії",
+      "weight": "0.55 кг",
+      "expWeight": "0.2 кг (тротил)",
+      "diameter": "110 мм",
+      "height": "53 мм",
+      "trigger": "8–25 кгс",
+      "body": "Бакеліт (пластмаса)"
+    },
+    "desc": {
+      "ua": "Класична радянська протипіхотна фугасна міна натискної дії з бакелітовим корпусом коричневого кольору та чорним гумовим ковпаком. Відрізняється великою масою заряду (200 г тротилу), не має самоліквідатора та не підлягає знешкодженню.",
+      "en": "Classic Soviet blast anti-personnel pressure mine with a brown bakelite body and black rubber pressure cap. Contains an unusually large 200 g TNT charge, has no self-destruct mechanism, and is strictly non-neutralizable.",
+      "ru": "Классическая советская противопехотная фугасная мина нажимного действия с коричневым бакелитовым корпусом и чёрным резиновым колпаком. Отличается мощным зарядом (200 г тротила), не имеет самоликвидатора и не подлежит обезвреживанию."
+    },
+    "features": {
+      "ua": [
+        "Потужний заряд тротилу — 200 г",
+        "Невилучна, без самоліквідатора",
+        "Металорізний сповільнювач переведення у бойовий стан"
+      ],
+      "en": [
+        "Large 200 g TNT main charge",
+        "No self-destruct; unsafe to disarm",
+        "Lead-shear arming delay mechanism"
+      ],
+      "ru": [
+        "Мощный заряд тротила — 200 г",
+        "Без самоликвидатора, не подлежит обезвреживанию",
+        "Металлоэлемент замедления взведения"
+      ]
+    }
+  },
+  {
+    "id": "pmn2",
+    "cat": "mines",
+    "year": 1976,
+    "period": "coldwar",
+    "caliber": "Anti-personnel",
+    "country": {
+      "ua": "СРСР",
+      "en": "USSR",
+      "ru": "СССР"
+    },
+    "name": {
+      "ua": "ПМН-2",
+      "en": "PMN-2",
+      "ru": "ПМН-2"
+    },
+    "specs": {
+      "type": "Протипіхотна, фугасна, натискної дії",
+      "weight": "0.42 кг",
+      "expWeight": "0.1 кг (ТГ-40)",
+      "diameter": "120 мм",
+      "height": "53 мм",
+      "trigger": "5–25 кгс",
+      "body": "Пластмаса"
+    },
+    "desc": {
+      "ua": "Модернізована протипіхотна фугасна міна натискної дії в зеленому (рідше коричневому) пластиковому корпусі з характерним хрестоподібним чорним гумовим датчиком цілі. Пневматичний сповільнювач забезпечує підвищену стійкість до вибухової хвилі засобів розмінування.",
+      "en": "Improved Soviet blast anti-personnel pressure mine in a green (or brown) plastic body with a distinctive cross-shaped black rubber pressure plate. Features a pneumatic delay designed to resist explosive-blast clearance.",
+      "ru": "Модернизированная противопехотная фугасная мина нажимного действия в зелёном (реже коричневом) пластиковом корпусе с характерным крестообразным резиновым датчиком цели. Устойчива к ударной волне средств разминирования."
+    },
+    "features": {
+      "ua": [
+        "Характерний хрестоподібний датчик цілі",
+        "Пневматичний механізм (стійка до ударної хвилі)",
+        "Без самоліквідатора, невилучна"
+      ],
+      "en": [
+        "Distinctive cross-shaped pressure plate",
+        "Blast-resistant pneumatic mechanism",
+        "No self-destruct; non-neutralizable"
+      ],
+      "ru": [
+        "Характерный крестообразный датчик цели",
+        "Пневматический механизм (устойчива к ударной волне)",
+        "Без самоликвидатора, неизвлекаема"
+      ]
+    }
+  },
+  {
+    "id": "pmn4",
+    "cat": "mines",
+    "year": 1984,
+    "period": "coldwar",
+    "caliber": "Anti-personnel",
+    "country": {
+      "ua": "СРСР",
+      "en": "USSR",
+      "ru": "СССР"
+    },
+    "name": {
+      "ua": "ПМН-4",
+      "en": "PMN-4",
+      "ru": "ПМН-4"
+    },
+    "specs": {
+      "type": "Протипіхотна, фугасна, натискної дії",
+      "weight": "0.3 кг",
+      "expWeight": "0.05 кг (ТГ-40)",
+      "diameter": "95 мм",
+      "height": "42 мм",
+      "trigger": "5–15 кгс",
+      "body": "Пластмаса"
+    },
+    "desc": {
+      "ua": "Компактна радянська протипіхотна фугасна міна натискної дії в пластиковому корпусі з ребристою кришкою та захисною металевою стрічкою по периметру. Створена для заміни ПМН і ПМН-2; має менші габарити, високу стійкість до вибухової хвилі засобів розмінування, не має самоліквідатора та не підлягає знешкодженню.",
+      "en": "Compact Soviet blast anti-personnel pressure mine with a plastic body, ribbed pressure cap, and protective metallic band around the rim. Designed to replace the PMN and PMN-2 with smaller dimensions and blast resistance; has no self-destruct mechanism and is strictly non-neutralizable.",
+      "ru": "Компактная советская противопехотная фугасная мина нажимного действия в пластиковом корпусе с ребристой крышкой и защитной металлической лентой по периметру. Создана для замены ПМН и ПМН-2; устойчива к ударной волне средств разминирования, не имеет самоликвидатора и не подлежит обезвреживанию."
+    },
+    "features": {
+      "ua": [
+        "Компактний корпус із ребристою кришкою",
+        "Висока стійкість до ударної хвилі розмінування",
+        "Без самоліквідатора, невилучна"
+      ],
+      "en": [
+        "Compact body with ribbed pressure cap",
+        "Resistant to explosive-blast clearance",
+        "No self-destruct; non-neutralizable"
+      ],
+      "ru": [
+        "Компактный корпус с ребристой крышкой",
+        "Устойчива к ударной волне разминирования",
+        "Без самоликвидатора, неизвлекаема"
+      ]
+    }
+  },
+  {
+    "id": "pfm1",
+    "cat": "mines",
+    "year": 1978,
+    "period": "coldwar",
+    "caliber": "Anti-personnel",
+    "country": {
+      "ua": "СРСР",
+      "en": "USSR",
+      "ru": "СССР"
+    },
+    "name": {
+      "ua": "ПФМ-1 («Пелюстка»)",
+      "en": "PFM-1 ('Butterfly')",
+      "ru": "ПФМ-1 («Лепесток»)"
+    },
+    "specs": {
+      "type": "Протипіхотна, фугасна (дистанційна)",
+      "weight": "75 г",
+      "expWeight": "37 г (ВС-6Д, рідка ВР)",
+      "length": "119 мм",
+      "width": "64 мм",
+      "height": "20 мм",
+      "trigger": "5–25 кгс",
+      "body": "Поліетилен"
+    },
+    "desc": {
+      "ua": "Надзвичайно небезпечна протипіхотна фугасна міна дистанційного мінування, розкидається касетними боєприпасами та авіацією. Має тонкий поліетиленовий корпус зеленого або коричневого кольору у формі крильця, наповнений рідкою вибухівкою. Версія ПФМ-1С оснащена самоліквідатором (1–40 год).",
+      "en": "Highly hazardous scatterable blast anti-personnel mine deployed by rockets, artillery, or aircraft. Features a thin green or brown polyethylene wing-shaped body filled with liquid explosive. The PFM-1S variant includes a self-destruct mechanism (1–40 h).",
+      "ru": "Крайне опасная противопехотная фугасная мина дистанционного минирования, разбрасываемая кассетными боеприпасами. Имеет тонкий зелёный или коричневый полиэтиленовый корпус в форме крылышка с жидким ВВ. Версия ПФМ-1С оснащена самоликвидатором (1–40 ч)."
+    },
+    "features": {
+      "ua": [
+        "Критична небезпека: категорично заборонено торкатись чи наближатись",
+        "Рідка вибухова речовина ВС-6Д, мінімум металу",
+        "Модифікація ПФМ-1С має самоліквідатор (1–40 год)"
+      ],
+      "en": [
+        "Extreme hazard: never touch or approach",
+        "Liquid VS-6D explosive fill, minimal metal",
+        "PFM-1S variant self-destructs in 1–40 hours"
+      ],
+      "ru": [
+        "Критическая опасность: категорически запрещено трогать или приближаться",
+        "Жидкое ВВ ВС-6Д, минимум металла",
+        "Версия ПФМ-1С имеет самоликвидатор (1–40 ч)"
+      ]
+    }
+  },
+  {
+    "id": "pom2",
+    "cat": "mines",
+    "year": 1978,
+    "period": "coldwar",
+    "caliber": "Anti-personnel",
+    "country": {
+      "ua": "СРСР",
+      "en": "USSR",
+      "ru": "СССР"
+    },
+    "name": {
+      "ua": "ПОМ-2",
+      "en": "POM-2",
+      "ru": "ПОМ-2"
+    },
+    "specs": {
+      "type": "Протипіхотна, осколкова (дистанційна)",
+      "weight": "1.5 кг",
+      "expWeight": "0.14 кг (тротил)",
+      "diameter": "63 мм",
+      "height": "180 мм",
+      "trigger": "0.35–0.45 кгс",
+      "body": "Метал",
+      "radius": "16 м"
+    },
+    "desc": {
+      "ua": "Протипіхотна осколкова міна кругового ураження дистанційного мінування. Після приземлення підпружинені лапки ставлять циліндричний корпус вертикально, і міна відстрілює 4 тонкі капронові нитки-датчики довжиною до 9.5 м кожна. Спрацьовує при зачепленні будь-якої нитки або самоліквідується через 4–100 годин.",
+      "en": "Scatterable omni-directional fragmentation anti-personnel mine. Upon landing, spring legs stand it upright and four thin 9.5 m tripwire filaments are ejected radially. Detonates when any filament is disturbed or self-destructs after 4–100 hours.",
+      "ru": "Противопехотная осколочная мина кругового поражения дистанционного минирования. После приземления лапки ставят корпус вертикально, и отстреливаются 4 тонкие капроновые нити длиной до 9.5 м. Срабатывает при задевании нити или самоликвидируется через 4–100 ч."
+    },
+    "features": {
+      "ua": [
+        "4 відстрілювані натяжні нитки довжиною до 9.5 м",
+        "Радіус суцільного ураження — до 16 м",
+        "Самоліквідація: 4–100 год; не підлягає знешкодженню"
+      ],
+      "en": [
+        "4 ejected tripwire filaments up to 9.5 m long",
+        "Lethal fragmentation radius up to 16 m",
+        "Self-destruct: 4–100 h; non-neutralizable"
+      ],
+      "ru": [
+        "4 отстреливаемые натяжные нити длиной до 9.5 м",
+        "Радиус сплошного поражения — до 16 м",
+        "Самоликвидация: 4–100 ч; не обезвреживается"
+      ]
+    }
+  },
+  {
+    "id": "pom3",
+    "cat": "mines",
+    "year": 2015,
+    "period": "modern",
+    "caliber": "Anti-personnel",
+    "country": {
+      "ua": "Росія",
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "name": {
+      "ua": "ПОМ-3 («Медальйон»)",
+      "en": "POM-3 ('Medallion')",
+      "ru": "ПОМ-3 («Медальон»)"
+    },
+    "specs": {
+      "type": "Протипіхотна, вистрибуюча, осколкова",
+      "weight": "1.3 кг",
+      "diameter": "65 мм",
+      "height": "200 мм",
+      "body": "Метал",
+      "radius": "8–13 м (уламки до 16 м)"
+    },
+    "desc": {
+      "ua": "Сучасна протипіхотна вистрибуюча осколкова міна дистанційного мінування (зокрема системою «Земледелие»). Оснащена електронним сейсмічним датчиком цілі, здатним розрізняти кроки людини від тварин чи техніки; при наближенні людини бойова частина вистрибує на висоту 1–1.5 м і вибухає в повітрі.",
+      "en": "Modern Russian scatterable bounding fragmentation mine equipped with an electronic seismic sensor capable of distinguishing human footsteps. When a person approaches, the warhead jumps 1–1.5 m into the air before detonating.",
+      "ru": "Современная противопехотная выпрыгивающая осколочная мина дистанционного минирования (в т.ч. системой «Земледелие»). Оснащена электронным сейсмическим датчиком, отличающим шаги человека; при приближении боевая часть подбрасывается на 1–1.5 м."
+    },
+    "features": {
+      "ua": [
+        "Електронний сейсмічний датчик (реагує на кроки)",
+        "Вистрибуюча БЧ з готовими зубчастими кільцями-уламками",
+        "Самоліквідація через 8 або 24 год; заборонено наближатись"
+      ],
+      "en": [
+        "Electronic seismic footstep sensor",
+        "Bounding warhead with pre-fragmented rings",
+        "Self-destruct in 8 or 24 h; extreme approach hazard"
+      ],
+      "ru": [
+        "Электронный сейсмический датчик (реагирует на шаги)",
+        "Выпрыгивающая БЧ с готовыми осколочными кольцами",
+        "Самоликвидация через 8 или 24 ч; запрещено приближаться"
+      ]
+    }
+  },
+  {
+    "id": "rdg2",
+    "cat": "grenades",
+    "year": 1954,
+    "period": "coldwar",
+    "caliber": "Smoke",
+    "country": {
+      "ua": "СРСР",
+      "en": "USSR",
+      "ru": "СССР"
+    },
+    "name": {
+      "ua": "РДГ-2 (б/ч)",
+      "en": "RDG-2 (White / Black Smoke)",
+      "ru": "РДГ-2 (б/ч)"
+    },
+    "specs": {
+      "type": "Димова (білий / чорний дим)",
+      "weight": "0.5–0.6 кг",
+      "diameter": "56 мм",
+      "height": "220 мм",
+      "burnTime": "60–90 с"
+    },
+    "desc": {
+      "ua": "Ручна димова граната в картонному циліндричному корпусі, призначена для постановки маскувальних димових завіс (довжиною 20–35 м), імітації пожежі техніки та цілевказання. Випускається у варіантах білого (РДГ-2Б) та чорного (РДГ-2Ч) диму; приводиться в дію тертковим запалом.",
+      "en": "Soviet cardboard-bodied hand smoke grenade used to lay screening smoke clouds (20–35 m long), simulate burning vehicles, and mark targets. Produced in white (RDG-2B) and black (RDG-2Ch) smoke versions with a friction igniter.",
+      "ru": "Ручная дымовая граната в картонном корпусе для постановки маскирующих дымовых завес (20–35 м), имитации пожара техники и целеуказания. Выпускается с белым (РДГ-2Б) и чёрным (РДГ-2Ч) дымом; запускается тёрочным воспламенителем."
+    },
+    "features": {
+      "ua": [
+        "Два варіанти диму: білий (Б) та чорний (Ч)",
+        "Простий тертковий запал",
+        "Час інтенсивного димоутворення — 60–90 с"
+      ],
+      "en": [
+        "Two variants: white (B) and black (Ch) smoke",
+        "Simple friction-match igniter",
+        "60–90 seconds dense smoke output"
+      ],
+      "ru": [
+        "Два варианта дыма: белый (Б) и чёрный (Ч)",
+        "Простой тёрочный воспламенитель",
+        "Время дымообразования — 60–90 с"
+      ]
+    }
+  },
+  {
+    "id": "rgt27s",
+    "cat": "grenades",
+    "year": 2018,
+    "period": "modern",
+    "caliber": "Thermobaric",
+    "country": {
+      "ua": "Україна",
+      "en": "Ukraine",
+      "ru": "Украина"
+    },
+    "name": {
+      "ua": "РГТ-27С",
+      "en": "RGT-27S",
+      "ru": "РГТ-27С"
+    },
+    "specs": {
+      "type": "Термобарична",
+      "weight": "0.6 кг",
+      "diameter": "65 мм",
+      "height": "130 мм",
+      "fuseDelay": "3.2–4.2 с",
+      "radius": "13 м³ (у приміщенні)"
+    },
+    "desc": {
+      "ua": "Українська ручна термобарична граната, розроблена для ураження живої сили противника у закритих приміщеннях, бліндажах, окопах та укриттях. При спрацюванні утворює вогняну хмару об'ємом не менше 13 м³ із температурою понад 2500 °C та потужним надлишковим тиском.",
+      "en": "Ukrainian thermobaric hand grenade designed to defeat enemy personnel inside buildings, bunkers, trenches, and shelters. Detonation creates a ~13 m³ fireball exceeding 2,500 °C accompanied by severe overpressure.",
+      "ru": "Украинская ручная термобарическая граната для поражения живой силы в помещениях, блиндажах, окопах и укрытиях. При срабатывании образует огненное облако объёмом не менее 13 м³ с температурой свыше 2500 °C и высоким избыточным давлением."
+    },
+    "features": {
+      "ua": [
+        "Висока ефективність у замкненому просторі (бліндажі, кімнати)",
+        "Температура в зоні реакції понад 2500 °C",
+        "Штатний запал типу УЗРГМ"
+      ],
+      "en": [
+        "Highly effective in enclosed spaces (bunkers, rooms)",
+        "Fireball temperature exceeding 2,500 °C",
+        "Standard UZRGM-type fuze"
+      ],
+      "ru": [
+        "Высокая эффективность в замкнутом пространстве",
+        "Температура в зоне реакции свыше 2500 °C",
+        "Штатный запал типа УЗРГМ"
+      ]
+    }
+  },
+  {
+    "id": "rpg18",
+    "cat": "gl",
+    "year": 1972,
+    "period": "coldwar",
+    "caliber": "64 мм",
+    "country": {
+      "ua": "СРСР",
+      "en": "USSR",
+      "ru": "СССР"
+    },
+    "name": {
+      "ua": "РПГ-18 «Муха»",
+      "en": "RPG-18 Mukha",
+      "ru": "РПГ-18 «Муха»"
+    },
+    "specs": {
+      "caliber": "64 мм",
+      "weight": "2.6 кг",
+      "length": "705 / 1050 мм",
+      "range": "200 м",
+      "muzzleVel": "114 м/с"
+    },
+    "desc": {
+      "ua": "Радянська одноразова реактивна протитанкова граната з телескопічним склопластиковим пусковим пристроєм. Призначена для боротьби з легкоброньованою технікою, танками та вогневими точками на ближніх дистанціях.",
+      "en": "Soviet single-shot disposable anti-tank rocket launcher with a telescoping fiberglass launch tube. Designed for engaging light armor, tanks, and fortifications at close range.",
+      "ru": "Советская одноразовая реактивная противотанковая граната с телескопической стеклопластиковой трубой. Предназначена для поражения бронетехники и огневых точек на ближних дистанциях."
+    },
+    "features": {
+      "ua": [
+        "Легка та компактна телескопічна конструкція (2.6 кг)",
+        "Бронепробиття — до 300 мм гомогенної броні",
+        "Не можна складати назад після переведення у бойове положення"
+      ],
+      "en": [
+        "Lightweight telescoping tube (2.6 kg)",
+        "Penetrates up to 300 mm RHA",
+        "Cannot be collapsed once extended into firing position"
+      ],
+      "ru": [
+        "Лёгкая телескопическая конструкция (2.6 кг)",
+        "Бронепробиваемость — до 300 мм брони",
+        "Нельзя складывать обратно после перевода в боевое положение"
+      ]
+    }
+  },
+  {
+    "id": "panzerfaust3",
+    "cat": "gl",
+    "year": 1992,
+    "period": "modern",
+    "caliber": "60 / 110 мм",
+    "country": {
+      "ua": "Німеччина",
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "name": {
+      "ua": "Panzerfaust 3",
+      "en": "Panzerfaust 3",
+      "ru": "Panzerfaust 3"
+    },
+    "specs": {
+      "caliber": "60 мм (БЧ 110 мм)",
+      "weight": "12.9–15.2 кг",
+      "length": "1200 мм",
+      "range": "300–600 м",
+      "muzzleVel": "160–243 м/с"
+    },
+    "desc": {
+      "ua": "Сучасний німецький ручний протитанковий гранатомет із багаторазовим пусковим блоком (з оптичним прицілом) та одноразовими транспортно-пусковими контейнерами з надкаліберними бойовими частинами. Завдяки принципу Девіса (контрмаса) дозволяє вести вогонь із закритих приміщень.",
+      "en": "Modern German anti-tank weapon consisting of a reusable firing/optic unit and disposable launch tubes with 110 mm over-caliber warheads. Its countermass (Davis) principle allows safe firing from enclosed spaces.",
+      "ru": "Современный немецкий ручной противотанковый гранатомёт с многоразовым пусковым блоком и одноразовыми трубами с надкалиберной БЧ (110 мм). Благодаря контрмассе позволяет вести огонь из закрытых помещений."
+    },
+    "features": {
+      "ua": [
+        "Безпечна стрільба із закритих приміщень (контрмаса)",
+        "Тандемні БЧ (Pzf 3-IT) пробивають до 900 мм за ДЗ",
+        "Багаторазовий прицільно-пусковий блок"
+      ],
+      "en": [
+        "Safe to fire from enclosed spaces (countermass)",
+        "Tandem warhead (Pzf 3-IT) penetrates ~900 mm behind ERA",
+        "Reusable firing and sighting unit"
+      ],
+      "ru": [
+        "Стрельба из закрытых помещений (контрмасса)",
+        "Тандемная БЧ (Pzf 3-IT) пробивает до 900 мм за ДЗ",
+        "Многоразовый прицельно-пусковой блок"
+      ]
+    }
+  },
+  {
+    "id": "nlaw",
+    "cat": "gl",
+    "year": 2009,
+    "period": "modern",
+    "caliber": "150 мм",
+    "country": {
+      "ua": "Швеція / Велика Британія",
+      "en": "Sweden / UK",
+      "ru": "Швеция / Великобритания"
+    },
+    "name": {
+      "ua": "NLAW",
+      "en": "NLAW",
+      "ru": "NLAW"
+    },
+    "specs": {
+      "caliber": "150 мм",
+      "weight": "12.5 кг",
+      "length": "1016 мм",
+      "range": "20–800 м",
+      "muzzleVel": "40–200 м/с"
+    },
+    "desc": {
+      "ua": "Сучасний одноразовий переносний протитанковий комплекс ближнього бою (Next Generation Light Anti-tank Weapon) принципу «вистрілив і забув». Використовує інерційне наведення з прогнозуванням лінії прицілювання (PLOS) та підтримує режим атаки у дах башти (OTA) і прямого влучання (DA).",
+      "en": "Modern single-use fire-and-forget short-range anti-tank missile system (Next Generation Light Anti-tank Weapon). Uses Predicted Line of Sight (PLOS) guidance with Overfly Top Attack (OTA) and Direct Attack (DA) modes.",
+      "ru": "Современный одноразовый переносной ПТРК ближнего боя принципа «выстрелил и забыл». Использует инерциальное наведение с прогнозированием линии прицеливания (PLOS) и режимы атаки в крышу башни (OTA) или прямого попадания (DA)."
+    },
+    "features": {
+      "ua": [
+        "Режими OTA (атака в дах башти) та DA (пряма атака)",
+        "М'який пуск — дозволена стрільба з приміщень",
+        "Принцип «вистрілив і забув» (супровід цілі 2–3 с)"
+      ],
+      "en": [
+        "Overfly Top Attack (OTA) & Direct Attack (DA) modes",
+        "Soft-launch capability for firing from rooms",
+        "Fire-and-forget PLOS guidance (2–3 s tracking)"
+      ],
+      "ru": [
+        "Режимы OTA (атака в крышу башни) и DA (прямой удар)",
+        "Мягкий пуск — возможна стрельба из помещений",
+        "Принцип «выстрелил и забыл» (сопровождение 2–3 с)"
+      ]
+    }
+  },
+  {
+    "id": "rg6",
+    "cat": "gl",
+    "year": 1994,
+    "period": "modern",
+    "caliber": "40 мм",
+    "country": {
+      "ua": "Росія",
+      "en": "Russia",
+      "ru": "Россия"
+    },
+    "name": {
+      "ua": "РГ-6 «Гном»",
+      "en": "RG-6 (6G30)",
+      "ru": "РГ-6 «Гном»"
+    },
+    "specs": {
+      "caliber": "40 мм (ВОГ-25)",
+      "weight": "6.2 кг",
+      "length": "520 / 680 мм",
+      "range": "400 м",
+      "cap": "6",
+      "muzzleVel": "76 м/с"
+    },
+    "desc": {
+      "ua": "Багатозарядний 6-зарядний ручний револьверний гранатомет під безгільзові 40-мм гранати ВОГ-25 та ВОГ-25П. Барабан складається з шести окремих нарізних стволиків-камор, уніфікованих із підствольним гранатометом ГП-25.",
+      "en": "Six-shot revolver-type grenade launcher firing caseless 40 mm VOG-25 and VOG-25P grenades. Its cylinder consists of six individual rifled barrels derived from the GP-25 underbarrel launcher.",
+      "ru": "Шестизарядный ручной револьверный гранатомёт под безгильзовые 40-мм выстрелы ВОГ-25 и ВОГ-25П. Барабан состоит из шести отдельных нарезных стволиков, унифицированных с подствольником ГП-25."
+    },
+    "features": {
+      "ua": [
+        "6-зарядний револьверний барабан під ВОГ-25",
+        "Дульне заряджання камор безгільзовими пострілами",
+        "Висувний телескопічний приклад"
+      ],
+      "en": [
+        "6-round revolver cylinder for VOG-25",
+        "Muzzle-loaded caseless grenades",
+        "Telescoping buttstock"
+      ],
+      "ru": [
+        "6-зарядный револьверный барабан под ВОГ-25",
+        "Дульное заряжание безгильзовыми выстрелами",
+        "Выдвижной телескопический приклад"
+      ]
+    }
+  },
+  {
+    "id": "mg3",
+    "cat": "mg",
+    "year": 1959,
+    "period": "coldwar",
+    "caliber": "7.62×51 мм",
+    "country": {
+      "ua": "Німеччина",
+      "en": "Germany",
+      "ru": "Германия"
+    },
+    "name": {
+      "ua": "MG 3",
+      "en": "MG 3",
+      "ru": "MG 3"
+    },
+    "specs": {
+      "caliber": "7.62×51 мм",
+      "weight": "11.5 кг",
+      "length": "1225 мм",
+      "range": "1200 м",
+      "rof": "1000–1300/хв",
+      "cap": "50 / 100 / 250",
+      "muzzleVel": "820 м/с"
+    },
+    "desc": {
+      "ua": "Німецький єдиний кулемет, створений на базі легендарного MG 42 під стандартний набій НАТО 7.62×51 мм. Зберіг роликове замикання ствола, надвисокий темп стрільби та швидку заміну перегрітого ствола за лічені секунди.",
+      "en": "German general-purpose machine gun evolved directly from the WWII MG 42 and chambered in 7.62×51mm NATO. Retains roller-locked short recoil, an exceptionally high rate of fire, and a rapid quick-change barrel.",
+      "ru": "Немецкий единый пулемёт, созданный на базе легендарного MG 42 под стандартный патрон НАТО 7.62×51 мм. Сохранил роликовое запирание, сверхвысокий темп стрельбы и быструю замену ствола."
+    },
+    "features": {
+      "ua": [
+        "Надвисока скорострільність (1000–1300 пострілів/хв)",
+        "Швидкозмінний ствол і роликове замикання",
+        "Використовується на сошках, тринозі та бронетехніці"
+      ],
+      "en": [
+        "Very high rate of fire (1,000–1,300 rpm)",
+        "Quick-change barrel & roller-locked action",
+        "Employed on bipod, tripod, and vehicle mounts"
+      ],
+      "ru": [
+        "Сверхвысокая скорострельность (1000–1300 выстр./мин)",
+        "Быстросменный ствол и роликовое запирание",
+        "Применяется на сошках, треноге и бронетехнике"
+      ]
+    }
+  },
+  {
+    "id": "rpg22",
+    "cat": "gl",
+    "year": 1985,
+    "period": "coldwar",
+    "caliber": "72.5 мм",
+    "country": {
+      "ua": "СРСР",
+      "en": "USSR",
+      "ru": "СССР"
+    },
+    "name": {
+      "ua": "РПГ-22 «Нетто»",
+      "en": "RPG-22 Netto",
+      "ru": "РПГ-22 «Нетто»"
+    },
+    "specs": {
+      "caliber": "72.5 мм",
+      "weight": "2.7 кг",
+      "length": "755 / 850 мм",
+      "range": "250 м",
+      "muzzleVel": "133 м/с"
+    },
+    "desc": {
+      "ua": "Радянська одноразова реактивна протитанкова граната, створена як розвиток РПГ-18 «Муха» зі збільшеним калібром до 72.5 мм та посиленою бронепробивністю. Оснащена висувним склопластиковим насадком і простим механічним прицілом для ураження бронетехніки та укріплень.",
+      "en": "Soviet single-shot disposable anti-tank rocket launcher developed as a more powerful evolution of the RPG-18 with a larger 72.5 mm warhead. Features a telescoping fiberglass extension tube and simple pop-up iron sights for engaging armor and fortifications.",
+      "ru": "Советская одноразовая реактивная противотанковая граната, созданная в развитие РПГ-18 «Муха» с увеличенным калибром 72.5 мм и усиленной бронепробиваемостью. Оснащена выдвижным стеклопластиковым насадком и простым механическим прицелом."
+    },
+    "features": {
+      "ua": [
+        "Збільшена бронепробивність — до 400 мм гомогенної броні",
+        "Компактний одноразовий пусковий пристрій (2.7 кг)",
+        "Після переведення у бойове положення не складається назад"
+      ],
+      "en": [
+        "Increased armor penetration — up to 400 mm RHA",
+        "Compact disposable launch tube (2.7 kg)",
+        "Cannot be collapsed back once armed"
+      ],
+      "ru": [
+        "Увеличенная бронепробиваемость — до 400 мм брони",
+        "Компактное одноразовое пусковое устройство (2.7 кг)",
+        "После перевода в боевое положение не складывается обратно"
+      ]
     }
   }
 ];
