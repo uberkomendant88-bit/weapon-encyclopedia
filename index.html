@@ -627,7 +627,7 @@ const I18N = {
       ammo: "Боєприпаси",
       mines: "Міни"
     },
-    periods: { ww2: "ДСВ", coldwar: "Холодна війна", modern: "Сучасність" },
+    periods: { ww1: "До 1918 (ПМВ та раніше)", interwar: "1919–1938 (Міжвоєнний)", ww2: "1939–1945 (ДСВ)", coldwar: "1946–1991 (Холодна війна)", modern: "З 1992 (Сучасність)" },
     calMap: {
       "Anti-personnel": "Протипіхотна",
       "Anti-tank": "Протитанкова",
@@ -694,7 +694,7 @@ const I18N = {
       ammo: "Ammunition",
       mines: "Mines"
     },
-    periods: { ww2: "WWII", coldwar: "Cold War", modern: "Modern" },
+    periods: { ww1: "Pre-1918 (WWI & earlier)", interwar: "1919–1938 (Interwar)", ww2: "1939–1945 (WWII)", coldwar: "1946–1991 (Cold War)", modern: "1992–Present (Modern)" },
     calMap: {
       "Anti-personnel": "Anti-personnel",
       "Anti-tank": "Anti-tank",
@@ -761,7 +761,7 @@ const I18N = {
       ammo: "Боеприпасы",
       mines: "Мины"
     },
-    periods: { ww2: "ВМВ", coldwar: "Холодная война", modern: "Современность" },
+    periods: { ww1: "До 1918 (ПМВ и ранее)", interwar: "1919–1938 (Межвоенный)", ww2: "1939–1945 (ВМВ)", coldwar: "1946–1991 (Холодная война)", modern: "С 1992 (Современность)" },
     calMap: {
       "Anti-personnel": "Противопехотная",
       "Anti-tank": "Противотанковая",
@@ -1462,6 +1462,550 @@ const WEAPONS_DB = [
       en: ["4 standard smoke colors", "M201A1 fuze", "50–90 seconds dense smoke output"],
       ru: ["4 основных цвета дыма", "Запал M201A1", "Плотная дымовая завеса 50–90 с"]
     }
+  },
+  {
+    id: "p226", cat: "pistols", year: 1984, period: "coldwar", caliber: "9×19 мм",
+    country: { ua: "Швейцарія / Німеччина", en: "Switzerland / Germany", ru: "Швейцария / Германия" },
+    name: { ua: "SIG Sauer P226", en: "SIG Sauer P226", ru: "SIG Sauer P226" },
+    specs: { caliber: "9×19 мм", weight: "0.96 кг", length: "196 мм", range: "50 м", cap: "15", muzzleVel: "350 м/с" },
+    desc: {
+      ua: "Повнорозмірний армійський та поліцейський пістолет із металевою рамкою, відомий високою точністю та надійністю в екстремальних умовах. Тривалий час перебував на озброєнні спецпідрозділів ВМС США (Navy SEALs).",
+      en: "Full-size metal-framed service pistol renowned for accuracy and reliability in harsh conditions. Widely used by elite military units including US Navy SEALs.",
+      ru: "Полноразмерный армейский и полицейский пистолет с металлической рамкой, известный высокой точностью и надёжностью в тяжёлых условиях. Использовался спецподразделениями ВМС США (Navy SEALs)."
+    },
+    features: {
+      ua: ["Алюмінієва рамка", "Важіль безпечного спуску курка (декокер)", "Висока точність і ресурс"],
+      en: ["Aluminum alloy frame", "Decocking lever", "High accuracy and durability"],
+      ru: ["Алюминиевая рамка", "Рычаг безопасного спуска курка (декокер)", "Высокая точность и ресурс"]
+    }
+  },
+  {
+    id: "berettam9", cat: "pistols", year: 1985, period: "coldwar", caliber: "9×19 мм",
+    country: { ua: "Італія / США", en: "Italy / USA", ru: "Италия / США" },
+    name: { ua: "Beretta M9", en: "Beretta M9", ru: "Beretta M9" },
+    specs: { caliber: "9×19 мм", weight: "0.97 кг", length: "217 мм", range: "50 м", cap: "15", muzzleVel: "381 м/с" },
+    desc: {
+      ua: "Армійська версія пістолета Beretta 92FS, яка понад 30 років була основним службовим пістолетом Збройних сил США. Відрізняється відкритим зверху затвором і м'якою роботою автоматики.",
+      en: "Military version of the Beretta 92FS that served as the standard sidearm of the US Armed Forces for over three decades. Features an open-slide design and smooth cycling.",
+      ru: "Армейская версия пистолета Beretta 92FS, более 30 лет бывшая основным пистолетом Вооружённых сил США. Отличается открытым сверху затвором и мягкой работой автоматики."
+    },
+    features: {
+      ua: ["Відкритий затвор для надійної екстракції", "Двосторонній запобіжник-декокер", "Магазин на 15 набоїв"],
+      en: ["Open-top slide design", "Ambidextrous safety-decocker", "15-round magazine"],
+      ru: ["Открытый затвор для надёжной экстракции", "Двусторонний предохранитель-декокер", "Магазин на 15 патронов"]
+    }
+  },
+  {
+    id: "hkusp", cat: "pistols", year: 1993, period: "modern", caliber: "9×19 мм",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "Heckler & Koch USP", en: "Heckler & Koch USP", ru: "Heckler & Koch USP" },
+    specs: { caliber: "9×19 мм", weight: "0.77 кг", length: "194 мм", range: "50 м", cap: "15", muzzleVel: "360 м/с" },
+    desc: {
+      ua: "Універсальний самозарядний пістолет (Universelle Selbstladepistole) з полімерною рамкою та системою гасіння віддачі. Стоїть на озброєнні Бундесверу (як P8) та багатьох спецпідрозділів світу.",
+      en: "Universal Self-loading Pistol with a polymer frame and mechanical recoil reduction system. Adopted by the German Bundeswehr (as the P8) and numerous special forces units.",
+      ru: "Универсальный самозарядный пистолет с полимерной рамкой и системой снижения отдачи. Состоит на вооружении Бундесвера (как P8) и многих спецподразделений мира."
+    },
+    features: {
+      ua: ["Механічна система зниження віддачі", "Модульний УСМ", "Полігональна нарізка ствола"],
+      en: ["Mechanical recoil reduction system", "Modular trigger mechanism", "Polygonal rifling"],
+      ru: ["Механическая система снижения отдачи", "Модульный УСМ", "Полигональная нарезка ствола"]
+    }
+  },
+  {
+    id: "tt33", cat: "pistols", year: 1933, period: "interwar", caliber: "7.62×25 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "Пістолет ТТ", en: "TT-33 Pistol", ru: "Пистолет ТТ" },
+    specs: { caliber: "7.62×25 мм", weight: "0.85 кг", length: "195 мм", range: "50 м", cap: "8", muzzleVel: "420 м/с" },
+    desc: {
+      ua: "Тульський Токарєва (ТТ-33) — перший армійський самозарядний пістолет СРСР. Використовує потужний пляшковий набій 7.62×25 мм із високою початковою швидкістю та пробивною здатністю.",
+      en: "Tula Tokarev (TT-33) — the first standard-issue semi-automatic service pistol of the USSR. Fires the high-velocity 7.62×25mm bottleneck cartridge with strong penetration.",
+      ru: "Тульский Токарева (ТТ-33) — первый армейский самозарядный пистолет СССР. Использует мощный патрон 7.62×25 мм с высокой начальной скоростью и пробивной способностью."
+    },
+    features: {
+      ua: ["Висока пробивна дія кулі", "Знімний модуль УСМ", "Відсутність окремого прапорцевого запобіжника"],
+      en: ["High muzzle velocity and penetration", "Removable hammer/sear unit", "No manual thumb safety"],
+      ru: ["Высокое пробивное действие пули", "Съёмный модуль УСМ", "Отсутствие отдельного флажкового предохранителя"]
+    }
+  },
+  {
+    id: "aps", cat: "pistols", year: 1951, period: "coldwar", caliber: "9×18 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "АПС", en: "APS Stechkin", ru: "АПС" },
+    specs: { caliber: "9×18 мм", weight: "1.02 кг", length: "225 мм", range: "200 м", rof: "600–750/хв", cap: "20", muzzleVel: "340 м/с" },
+    desc: {
+      ua: "Автоматичний пістолет Стєчкіна — зброя ближнього бою з можливістю ведення як одиночного, так і автоматичного вогню. Комплектується кобурою-прикладом та магазином на 20 набоїв.",
+      en: "Stechkin Automatic Pistol — selective-fire machine pistol capable of both semi-auto and full-auto fire. Issued with a detachable holster-stock and 20-round magazine.",
+      ru: "Автоматический пистолет Стечкина — оружие ближнего боя с возможностью ведения одиночного и автоматического огня. Комплектуется кобурой-прикладом и магазином на 20 патронов."
+    },
+    features: {
+      ua: ["Режим автоматичного вогню", "Кобура-приклад у комплекті", "Сповільнювач темпу стрільби"],
+      en: ["Full-auto fire mode", "Detachable holster-stock", "Rate-of-fire reducer"],
+      ru: ["Режим автоматического огня", "Кобура-приклад в комплекте", "Замедлитель темпа стрельбы"]
+    }
+  },
+  {
+    id: "hksfp9", cat: "pistols", year: 2014, period: "modern", caliber: "9×19 мм",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "HK SFP9", en: "HK SFP9 (VP9)", ru: "HK SFP9" },
+    specs: { caliber: "9×19 мм", weight: "0.71 кг", length: "186 мм", range: "50 м", cap: "15/17", muzzleVel: "360 м/с" },
+    desc: {
+      ua: "Сучасний німецький ударниковий пістолет (Striker Fired Pistol) із полімерною рамкою, чудовою ергономікою та змінними накладками руків'я. Використовується поліцією та військовими підрозділами низки країн.",
+      en: "Modern German striker-fired polymer pistol known for its ergonomics, crisp trigger, and customizable grip panels. Used by police and military units worldwide.",
+      ru: "Современный немецкий ударниковый пистолет с полимерной рамкой, отличной эргономикой и сменными накладками рукоятки. Используется полицией и военными ряда стран."
+    },
+    features: {
+      ua: ["Ударниковий УСМ (Striker-fired)", "Зачепи на затворі для зручного зведення", "Змінні бічні та тильні накладки руків'я"],
+      en: ["Striker-fired trigger system", "Charging supports on rear slide", "Interchangeable backstraps and side panels"],
+      ru: ["Ударниковый УСМ (Striker-fired)", "Выступы на затворе для удобного взведения", "Сменные боковые и тыльные накладки рукоятки"]
+    }
+  },
+  {
+    id: "akm", cat: "assault", year: 1959, period: "coldwar", caliber: "7.62×39 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "АКМ", en: "AKM", ru: "АКМ" },
+    specs: { caliber: "7.62×39 мм", weight: "3.14 кг", length: "880 мм", range: "400 м", rof: "600/хв", cap: "30", muzzleVel: "715 м/с" },
+    desc: {
+      ua: "Автомат Калашникова модернізований під проміжний набій 7.62×39 мм. Отримав штамповану ствольну коробку (що знизило вагу), сповільнювач курка та скошений дульний компенсатор для зменшення підкидання ствола.",
+      en: "Modernized Kalashnikov assault rifle chambered in 7.62×39mm. Introduced a lighter stamped receiver, rate reducer, and slant muzzle brake to control muzzle climb.",
+      ru: "Автомат Калашникова модернизированный под патрон 7.62×39 мм. Получил штампованную ствольную коробку (снизившую вес), замедлитель курка и скошенный дульный компенсатор."
+    },
+    features: {
+      ua: ["Штампована ствольна коробка", "Скошений дульний компенсатор", "Висока пробивна дія набою 7.62×39 мм"],
+      en: ["Stamped steel receiver", "Slant muzzle compensator", "Strong barrier penetration of 7.62×39mm"],
+      ru: ["Штампованная ствольная коробка", "Скошенный дульный компенсатор", "Высокое пробивное действие патрона 7.62×39 мм"]
+    }
+  },
+  {
+    id: "rpk", cat: "mg", year: 1961, period: "coldwar", caliber: "7.62×39 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "РПК", en: "RPK", ru: "РПК" },
+    specs: { caliber: "7.62×39 мм", weight: "5.0 кг", length: "1040 мм", range: "800 м", rof: "600/хв", cap: "40 / 75", muzzleVel: "745 м/с" },
+    desc: {
+      ua: "Ручний кулемет Калашникова, створений на базі АКМ для вогневої підтримки піхотного відділення. Оснащений подовженим потовщеним стволом, складними сошками та сумісний із магазинами АКМ.",
+      en: "Kalashnikov light machine gun based on the AKM for squad fire support. Features a heavier, longer barrel, integrated folding bipod, and compatibility with AKM magazines.",
+      ru: "Ручной пулемёт Калашникова на базе АКМ для огневой поддержки пехотного отделения. Оснащён удлинённым утолщённым стволом, складными сошками и совместим с магазинами АКМ."
+    },
+    features: {
+      ua: ["Уніфікація вузлів і магазинів з АКМ", "Подовжений потовщений ствол із сошками", "Коробчастий магазин на 40 або барабан на 75 набоїв"],
+      en: ["Parts and magazine commonality with AKM", "Heavy extended barrel with bipod", "40-round box or 75-round drum magazines"],
+      ru: ["Унификация узлов и магазинов с АКМ", "Удлинённый утолщённый ствол с сошками", "Магазин на 40 или барабан на 75 патронов"]
+    }
+  },
+  {
+    id: "rpk74", cat: "mg", year: 1974, period: "coldwar", caliber: "5.45×39 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "РПК-74", en: "RPK-74", ru: "РПК-74" },
+    specs: { caliber: "5.45×39 мм", weight: "5.0 кг", length: "1060 мм", range: "800 м", rof: "600/хв", cap: "45", muzzleVel: "960 м/с" },
+    desc: {
+      ua: "Ручний кулемет відділення під малоімпульсний набій 5.45×39 мм, уніфікований з АК-74. Завдяки довгому стволу забезпечує високу початкову швидкість кулі та настильну траєкторію.",
+      en: "5.45×39mm squad automatic weapon standardized alongside the AK-74. Its longer barrel delivers high muzzle velocity and a flat trajectory.",
+      ru: "Ручной пулемёт отделения под малоимпульсный патрон 5.45×39 мм, унифицированный с АК-74. Благодаря длинному стволу обеспечивает высокую начальную скорость пули и настильную траекторию."
+    },
+    features: {
+      ua: ["Уніфікація з АК-74", "Штатний магазин на 45 набоїв", "Висока настильність стрільби"],
+      en: ["Commonality with AK-74", "Standard 45-round magazine", "Flat trajectory and low recoil"],
+      ru: ["Унификация с АК-74", "Штатный магазин на 45 патронов", "Высокая настильность стрельбы"]
+    }
+  },
+  {
+    id: "rpd", cat: "mg", year: 1944, period: "ww2", caliber: "7.62×39 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "РПД", en: "RPD", ru: "РПД" },
+    specs: { caliber: "7.62×39 мм", weight: "7.4 кг", length: "1037 мм", range: "800 м", rof: "650/хв", cap: "100", muzzleVel: "735 м/с" },
+    desc: {
+      ua: "Ручний кулемет Дегтярьова — один із перших у світі кулеметів під проміжний набій 7.62×39 мм із стрічковим живленням із круглої коробки на 100 набоїв.",
+      en: "Degtyaryov Light Machine Gun — one of the first belt-fed machine guns chambered for the intermediate 7.62×39mm cartridge, fed from a 100-round drum container.",
+      ru: "Ручной пулемёт Дегтярёва — один из первых в мире пулемётов под промежуточный патрон 7.62×39 мм с ленточным питанием из круглой коробки на 100 патронов."
+    },
+    features: {
+      ua: ["Стрічкове живлення (100 набоїв у коробі)", "Незнімний ствол із сошками", "Стрільба з відкритого затвора"],
+      en: ["100-round belt in drum box", "Fixed barrel with integral bipod", "Open-bolt operation"],
+      ru: ["Ленточное питание (100 патронов в коробе)", "Несъёмный ствол с сошками", "Стрельба с открытого затвора"]
+    }
+  },
+  {
+    id: "dp27", cat: "mg", year: 1927, period: "interwar", caliber: "7.62×54 мм R",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ДП (ДП-27)", en: "DP-27", ru: "ДП (ДП-27)" },
+    specs: { caliber: "7.62×54 мм R", weight: "9.12 кг", length: "1270 мм", range: "800 м", rof: "550/хв", cap: "47", muzzleVel: "840 м/с" },
+    desc: {
+      ua: "Ручний кулемет Дегтярьова піхотний — основний ручний кулемет часів Другої світової війни. Легко впізнається за характерним верхнім дисковим магазином на 47 гвинтівкових набоїв.",
+      en: "Degtyaryov infantry light machine gun — the primary Soviet squad machine gun of WWII, instantly recognizable by its top-mounted 47-round pan magazine.",
+      ru: "Ручной пулемёт Дегтярёва пехотный — основной ручной пулемёт времён Второй мировой войны, легко узнаваемый по верхнему дисковому магазину на 47 патронов."
+    },
+    features: {
+      ua: ["Верхній дисковий магазин на 47 набоїв", "Швидкозмінний ствол", "Проста та надійна конструкція"],
+      en: ["Top-mounted 47-round pan magazine", "Quick-change barrel", "Simple, rugged mechanism"],
+      ru: ["Верхний дисковый магазин на 47 патронов", "Быстросменный ствол", "Простая и надёжная конструкция"]
+    }
+  },
+  {
+    id: "waltherpp", cat: "pistols", year: 1929, period: "interwar", caliber: "7.65×17 мм",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "Walther PP", en: "Walther PP", ru: "Walther PP" },
+    specs: { caliber: "7.65×17 мм", weight: "0.66 кг", length: "170 мм", range: "50 м", cap: "8", muzzleVel: "290 м/с" },
+    desc: {
+      ua: "Поліцейський пістолет (Polizeipistole), розроблений компанією Carl Walther. Став одним із перших масових самозарядних пістолетів з УСМ подвійної дії, що значно вплинуло на конструкцію пізніших моделей, зокрема ПМ.",
+      en: "Polizeipistole developed by Carl Walther. One of the first successful double-action semi-automatic pistols, heavily influencing later designs including the Makarov PM.",
+      ru: "Полицейский пистолет (Polizeipistole) компании Carl Walther. Один из первых массовых самозарядных пистолетов с УСМ двойного действия, повлиявший на конструкцию многих моделей, включая ПМ."
+    },
+    features: {
+      ua: ["УСМ подвійної дії", "Вільний затвор", "Компактні габарити для прихованого носіння"],
+      en: ["Double-action trigger", "Simple blowback", "Compact concealed-carry profile"],
+      ru: ["УСМ двойного действия", "Свободный затвор", "Компактные габариты"]
+    }
+  },
+  {
+    id: "rugersr9", cat: "pistols", year: 2007, period: "modern", caliber: "9×19 мм",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "Ruger SR9", en: "Ruger SR9", ru: "Ruger SR9" },
+    specs: { caliber: "9×19 мм", weight: "0.75 кг", length: "192 мм", range: "50 м", cap: "17", muzzleVel: "360 м/с" },
+    desc: {
+      ua: "Американський ударниковий пістолет із вузькою ергономічною полімерною рамкою та двосторонніми органами керування. Оснащений індикатором набою в патроннику та двостороннім прапорцевим запобіжником.",
+      en: "American striker-fired pistol with a slim ergonomic polymer frame and ambidextrous controls. Features a loaded chamber indicator and manual thumb safety.",
+      ru: "Американский ударниковый пистолет с узкой эргономичной полимерной рамкой и двусторонними органами управления. Оснащён индикатором патрона в патроннике."
+    },
+    features: {
+      ua: ["Вузьке ергономічне руків'я", "Двосторонній запобіжник", "Магазин на 17 набоїв"],
+      en: ["Slim ergonomic grip", "Ambidextrous manual safety", "17-round magazine"],
+      ru: ["Узкая эргономичная рукоятка", "Двусторонний предохранитель", "Магазин на 17 патронов"]
+    }
+  },
+  {
+    id: "mp7", cat: "smg", year: 2001, period: "modern", caliber: "4.6×30 мм",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "HK MP7", en: "HK MP7", ru: "HK MP7" },
+    specs: { caliber: "4.6×30 мм", weight: "1.9 кг", length: "415 / 638 мм", range: "200 м", rof: "950/хв", cap: "20 / 40", muzzleVel: "735 м/с" },
+    desc: {
+      ua: "Німецька персональна зброя самооборони (PDW), створена для пробиття сучасних засобів індивідуального бронезахисту. Використовує малокаліберний високошвидкісний набій 4.6×30 мм.",
+      en: "German Personal Defense Weapon (PDW) engineered to defeat modern body armor using the high-velocity 4.6×30mm cartridge.",
+      ru: "Немецкое персональное оружие самообороны (PDW), созданное для пробития современных бронежилетов высокоскоростным патроном 4.6×30 мм."
+    },
+    features: {
+      ua: ["Висока бронепробивність набою 4.6×30 мм", "Висувний приклад і складна передня ручка", "Мала віддача"],
+      en: ["Armor-piercing 4.6×30mm round", "Retractable stock & folding foregrip", "Low recoil"],
+      ru: ["Высокая бронепробиваемость 4.6×30 мм", "Выдвижной приклад и складная рукоятка", "Малая отдача"]
+    }
+  },
+  {
+    id: "ppsh41", cat: "smg", year: 1941, period: "ww2", caliber: "7.62×25 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ППШ-41", en: "PPSh-41", ru: "ППШ-41" },
+    specs: { caliber: "7.62×25 мм", weight: "3.63 кг", length: "843 мм", range: "200 м", rof: "900–1000/хв", cap: "71 / 35", muzzleVel: "500 м/с" },
+    desc: {
+      ua: "Пістолет-кулемет Шпагіна — один із наймасовіших зразків зброї Другої світової війни. Відрізняється дуже високим темпом стрільби, простотою виробництва та характерним барабанним магазином на 71 набій.",
+      en: "Shpagin submachine gun — one of the most mass-produced weapons of WWII, known for its high rate of fire, rugged simplicity, and iconic 71-round drum magazine.",
+      ru: "Пистолет-пулемёт Шпагина — один из самых массовых образцов Второй мировой войны. Отличается высоким темпом стрельбы, простотой и барабанным магазином на 71 патрон."
+    },
+    features: {
+      ua: ["Барабанний магазин на 71 або секторний на 35 набоїв", "Висока скорострільність (~1000/хв)", "Перфорований кожух ствола"],
+      en: ["71-round drum or 35-round box magazine", "High rate of fire (~1,000 rpm)", "Perforated barrel shroud"],
+      ru: ["Барабан на 71 или рожок на 35 патронов", "Высокая скорострельность (~1000/мин)", "Перфорированный кожух ствола"]
+    }
+  },
+  {
+    id: "pp19", cat: "smg", year: 1996, period: "modern", caliber: "9×18 мм",
+    country: { ua: "Росія", en: "Russia", ru: "Россия" },
+    name: { ua: "ПП-19 «Бізон»", en: "PP-19 Bizon", ru: "ПП-19 «Бизон»" },
+    specs: { caliber: "9×18 мм", weight: "2.1 кг", length: "425 / 660 мм", range: "100 м", rof: "650–700/хв", cap: "64", muzzleVel: "320 м/с" },
+    desc: {
+      ua: "Пістолет-кулемет, створений на базі АКС-74У зі значною уніфікацією деталей. Головна особливість — підствольний шнековий магазин великої місткості на 64 набої, який також виконує роль цівки.",
+      en: "Submachine gun based on the AKS-74U with high parts commonality. Distinguished by its high-capacity 64-round helical magazine mounted beneath the barrel.",
+      ru: "Пистолет-пулемёт на базе АКС-74У с высокой унификацией деталей. Главная особенность — подствольный шнековый магазин на 64 патрона, служащий также цевьём."
+    },
+    features: {
+      ua: ["Шнековий магазин на 64 набої", "Уніфікація вузлів із сімейством АК", "Складний приклад"],
+      en: ["64-round helical magazine", "AK-family parts commonality", "Side-folding stock"],
+      ru: ["Шнековый магазин на 64 патрона", "Унификация узлов с семейством АК", "Складной приклад"]
+    }
+  },
+  {
+    id: "ump45", cat: "smg", year: 1999, period: "modern", caliber: ".45 ACP",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "HK UMP", en: "HK UMP", ru: "HK UMP" },
+    specs: { caliber: ".45 ACP", weight: "2.3 кг", length: "450 / 690 мм", range: "100 м", rof: "600/хв", cap: "25", muzzleVel: "285 м/с" },
+    desc: {
+      ua: "Універсальний пістолет-кулемет (Universale Maschinenpistole) із широким застосуванням полімерів, створений як легша та дешевша альтернатива MP5, передусім під потужний набій .45 ACP.",
+      en: "Universal Machine Pistol built extensively from polymers as a lighter, more cost-effective successor to the MP5, primarily chambered in .45 ACP.",
+      ru: "Универсальный пистолет-пулемёт с широким использованием полимеров, созданный как более лёгкая и дешёвая альтернатива MP5, прежде всего под патрон .45 ACP."
+    },
+    features: {
+      ua: ["Полімерна конструкція та мала вага", "Помірний темп стрільби для контролю віддачі", "Складний убік приклад"],
+      en: ["Lightweight polymer construction", "Controlled 600 rpm rate of fire", "Side-folding stock"],
+      ru: ["Полимерная конструкция и малый вес", "Умеренный темп стрельбы", "Складной вбок приклад"]
+    }
+  },
+  {
+    id: "mac10", cat: "smg", year: 1970, period: "coldwar", caliber: ".45 ACP",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "MAC-10", en: "MAC-10", ru: "MAC-10" },
+    specs: { caliber: ".45 ACP", weight: "2.84 кг", length: "269 / 548 мм", range: "50 м", rof: "1090/хв", cap: "30", muzzleVel: "280 м/с" },
+    desc: {
+      ua: "Надкомпактний американський пістолет-кулемет із вільним затвором, що набігає на ствол, та дуже високим темпом стрільби. Часто застосовувався у парі з масивним глушником.",
+      en: "Ultra-compact American blowback machine pistol with a telescoping bolt and extreme rate of fire, often paired with a dedicated suppressor.",
+      ru: "Сверхкомпактный американский пистолет-пулемёт со свободным затвором, набегающим на ствол, и очень высоким темпом стрельбы."
+    },
+    features: {
+      ua: ["Надвисока скорострільність (~1090/хв)", "Різьба на стволі під глушник", "Висувний дротяний приклад"],
+      en: ["Very high rate of fire (~1,090 rpm)", "Threaded barrel for suppressor", "Collapsible wire stock"],
+      ru: ["Сверхвысокая скорострельность (~1090/мин)", "Резьба на стволе под глушитель", "Выдвижной проволочный приклад"]
+    }
+  },
+  {
+    id: "ak12", cat: "assault", year: 2018, period: "modern", caliber: "5.45×39 мм",
+    country: { ua: "Росія", en: "Russia", ru: "Россия" },
+    name: { ua: "АК-12", en: "AK-12", ru: "АК-12" },
+    specs: { caliber: "5.45×39 мм", weight: "3.5 кг", length: "880–940 мм", range: "800 м", rof: "650/хв", cap: "30", muzzleVel: "900 м/с" },
+    desc: {
+      ua: "Сучасна модернізація автомата Калашникова під набій 5.45×39 мм. Отримав вивішений ствол, планки Пікатінні, телескопічний складний приклад та діоптричний приціл.",
+      en: "Modernized 5.45×39mm Kalashnikov assault rifle featuring a free-floating barrel, Picatinny rails, telescoping folding stock, and aperture rear sight.",
+      ru: "Современная модернизация автомата Калашникова под патрон 5.45×39 мм с вывешенным стволом, планками Пикатинни, телескопическим прикладом и диоптрическим прицелом."
+    },
+    features: {
+      ua: ["Вивішений ствол і планки Пікатінні", "Телескопічний складний приклад", "Змінний ДТК з байонетним кріпленням"],
+      en: ["Free-floating barrel & Picatinny rails", "Folding telescoping stock", "Quick-detach muzzle brake"],
+      ru: ["Вывешенный ствол и планки Пикатинни", "Телескопический складной приклад", "Быстросъёмный ДТК"]
+    }
+  },
+  {
+    id: "aks74u", cat: "assault", year: 1979, period: "coldwar", caliber: "5.45×39 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "АКС-74У", en: "AKS-74U", ru: "АКС-74У" },
+    specs: { caliber: "5.45×39 мм", weight: "2.7 кг", length: "490 / 735 мм", range: "300 м", rof: "650–700/хв", cap: "30", muzzleVel: "735 м/с" },
+    desc: {
+      ua: "Укорочена модифікація автомата АК-74, розроблена для екіпажів бойових машин, десантників та спецпідрозділів. Має укорочений ствол, складний рамковий приклад і характерний полум'ягасник-допалювач.",
+      en: "Shortened carbine variant of the AK-74 developed for vehicle crews, paratroopers, and special forces. Features a compact barrel, folding skeleton stock, and booster muzzle device.",
+      ru: "Укороченная модификация АК-74 для экипажей боевых машин, десантников и спецподразделений. Имеет короткий ствол, складной приклад и характерный пламегаситель-дожигатель."
+    },
+    features: {
+      ua: ["Компактні розміри для бою в тісних умовах", "Складний рамковий приклад", "Сумісність із магазинами АК-74"],
+      en: ["Compact CQB & vehicle-crew size", "Side-folding skeleton stock", "Compatible with AK-74 magazines"],
+      ru: ["Компактность для ближнего боя", "Складной рамочный приклад", "Совместимость с магазинами АК-74"]
+    }
+  },
+  {
+    id: "m16a1", cat: "assault", year: 1967, period: "coldwar", caliber: "5.56×45 мм",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M16A1", en: "M16A1", ru: "M16A1" },
+    specs: { caliber: "5.56×45 мм", weight: "2.89 кг", length: "986 мм", range: "460 м", rof: "700–950/хв", cap: "20 / 30", muzzleVel: "990 м/с" },
+    desc: {
+      ua: "Легендарна американська штурмова гвинтівка часів війни у В'єтнамі. Отримала досилач затвора (forward assist), хромований ствол та легку конструкцію з алюмінію і полімерів.",
+      en: "Iconic American assault rifle of the Vietnam War era. Introduced the forward assist, chrome-lined bore, and lightweight aluminum-and-polymer construction.",
+      ru: "Легендарная американская штурмовая винтовка времён войны во Вьетнаме. Получила досылатель затвора, хромированный ствол и лёгкую конструкцию."
+    },
+    features: {
+      ua: ["Пряме відведення порохових газів", "Досилач затвора та хромований ствол", "Висока точність і мала вага"],
+      en: ["Direct impingement gas system", "Forward assist & chrome-lined barrel", "Lightweight and accurate"],
+      ru: ["Прямой газоотвод", "Досылатель затвора и хромированный ствол", "Высокая точность и малый вес"]
+    }
+  },
+  {
+    id: "an94", cat: "assault", year: 1994, period: "modern", caliber: "5.45×39 мм",
+    country: { ua: "Росія", en: "Russia", ru: "Россия" },
+    name: { ua: "АН-94 «Абакан»", en: "AN-94 Abakan", ru: "АН-94 «Абакан»" },
+    specs: { caliber: "5.45×39 мм", weight: "3.85 кг", length: "728 / 943 мм", range: "700 м", rof: "1800 / 600/хв", cap: "30", muzzleVel: "900 м/с" },
+    desc: {
+      ua: "Автомат Ніконова зі зміщеним імпульсом віддачі. Унікальна схема з рухомим ствольним блоком дозволяє робити відсічку по 2 постріли з темпом 1800 пострілів/хв до того, як стрілець відчує віддачу.",
+      en: "Nikonov assault rifle using a delayed-blowback shifted-pulse mechanism. Fires a 2-round hyperburst at 1,800 rpm before recoil impacts the shooter's aim.",
+      ru: "Автомат Никонова со смещённым импульсом отдачи. Уникальная схема позволяет выполнять отсечку по 2 выстрела с темпом 1800 выстр./мин до того, как стрелок ощутит отдачу."
+    },
+    features: {
+      ua: ["Режим відсічки по 2 набої (1800/хв)", "Нахилений магазин для двоступеневої подачі", "Складна внутрішня механіка з тросом і роликом"],
+      en: ["2-round hyperburst (1,800 rpm)", "Canted magazine feed", "Complex pulley-and-cable mechanism"],
+      ru: ["Отсечка по 2 выстрела (1800/мин)", "Наклонный магазин", "Сложная механика с роликом и тросом"]
+    }
+  },
+  {
+    id: "asval", cat: "assault", year: 1987, period: "coldwar", caliber: "9×39 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "АС «Вал»", en: "AS Val", ru: "АС «Вал»" },
+    specs: { caliber: "9×39 мм", weight: "2.5 кг", length: "615 / 875 мм", range: "400 м", rof: "800–900/хв", cap: "20", muzzleVel: "295 м/с" },
+    desc: {
+      ua: "Безшумний спеціальний автомат з інтегрованим глушником під дозвуковий бронебійний набій 9×39 мм. Призначений для підрозділів спеціального призначення для прихованого ураження цілей у бронежилетах.",
+      en: "Integrally suppressed special-purpose assault rifle chambered in subsonic armor-piercing 9×39mm. Designed for special forces to silently defeat armored targets.",
+      ru: "Бесшумный специальный автомат с интегрированным глушителем под дозвуковой бронебойный патрон 9×39 мм для подразделений специального назначения."
+    },
+    features: {
+      ua: ["Інтегрований глушник", "Дозвуковий бронебійний набій 9×39 мм", "Складний металевий приклад"],
+      en: ["Integral suppressor", "Subsonic armor-piercing 9×39mm", "Side-folding metal stock"],
+      ru: ["Интегрированный глушитель", "Дозвуковой бронебойный патрон 9×39 мм", "Складной металлический приклад"]
+    }
+  },
+  {
+    id: "fnf2000", cat: "assault", year: 2001, period: "modern", caliber: "5.56×45 мм",
+    country: { ua: "Бельгія", en: "Belgium", ru: "Бельгия" },
+    name: { ua: "FN F2000", en: "FN F2000", ru: "FN F2000" },
+    specs: { caliber: "5.56×45 мм", weight: "3.6 кг", length: "688 мм", range: "500 м", rof: "850/хв", cap: "30", muzzleVel: "900 м/с" },
+    desc: {
+      ua: "Бельгійська модульна штурмова гвинтівка схеми булл-пап із повністю двосторонньою ергономікою. Стріляні гільзи викидаються вперед через спеціальний канал, що робить її однаково зручною для правші та шульги.",
+      en: "Belgian modular bullpup assault rifle with fully ambidextrous ergonomics. Forward brass ejection makes it equally usable from either shoulder.",
+      ru: "Бельгийская модульная штурмовая винтовка схемы булл-пап с полной двусторонней эргономикой и выбросом стреляных гильз вперёд."
+    },
+    features: {
+      ua: ["Схема булл-пап із викидом гільз уперед", "Повністю двостороннє керування", "Обтічний полімерний корпус"],
+      en: ["Bullpup with forward brass ejection", "Fully ambidextrous controls", "Sealed polymer housing"],
+      ru: ["Булл-пап с выбросом гильз вперёд", "Полностью двустороннее управление", "Обтекаемый полимерный корпус"]
+    }
+  },
+  {
+    id: "scarl", cat: "assault", year: 2009, period: "modern", caliber: "5.56×45 мм",
+    country: { ua: "Бельгія", en: "Belgium", ru: "Бельгия" },
+    name: { ua: "FN SCAR-L", en: "FN SCAR-L", ru: "FN SCAR-L" },
+    specs: { caliber: "5.56×45 мм", weight: "3.29 кг", length: "850 мм", range: "500 м", rof: "625/хв", cap: "30", muzzleVel: "875 м/с" },
+    desc: {
+      ua: "Легка версія модульної бойової системи SCAR (Mk 16) під набій 5.56×45 мм NATO. Розроблена для Командування спеціальних операцій США (SOCOM), має швидкозмінний ствол і складний телескопічний приклад.",
+      en: "Light variant of the modular SCAR platform (Mk 16) in 5.56×45mm NATO. Developed for US SOCOM with a quick-change barrel and folding telescoping stock.",
+      ru: "Лёгкая версия модульной системы SCAR (Mk 16) под патрон 5.56×45 мм NATO. Разработана для SOCOM США, имеет быстросменный ствол и складной телескопический приклад."
+    },
+    features: {
+      ua: ["Газовий поршень короткого ходу", "Швидкозмінний ствол", "Двосторонні органи керування"],
+      en: ["Short-stroke gas piston", "Quick-change barrel", "Ambidextrous controls"],
+      ru: ["Газовый поршень короткого хода", "Быстросменный ствол", "Двусторонние органы управления"]
+    }
+  },
+  {
+    id: "scarh", cat: "assault", year: 2009, period: "modern", caliber: "7.62×51 мм",
+    country: { ua: "Бельгія", en: "Belgium", ru: "Бельгия" },
+    name: { ua: "FN SCAR-H", en: "FN SCAR-H", ru: "FN SCAR-H" },
+    specs: { caliber: "7.62×51 мм", weight: "3.58 кг", length: "889 мм", range: "800 м", rof: "625/хв", cap: "20", muzzleVel: "714 м/с" },
+    desc: {
+      ua: "Важка версія системи SCAR (Mk 17) під потужний гвинтівковий набій 7.62×51 мм NATO. Забезпечує високу точність і дальність ураження цілей, активно використовується спецпідрозділами по всьому світу.",
+      en: "Heavy variant of the SCAR platform (Mk 17) chambered in 7.62×51mm NATO. Combines battle-rifle stopping power with modern modularity for special forces.",
+      ru: "Тяжёлая версия системы SCAR (Mk 17) под винтовочный патрон 7.62×51 мм NATO. Обеспечивает высокую точность и дальность поражения целей."
+    },
+    features: {
+      ua: ["Потужний набій 7.62×51 мм NATO", "Висока точність на середніх і великих дистанціях", "Складний регульований приклад"],
+      en: ["Hard-hitting 7.62×51mm NATO", "High medium-to-long range accuracy", "Folding adjustable stock"],
+      ru: ["Мощный патрон 7.62×51 мм NATO", "Высокая точность на средних и дальних дистанциях", "Складной регулируемый приклад"]
+    }
+  },
+  {
+    id: "hk416", cat: "assault", year: 2004, period: "modern", caliber: "5.56×45 мм",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "HK416", en: "HK416", ru: "HK416" },
+    specs: { caliber: "5.56×45 мм", weight: "3.49 кг", length: "805–900 мм", range: "500 м", rof: "850/хв", cap: "30", muzzleVel: "880 м/с" },
+    desc: {
+      ua: "Німецька штурмова гвинтівка на базі ергономіки AR-15/M4, але з надійною газовідвідною системою з поршнем короткого ходу від G36. Стоїть на озброєнні спецпідрозділів, Корпусу морської піхоти США (M27) та армії Франції.",
+      en: "German assault rifle combining AR-15/M4 ergonomics with a reliable G36-derived short-stroke gas piston system. Adopted by elite units, the USMC (M27), and France.",
+      ru: "Немецкая штурмовая винтовка с эргономикой AR-15/M4 и надёжным газовым поршнем короткого хода от G36. Состоит на вооружении спецподразделений, КМП США и Франции."
+    },
+    features: {
+      ua: ["Поршень короткого ходу (висока надійність у бруді)", "Холоднокований ствол із великим ресурсом", "Повна сумісність із магазинами STANAG"],
+      en: ["Short-stroke gas piston reliability", "Cold hammer-forged barrel", "Full STANAG magazine compatibility"],
+      ru: ["Газовый поршень короткого хода", "Холоднокованый ствол с высоким ресурсом", "Совместимость с магазинами STANAG"]
+    }
+  },
+  {
+    id: "g36", cat: "assault", year: 1997, period: "modern", caliber: "5.56×45 мм",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "HK G36", en: "HK G36", ru: "HK G36" },
+    specs: { caliber: "5.56×45 мм", weight: "3.63 кг", length: "758 / 999 мм", range: "500 м", rof: "750/хв", cap: "30", muzzleVel: "920 м/с" },
+    desc: {
+      ua: "Основна штурмова гвинтівка Бундесверу з широким використанням армованих полімерів. Оснащена прозорими магазинами з можливістю з'єднання між собою та ручкою для перенесення з вбудованою оптикою (у базовій версії).",
+      en: "Standard Bundeswehr assault rifle built with reinforced polymers. Features translucent coupling magazines and an integrated carry-handle optic in its base configuration.",
+      ru: "Основная штурмовая винтовка Бундесвера из армированных полимеров с прозрачными сцепляемыми магазинами и встроенной оптикой в базовой версии."
+    },
+    features: {
+      ua: ["Прозорі магазини, що з'єднуються між собою", "Двостороннє руків'я зведення", "Складний приклад"],
+      en: ["Translucent interlocking magazines", "Ambidextrous charging handle", "Side-folding stock"],
+      ru: ["Прозрачные сцепляемые магазины", "Двусторонняя рукоятка взведения", "Складной приклад"]
+    }
+  },
+  {
+    id: "m14", cat: "rifles", year: 1957, period: "coldwar", caliber: "7.62×51 мм",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "M14", en: "M14", ru: "M14" },
+    specs: { caliber: "7.62×51 мм", weight: "4.1 кг", length: "1126 мм", range: "800 м", rof: "700/хв", cap: "20", muzzleVel: "850 м/с" },
+    desc: {
+      ua: "Американська автоматична гвинтівка під набій 7.62×51 мм NATO, створена на базі M1 Garand. Сьогодні активно використовується у модернізованих версіях (Mk 14 EBR) як марксманська гвинтівка підтримки.",
+      en: "American 7.62×51mm NATO battle rifle evolved from the M1 Garand. Continues in modernized form (Mk 14 EBR) as a designated marksman rifle.",
+      ru: "Американская автоматическая винтовка под патрон 7.62×51 мм NATO на базе M1 Garand. В модернизированных версиях (Mk 14 EBR) служит марксманской винтовкой."
+    },
+    features: {
+      ua: ["Потужний гвинтівковий набій 7.62×51 мм", "Від'ємний магазин на 20 набоїв", "Висока точність одиночного вогню"],
+      en: ["Full-power 7.62×51mm NATO", "20-round detachable box magazine", "High semi-auto accuracy"],
+      ru: ["Мощный патрон 7.62×51 мм", "Отъёмный магазин на 20 патронов", "Высокая точность одиночного огня"]
+    }
+  },
+  {
+    id: "vss", cat: "rifles", year: 1987, period: "coldwar", caliber: "9×39 мм",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ВСС «Вінторєз»", en: "VSS Vintorez", ru: "ВСС «Винторез»" },
+    specs: { caliber: "9×39 мм", weight: "2.6 кг", length: "894 мм", range: "400 м", rof: "800–900/хв", cap: "10 / 20", muzzleVel: "295 м/с" },
+    desc: {
+      ua: "Гвинтівка снайперська спеціальна з інтегрованим глушником під дозвуковий набій 9×39 мм. Розбирається на 3 основні вузли для прихованого транспортування та оснащується прицілом ПСО-1-1.",
+      en: "Integrally suppressed special sniper rifle chambered in subsonic 9×39mm. Breaks down into three components for covert transport and uses the PSO-1-1 scope.",
+      ru: "Винтовка снайперская специальная с интегрированным глушителем под дозвуковой патрон 9×39 мм. Разбирается на 3 узла для скрытой переноски."
+    },
+    features: {
+      ua: ["Інтегрований глушник", "Швидке розбирання для прихованого перенесення", "Уніфікація з АС «Вал»"],
+      en: ["Integral suppressor", "Takedown design for covert carry", "Shares core design with AS Val"],
+      ru: ["Интегрированный глушитель", "Быстрая разборка для переноски", "Унификация с АС «Вал»"]
+    }
+  },
+  {
+    id: "fnfal", cat: "rifles", year: 1953, period: "coldwar", caliber: "7.62×51 мм",
+    country: { ua: "Бельгія", en: "Belgium", ru: "Бельгия" },
+    name: { ua: "FN FAL", en: "FN FAL", ru: "FN FAL" },
+    specs: { caliber: "7.62×51 мм", weight: "4.45 кг", length: "1090 мм", range: "600 м", rof: "650–700/хв", cap: "20", muzzleVel: "840 м/с" },
+    desc: {
+      ua: "Бельгійська бойова гвинтівка («Права рука вільного світу»), яка стояла на озброєнні понад 90 країн світу. Відзначається надійною роботою газового поршня з регулятором та високою зупиняючою дією.",
+      en: "Belgian battle rifle famously dubbed 'The Right Arm of the Free World', adopted by over 90 nations. Known for its adjustable gas system and reliability.",
+      ru: "Бельгийская боевая винтовка, состоявшая на вооружении более 90 стран мира. Отличается газовым регулятором, надёжностью и мощностью патрона 7.62×51 мм."
+    },
+    features: {
+      ua: ["Регульований газовий поршень", "Потужний набій 7.62×51 мм NATO", "Одна з найпоширеніших гвинтівок XX ст."],
+      en: ["Adjustable gas regulator", "7.62×51mm NATO chambering", "Adopted by over 90 countries"],
+      ru: ["Регулируемый газовый поршень", "Патрон 7.62×51 мм NATO", "Одна из самых массовых винтовок XX века"]
+    }
+  },
+  {
+    id: "m240b", cat: "mg", year: 1997, period: "modern", caliber: "7.62×51 мм",
+    country: { ua: "Бельгія / США", en: "Belgium / USA", ru: "Бельгия / США" },
+    name: { ua: "M240B", en: "M240B", ru: "M240B" },
+    specs: { caliber: "7.62×51 мм", weight: "12.5 кг", length: "1263 мм", range: "1100 м", rof: "550–650/хв", cap: "100 / 200", muzzleVel: "853 м/с" },
+    desc: {
+      ua: "Основний піхотний єдиний кулемет Армії США, створений на базі бельгійського FN MAG. Оснащений теплозахисним кожухом ствола, планкою Пікатінні для оптики та відомий винятковою надійністю.",
+      en: "Standard infantry medium machine gun of the US Army, based on the Belgian FN MAG. Equipped with a barrel heat shield, top Picatinny rail, and renowned for reliability.",
+      ru: "Основной пехотный единый пулемёт Армии США на базе FN MAG. Оснащён теплозащитным кожухом ствола, планкой Пикатинни и отличается исключительной надёжностью."
+    },
+    features: {
+      ua: ["Швидкозмінний ствол із тепловим кожухом", "Гідравлічний буфер віддачі", "Висока надійність у бойових умовах"],
+      en: ["Quick-change barrel with heat shield", "Hydraulic recoil buffer", "Proven combat reliability"],
+      ru: ["Быстросменный ствол с тепловым кожухом", "Гидравлический буфер отдачи", "Высокая боевая надёжность"]
+    }
+  },
+  {
+    id: "saiga12k", cat: "shotguns", year: 1997, period: "modern", caliber: "12 калібр",
+    country: { ua: "Росія", en: "Russia", ru: "Россия" },
+    name: { ua: "Сайга-12К", en: "Saiga-12K", ru: "Сайга-12К" },
+    specs: { caliber: "12", weight: "3.5 кг", length: "670 / 910 мм", range: "50 м", cap: "5 / 8", muzzleVel: "400 м/с" },
+    desc: {
+      ua: "Самозарядна гладкоствольна рушниця 12 калібру, створена на базі конструкції автомата Калашникова. Версія «К» (коротка) має укорочений ствол, складний приклад і коробчасті магазини.",
+      en: "12-gauge semi-automatic shotgun based on the Kalashnikov rifle action. The 'K' (short) variant features a compact barrel, folding stock, and detachable box magazines.",
+      ru: "Самозарядное гладкоствольное ружьё 12 калибра на базе автомата Калашникова. Версия «К» имеет укороченный ствол, складной приклад и коробчатые магазины."
+    },
+    features: {
+      ua: ["Автоматика та ергономіка сімейства АК", "Від'ємні коробчасті магазини", "Складний приклад"],
+      en: ["AK-pattern action & ergonomics", "Detachable box magazines", "Side-folding stock"],
+      ru: ["Автоматика и эргономика АК", "Отъёмные коробчатые магазины", "Складной приклад"]
+    }
+  },
+  {
+    id: "spas12", cat: "shotguns", year: 1979, period: "coldwar", caliber: "12 калібр",
+    country: { ua: "Італія", en: "Italy", ru: "Италия" },
+    name: { ua: "SPAS-12", en: "SPAS-12", ru: "SPAS-12" },
+    specs: { caliber: "12", weight: "4.4 кг", length: "710 / 1041 мм", range: "40 м", cap: "8+1", muzzleVel: "400 м/с" },
+    desc: {
+      ua: "Італійська бойова рушниця (Special Purpose Automatic Shotgun) з двома режимами роботи: напівавтоматичним (для швидкої стрільби) та помповим (для спецбоєприпасів із малою наважкою пороху).",
+      en: "Italian combat shotgun featuring dual-mode operation: semi-automatic for rapid fire and pump-action for low-pressure specialty rounds.",
+      ru: "Итальянское боевое ружьё с двумя режимами работы: полуавтоматическим для быстрой стрельбы и помповым для спецбоеприпасов."
+    },
+    features: {
+      ua: ["Подвійний режим: напівавтомат / помпа", "Складний вгору металевий приклад із гаком", "Перфорований кожух ствола"],
+      en: ["Dual semi-auto / pump-action modes", "Top-folding metal stock with hook", "Perforated heat shield"],
+      ru: ["Двойной режим: полуавтомат / помпа", "Складной вверх металлический приклад", "Перфорированный кожух ствола"]
+    }
   }
 ];
 
@@ -1510,6 +2054,13 @@ let quizTimeLeft = 10;
 const t = () => I18N[lang];
 const locCaliber = (c) => (t().calMap && t().calMap[c]) ? t().calMap[c] : c;
 const isSaved = (id) => savedIds.includes(id);
+function getPeriod(year) {
+  if (year <= 1918) return "ww1";
+  if (year <= 1938) return "interwar";
+  if (year <= 1945) return "ww2";
+  if (year <= 1991) return "coldwar";
+  return "modern";
+}
 
 function toggleSave(id, e) {
   if (e) e.stopPropagation();
@@ -1607,7 +2158,7 @@ function renderSearch() {
     const blob = [w.name.ua, w.name.en, w.name.ru, w.country.ua, w.country.en, w.country.ru, w.caliber, locCaliber(w.caliber), w.year].join(" ").toLowerCase();
     return blob.includes(q);
   });
-  if (activeFilters.periods.length) items = items.filter(w => activeFilters.periods.includes(w.period));
+  if (activeFilters.periods.length) items = items.filter(w => activeFilters.periods.includes(getPeriod(w.year)));
   if (activeFilters.calibers.length) items = items.filter(w => activeFilters.calibers.includes(w.caliber));
   if (activeFilters.countries.length) items = items.filter(w => activeFilters.countries.includes(w.country.en));
   document.getElementById("search-count").textContent = `${t().found}: ${items.length}`;
@@ -1908,7 +2459,7 @@ function openDossier(id) {
     <div class="badges" style="margin-bottom:8px;">
       <span class="badge accent">${locCaliber(w.caliber)}</span>
       <span class="badge">${w.country[lang]}</span>
-      <span class="badge">${t().periods[w.period]}</span>
+      <span class="badge">${t().periods[getPeriod(w.year)]}</span>
       <span class="badge">${w.year}${t().yr ? " " + t().yr : ""}</span>
     </div>
     <div class="specs-grid">${specRows}</div>
@@ -1920,8 +2471,31 @@ function openDossier(id) {
   document.getElementById("dossier-modal").classList.add("open");
 }
 
+function updateFilterApplyCount() {
+  const selPeriods = [...document.querySelectorAll('#flt-content input[data-group="periods"]:checked')].map(i => i.value);
+  const selCalibers = [...document.querySelectorAll('#flt-content input[data-group="calibers"]:checked')].map(i => i.value);
+  const selCountries = [...document.querySelectorAll('#flt-content input[data-group="countries"]:checked')].map(i => i.value);
+  const totalSelected = selPeriods.length + selCalibers.length + selCountries.length;
+  const applyBtn = document.getElementById("flt-apply");
+  if (!applyBtn) return;
+  if (totalSelected === 0) {
+    applyBtn.textContent = t().apply;
+    return;
+  }
+  const q = (document.getElementById("search-input").value || "").trim().toLowerCase();
+  let items = WEAPONS_DB.filter(w => {
+    if (!q) return true;
+    const blob = [w.name.ua, w.name.en, w.name.ru, w.country.ua, w.country.en, w.country.ru, w.caliber, locCaliber(w.caliber), w.year].join(" ").toLowerCase();
+    return blob.includes(q);
+  });
+  if (selPeriods.length) items = items.filter(w => selPeriods.includes(getPeriod(w.year)));
+  if (selCalibers.length) items = items.filter(w => selCalibers.includes(w.caliber));
+  if (selCountries.length) items = items.filter(w => selCountries.includes(w.country.en));
+  applyBtn.textContent = `${t().apply} (${items.length})`;
+}
+
 function openFilterModal() {
-  const periods = ["ww2", "coldwar", "modern"];
+  const periods = ["ww1", "interwar", "ww2", "coldwar", "modern"];
   const uniqueCalibers = [...new Set(WEAPONS_DB.map(w => w.caliber))];
   const uniqueCountries = [...new Map(WEAPONS_DB.map(w => [w.country.en, w.country[lang]])).entries()];
 
@@ -1950,6 +2524,10 @@ function openFilterModal() {
           <span>${locLabel}</span>
         </label>`).join("")}
     </div>`;
+  document.querySelectorAll('#flt-content input[type="checkbox"]').forEach(cb => {
+    cb.addEventListener("change", updateFilterApplyCount);
+  });
+  updateFilterApplyCount();
   document.getElementById("filter-modal").classList.add("open");
 }
 
