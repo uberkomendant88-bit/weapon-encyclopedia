@@ -612,7 +612,7 @@ const I18N = {
       ],
       best: "Найкращий результат", start: "Почати",
       qOf: "Питання", sec: "с",
-      results: "Результати", score: "Рахунок", retry: "Пройти ще раз", toLevels: "До рівнів",
+      results: "Результати", score: "Рахунок", retry: "Пройти ще раз", toLevels: "До рівнів", nextLevel: "Наступний рівень",
       statusOk: "Правильно", statusErr: "Помилка", statusTime: "Час вийшов"
     },
     cats: {
@@ -681,7 +681,7 @@ const I18N = {
       ],
       best: "Best score", start: "Start",
       qOf: "Question", sec: "s",
-      results: "Results", score: "Score", retry: "Try again", toLevels: "To levels",
+      results: "Results", score: "Score", retry: "Try again", toLevels: "To levels", nextLevel: "Next level",
       statusOk: "Correct", statusErr: "Wrong", statusTime: "Time's up"
     },
     cats: {
@@ -750,7 +750,7 @@ const I18N = {
       ],
       best: "Лучший результат", start: "Начать",
       qOf: "Вопрос", sec: "с",
-      results: "Результаты", score: "Счёт", retry: "Пройти ещё раз", toLevels: "К уровням",
+      results: "Результаты", score: "Счёт", retry: "Пройти ещё раз", toLevels: "К уровням", nextLevel: "Следующий уровень",
       statusOk: "Верно", statusErr: "Ошибка", statusTime: "Время вышло"
     },
     cats: {
@@ -779,6 +779,124 @@ const I18N = {
 };
 
 const KNOWLEDGE_ARTICLES = [
+  {
+    id: "four-rules-safety",
+    category: { ua: "Безпека", en: "Safety", ru: "Безопасность" },
+    title: {
+      ua: "4 правила безпечного поводження зі зброєю",
+      en: "The 4 Rules of Firearm Safety",
+      ru: "4 правила безопасного обращения с оружием"
+    },
+    summary: {
+      ua: "",
+      en: "",
+      ru: ""
+    },
+    sections: {
+      ua: [
+        {
+          heading: "Походження правил та Джефф Купер",
+          body: "Сучасний стандарт безпечного поводження зі зброєю сформулював підполковник Корпусу морської піхоти США Джон Дін «Джефф» Купер (1920–2006) — засновник легендарної стрілецької школи Gunsite Academy та творець сучасної техніки стрільби з пістолета. До нього інструкції з безпеки часто налічували по 10–15 пунктів, які було важко запам’ятати і ще важче застосовувати у стресі. Купер скоротив їх до чотирьох універсальних правил, які однаково працюють для пістолета, автомата, кулемета чи рушниці, у бою, на полігоні та під час чищення."
+        },
+        {
+          heading: "Принцип «швейцарського сиру»",
+          body: "Головна сила чотирьох правил полягає в тому, що вони страхують одне одного. У практиці безпеки це називають моделлю «швейцарського сиру»: кожне правило — це окремий бар’єр. Нещасний випадок або випадковий постріл із тяжкими наслідками майже ніколи не трапляється через порушення лише одного правила — зазвичай збігаються мінімум два (наприклад, стрілець вважав зброю розрядженою, спрямував ствол у бік людини та натиснув на спуск). Поки ви дотримуєтеся всіх чотирьох правил одночасно, система залишається надійно захищеною від людської помилки."
+        },
+        {
+          heading: "Правило 1. Завжди поводьтеся зі зброєю так, ніби вона заряджена",
+          body: "Більшість трагедій починається зі слів «вона ж була розряджена». Навіть якщо ви особисто розрядили зброю хвилину тому, відклали її, а потім знову взяли до рук — ви зобов’язані перевірити її стан заново. Правильний алгоритм перевірки включає не лише візуальний, а й тактильний контроль (особливо у темряві або в умовах стресу): від’єднати магазин, відвести затвор у крайнє заднє положення, оглянути патронник і шахту магазина, а також за потреби перевірити патронник мізинцем. При передачі зброї з рук у руки її передають розрядженою і з відкритим затвором, а той, хто приймає, виконує контрольну перевірку самостійно."
+        },
+        {
+          heading: "Правило 2. Ніколи не спрямовуйте зброю туди, куди не готові стріляти",
+          body: "Контроль напрямку ствола — це головний фізичний бар’єр, який гарантує, що навіть у разі технічної несправності або помилки стрільця ніхто не постраждає. Поняття «безпечного напрямку» залежить від обставин: на полігоні це виключно напрямок мішеней і кулеуловлювача; у приміщенні — стіна або підлога, за якими гарантовано немає людей (з урахуванням перекриттів між поверхами); у транспорті чи строю — ствол у підлогу/землю або вгору, відповідно до встановленого порядку. Особливу увагу напрямку ствола потрібно приділяти під час розворотів, переміщень, перезаряджання та усунення затримок — саме в ці моменти стрільці найчастіше несвідомо «проносять» ствол через товаришів або власні кінцівки."
+        },
+        {
+          heading: "Правило 3. Тримайте палець поза спусковим гачком, доки не готові до пострілу",
+          body: "Вказівний палець переноситься на спусковий гачок лише в ту мить, коли зброя вже наведена на ціль і прийнято усвідомлене рішення відкрити вогонь. Увесь інший час палець має бути повністю випрямлений і лежати високо вздовж рамки пістолета або ствольної коробки (на «індексній точці» над спусковою скобою). Це правило враховує фізіологію людини: під час падіння, різкого гучного звуку, втрати рівноваги або сильного стресу спрацьовує рефлекс здригання (startle reflex) та симпатичне стискання кистей — якщо одна рука щось різко хапає або тіло напружується, інша рука мимоволі стискається з силою, якої цілком достатньо для пострілу. Якщо палець лежить поза скобою, цей рефлекс не призведе до випадкового пострілу."
+        },
+        {
+          heading: "Правило 4. Завжди чітко бачте ціль і знайте, що перед нею та за нею",
+          body: "Ви несете повну відповідальність за кожну кулю, яка вилетіла зі ствола, до моменту її повної зупинки. Перед пострілом необхідно чітко ідентифікувати ціль (не стріляти по тінях, силуетах у сутінках чи звуку), переконатися, що на лінії вогню перед ціллю ніхто не з’явиться, і оцінити простір за нею. Сучасні проміжні та гвинтівкові набої (5.45×39, 5.56×45, 7.62×51) легко пробивають тонкі перегородки, двері, автомобільні кузови та можуть прошити ціль наскрізь, зберігаючи забійну енергію на сотні й тисячі метрів. Також завжди слід враховувати можливість рикошету від бетону, металу, каміння чи води."
+        },
+        {
+          heading: "Холості тренування та зберігання («Правило №5»)",
+          body: "Окремо інструктори часто виділяють контроль зброї, коли вона не в руках, та безпеку під час холостих тренувань (dry fire). Коли зброя не використовується, вона має бути розрядженою, надійно замкненою або знаходитися у жорсткій кобурі, що повністю закриває спускову скобу. Перед початком холостих тренувань необхідно фізично прибрати всі бойові набої та споряджені магазини в інше приміщення, обрати реальну кулестійку точку прицілювання (наприклад, капітальну бетонну стіну) і чітко проговорити початок та завершення тренування, щоб виключити автоматизм після повернення бойових набоїв."
+        },
+        {
+          heading: "Головні вороги безпеки",
+          body: "Найчастіше правила порушують не новачки, а досвідчені стрільці. Головні причини — втома, поспіх, відволікання уваги та «ефект звикання», коли зброя починає сприйматися як звичайний інструмент, а не джерело підвищеної небезпеки. Механічний запобіжник на зброї — це лише допоміжний пристрій, який може зламатися або виявитися вимкненим. Єдиний справжній запобіжник знаходиться у голові стрільця — це дисципліна та беззаперечне виконання чотирьох правил Джеффа Купера щоразу, без жодних винятків."
+        }
+      ],
+      en: [
+        {
+          heading: "Origins & Jeff Cooper",
+          body: "The modern universal standard of firearm safety was formulated by US Marine Corps Lieutenant Colonel John Dean 'Jeff' Cooper (1920–2006), founder of the renowned Gunsite Academy and creator of the modern technique of pistol shooting. Earlier safety manuals often listed 10 to 15 cluttered rules that were difficult to recall under stress. Cooper distilled them into four absolute principles that apply equally to pistols, rifles, machine guns, and shotguns — on the range, in combat, and during maintenance."
+        },
+        {
+          heading: "The 'Swiss Cheese' Principle",
+          body: "The strength of the four rules lies in redundancy. In safety engineering this is known as the Swiss Cheese Model: each rule acts as an independent barrier. A negligent discharge resulting in injury almost never happens from breaking a single rule — it typically requires breaking at least two simultaneously (for example, assuming a gun is unloaded, pointing it at someone, and pressing the trigger). Following all four rules together builds a fail-safe system against human error."
+        },
+        {
+          heading: "Rule 1. Treat every firearm as if it is always loaded",
+          body: "Most tragedies begin with the words 'I thought it was unloaded.' Even if you personally cleared a weapon a minute ago, set it down, and picked it back up, you must verify its status again. Proper clearing requires both visual and physical inspection (especially in low light or under stress): remove the magazine, lock the slide or bolt to the rear, look into the chamber and magazine well, and physically feel the empty chamber when needed. When handing a firearm to another person, pass it unloaded with the action open, and always re-verify any firearm handed to you."
+        },
+        {
+          heading: "Rule 2. Never point the muzzle at anything you are not willing to destroy",
+          body: "Muzzle discipline is the primary physical safeguard ensuring that even a mechanical failure or human mistake cannot cause harm. A 'safe direction' depends on your environment: downrange toward the berm on a shooting range; a solid wall or floor with no people behind it indoors; or muzzle-down/muzzle-up according to unit SOP in vehicles and formations. Pay special attention to muzzle awareness during turns, movement, reloads, and malfunction clearances — these are the exact moments when shooters unintentionally sweep teammates or their own limbs."
+        },
+        {
+          heading: "Rule 3. Keep your finger off the trigger until your sights are on target and you have decided to shoot",
+          body: "Your index finger enters the trigger guard only when the weapon is aimed at a verified target and you have made a conscious decision to fire. At all other times, keep the finger straight and indexed high along the frame or receiver above the trigger guard. This rule accounts for human physiology: during a fall, sudden loud noise, loss of balance, or acute stress, the startle reflex and sympathetic grip response cause both hands to clench involuntarily — often with more than enough force to fire a weapon. Keeping the finger indexed outside the guard neutralizes this reflex."
+        },
+        {
+          heading: "Rule 4. Be sure of your target, and what is in front of it and beyond it",
+          body: "You are legally and morally responsible for every projectile that leaves your barrel until it comes to a complete stop. Positively identify your target before firing — never shoot at shadows, movement, or sounds. Check both the foreground (to ensure no one steps across your line of fire) and the backstop. Modern rifle and intermediate rounds (5.45×39, 5.56×45, 7.62×51) easily penetrate drywall, doors, and vehicle panels, and can over-penetrate targets while retaining lethal energy for hundreds or thousands of meters. Always account for potential ricochets off concrete, steel, rock, or water."
+        },
+        {
+          heading: "Dry-Fire Practice & Storage ('Rule 5')",
+          body: "Instructors often emphasize controlling your firearm when it is not in your hands and maintaining strict discipline during dry-fire training. When stored, firearms should be unloaded and locked away, or carried in a rigid holster that completely covers the trigger guard. Before dry-fire practice, remove all live ammunition and loaded magazines to a separate room, aim only at a genuinely bullet-resistant backstop (such as a solid masonry wall), and clearly declare the start and end of the session so muscle memory never carries over once live ammunition returns."
+        },
+        {
+          heading: "The Greatest Enemies of Safety",
+          body: "Statistically, safety violations are committed not just by beginners, but frequently by experienced shooters. The main culprits are fatigue, haste, distraction, and complacency — treating a firearm like an everyday tool rather than a lethal instrument. A mechanical safety is only a mechanical device that can fail or be switched off. The only true safety is between your ears: constant discipline and uncompromising adherence to Jeff Cooper's four rules every single time."
+        }
+      ],
+      ru: [
+        {
+          heading: "Происхождение правил и Джефф Купер",
+          body: "Современный стандарт безопасного обращения с оружием сформулировал подполковник Корпуса морской пехоты США Джон Дин «Джефф» Купер (1920–2006) — основатель знаменитой стрелковой школы Gunsite Academy и создатель современной техники стрельбы из пистолета. До него инструкции по безопасности нередко включали по 10–15 пунктов, которые было трудно запомнить и ещё сложнее соблюдать в стрессе. Купер свёл их к четырём универсальным правилам, которые одинаково работают для пистолета, автомата, пулемёта или ружья — в бою, на полигоне и при чистке."
+        },
+        {
+          heading: "Принцип «швейцарского сыра»",
+          body: "Главная сила четырёх правил в том, что они страхуют друг друга. В теории безопасности это называют моделью «швейцарского сыра»: каждое правило служит отдельным барьером. Несчастный случай с тяжёлыми последствиями почти никогда не происходит из-за нарушения одного правила — обычно складываются минимум два (например, стрелок считал оружие разряженным, направил ствол в сторону человека и нажал на спуск). Пока соблюдаются все четыре правила одновременно, система надёжно защищена от человеческой ошибки."
+        },
+        {
+          heading: "Правило 1. Всегда обращайтесь с оружием так, будто оно заряжено",
+          body: "Большинство трагедий начинается со слов «оно же было разряжено». Даже если вы сами разрядили оружие минуту назад, отложили его и снова взяли в руки — вы обязаны проверить его заново. Правильный алгоритм включает не только визуальный, но и тактильный контроль (особенно в темноте или стрессе): отсоединить магазин, отвести затвор в крайнее заднее положение, осмотреть патронник и шахту магазина, при необходимости проверить патронник мизинцем. Из рук в руки оружие передаётся разряженным и с открытым затвором, а принимающий всегда выполняет контрольную проверку сам."
+        },
+        {
+          heading: "Правило 2. Никогда не направляйте оружие туда, куда не готовы стрелять",
+          body: "Контроль направления ствола — главный физический барьер, который гарантирует, что даже при поломке механизма или ошибке стрелка никто не пострадает. Понятие «безопасного направления» зависит от обстановки: на стрельбище это строго направление мишеней и пулеулавливателя; в помещении — стена или пол, за которыми гарантированно нет людей (с учётом перекрытий между этажами); в транспорте или строю — ствол вниз либо вверх согласно установленному порядку. Особое внимание контролю ствола нужно уделять при разворотах, перемещениях, перезарядке и устранении задержек — именно в эти моменты стрелки чаще всего неосознанно «проносят» ствол через товарищей или собственные ноги."
+        },
+        {
+          heading: "Правило 3. Держите палец вне спускового крючка, пока не готовы к выстрелу",
+          body: "Указательный палец ложится на спусковой крючок только в тот момент, когда оружие уже наведено на цель и принято осознанное решение открыть огонь. Всё остальное время палец полностью выпрямлен и лежит высоко вдоль рамки пистолета или ствольной коробки (на «индексной точке» над спусковой скобой). Это правило основано на физиологии: при падении, резком звуке, потере равновесия или сильном стрессе срабатывает рефлекс вздрагивания (startle reflex) и симпатическое сжатие кистей — когда одна рука что-то резко хватает или тело напрягается, вторая рука непроизвольно сжимается с усилием, достаточным для выстрела. Если палец лежит вне скобы, этот рефлекс не приведёт к случайному выстрелу."
+        },
+        {
+          heading: "Правило 4. Всегда чётко видите цель и знаете, что перед ней и за ней",
+          body: "Вы несёте полную ответственность за каждую пулю, покинувшую ствол, до момента её полной остановки. Перед выстрелом необходимо чётко идентифицировать цель (не стрелять по теням, силуэтам в сумерках или на звук), убедиться, что на линии огня перед целью никто не появится, и оценить пространство за ней. Современные промежуточные и винтовочные патроны (5.45×39, 5.56×45, 7.62×51) легко пробивают тонкие стены, двери, кузова автомобилей и могут пройти цель насквозь, сохраняя убойную энергию на сотни и тысячи метров. Также всегда учитывайте риск рикошета от бетона, металла, камней или воды."
+        },
+        {
+          heading: "Холостые тренировки и хранение («Правило №5»)",
+          body: "Отдельно инструкторы выделяют контроль оружия вне рук и безопасность при холостых тренировках (dry fire). Когда оружие не используется, оно должно быть разряжено и заперто либо находиться в жёсткой кобуре, полностью закрывающей спусковую скобу. Перед началом холостых тренировок необходимо физически вынести все боевые патроны и снаряжённые магазины в другое помещение, выбрать реальную пулестойкую точку прицеливания (например, капитальную бетонную стену) и чётко фиксировать начало и окончание тренировки, чтобы исключить автоматизм после возвращения боевых патронов."
+        },
+        {
+          heading: "Главные враги безопасности",
+          body: "Чаще всего правила нарушают не новички, а опытные стрелки. Главные причины — усталость, спешка, отвлечение внимания и «эффект привыкания», когда оружие начинает восприниматься как обычный инструмент, а не источник повышенной опасности. Механический предохранитель — лишь вспомогательный узел, который может сломаться или оказаться выключенным. Единственный настоящий предохранитель находится в голове стрелка — это дисциплина и безоговорочное выполнение четырёх правил Джеффа Купера каждый раз, без исключений."
+        }
+      ]
+    }
+  },
   {
     id: "ballistics-intro",
     category: { ua: "Балістика", en: "Ballistics", ru: "Баллистика" },
@@ -2278,6 +2396,230 @@ const WEAPONS_DB = [
       en: ["Minimal metal content (plastic body)", "38 mm pressure plate diameter", "Operating temperature: −40 to +50 °C"],
       ru: ["Минимальное содержание металла (пластиковый корпус)", "Диаметр датчика цели — 38 мм", "Температурный диапазон: от −40 до +50 °C"]
     }
+  },
+  {
+    id: "a9x18", cat: "ammo", year: 1951, period: "coldwar", caliber: "Cartridge",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "9×18 мм ПМ", en: "9×18mm Makarov", ru: "9×18 мм ПМ" },
+    specs: { caliber: "9×18 мм", weight: "10 г", length: "25 мм", muzzleVel: "315–340 м/с" },
+    desc: {
+      ua: "Пістолетний набій, розроблений для пістолета Макарова (ПМ), АПС, Форт-12/17 та ПП-19 «Бізон». Має помірну віддачу та гарну зупиняючу дію на ближніх дистанціях.",
+      en: "Soviet pistol cartridge developed for the Makarov PM, APS, Fort-12/17, and PP-19 Bizon. Offers manageable recoil and solid close-range stopping power.",
+      ru: "Пистолетный патрон для ПМ, АПС, Форт-12/17 и ПП-19 «Бизон». Обладает умеренной отдачей и хорошим останавливающим действием на ближних дистанциях."
+    },
+    features: {
+      ua: ["Розрахований під зброю з вільним затвором", "Використовується у ПМ, АПС, Форт-12, Форт-17"],
+      en: ["Optimized for blowback firearms", "Used in PM, APS, Fort-12, Fort-17"],
+      ru: ["Рассчитан под оружие со свободным затвором", "Применяется в ПМ, АПС, Форт-12, Форт-17"]
+    }
+  },
+  {
+    id: "a9x19", cat: "ammo", year: 1902, period: "ww1", caliber: "Cartridge",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "9×19 мм Parabellum", en: "9×19mm Parabellum", ru: "9×19 мм Parabellum" },
+    specs: { caliber: "9×19 мм", weight: "12.3 г", length: "29.69 мм", muzzleVel: "350–400 м/с" },
+    desc: {
+      ua: "Найпоширеніший у світі пістолетний набій і стандартний калібр НАТО для пістолетів та пістолетів-кулеметів (Glock 17, Beretta M9, SIG P226, HK USP, HK SFP9, MP5, Uzi).",
+      en: "The world's most popular pistol cartridge and standard NATO sidearm/SMG round (Glock 17, Beretta M9, SIG P226, HK USP, HK SFP9, MP5, Uzi).",
+      ru: "Самый распространённый в мире пистолетный патрон и стандарт НАТО для пистолетов и ПП (Glock 17, Beretta M9, SIG P226, HK USP, HK SFP9, MP5, Uzi)."
+    },
+    features: {
+      ua: ["Стандарт НАТО для пістолетів і ПП", "Оптимальний баланс потужності та місткості магазина"],
+      en: ["Standard NATO pistol & SMG round", "Optimal balance of power and magazine capacity"],
+      ru: ["Стандарт НАТО для пистолетов и ПП", "Баланс мощности и ёмкости магазина"]
+    }
+  },
+  {
+    id: "a45acp", cat: "ammo", year: 1904, period: "ww1", caliber: "Cartridge",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: ".45 ACP (11.43×23 мм)", en: ".45 ACP (11.43×23mm)", ru: ".45 ACP (11.43×23 мм)" },
+    specs: { caliber: ".45 ACP", weight: "21 г", length: "32.4 мм", muzzleVel: "250–285 м/с" },
+    desc: {
+      ua: "Американський пістолетний набій великого калібру, створений Джоном Браунінгом для Colt M1911. Також застосовується в HK UMP та MAC-10; завдяки дозвуковій швидкості чудово працює з глушниками.",
+      en: "Large-caliber American pistol cartridge designed by John Browning for the Colt M1911, also used in the HK UMP and MAC-10. Naturally subsonic, making it ideal for suppressors.",
+      ru: "Американский крупнокалиберный пистолетный патрон Джона Браунинга для Colt M1911, HK UMP и MAC-10. Благодаря дозвуковой скорости отлично подходит для глушителей."
+    },
+    features: {
+      ua: ["Висока зупиняюча дія важкої кулі", "Природна дозвукова швидкість"],
+      en: ["Heavy bullet with high stopping power", "Naturally subsonic velocity"],
+      ru: ["Высокое останавливающее действие", "Естественная дозвуковая скорость"]
+    }
+  },
+  {
+    id: "a762x25", cat: "ammo", year: 1930, period: "interwar", caliber: "Cartridge",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "7.62×25 мм ТТ", en: "7.62×25mm Tokarev", ru: "7.62×25 мм ТТ" },
+    specs: { caliber: "7.62×25 мм", weight: "10.6 г", length: "34.8 мм", muzzleVel: "420–500 м/с" },
+    desc: {
+      ua: "Потужний радянський пістолетний набій із пляшковою гільзою для пістолета ТТ-33 та пістолета-кулемета ППШ-41. Вирізняється високою початковою швидкістю кулі та пробивною здатністю.",
+      en: "High-velocity Soviet bottleneck pistol cartridge used in the TT-33 pistol and PPSh-41 submachine gun, known for flat trajectory and strong penetration.",
+      ru: "Мощный советский пистолетный патрон с бутылочной гильзой для ТТ-33 и ППШ-41. Отличается высокой начальной скоростью пули и пробивной способностью."
+    },
+    features: {
+      ua: ["Пляшкова гільза та висока швидкість кулі", "Висока пробивна дія"],
+      en: ["Bottleneck case & high muzzle velocity", "Strong barrier penetration"],
+      ru: ["Бутылочная гильза и высокая скорость", "Высокое пробивное действие"]
+    }
+  },
+  {
+    id: "a765x17", cat: "ammo", year: 1899, period: "ww1", caliber: "Cartridge",
+    country: { ua: "Бельгія / США", en: "Belgium / USA", ru: "Бельгия / США" },
+    name: { ua: "7.65×17 мм (.32 ACP)", en: "7.65×17mm (.32 ACP)", ru: "7.65×17 мм (.32 ACP)" },
+    specs: { caliber: "7.65×17 мм", weight: "7.7 г", length: "25 мм", muzzleVel: "290 м/с" },
+    desc: {
+      ua: "Компактний пістолетний набій конструкції Джона Браунінга, популярний у європейських поліцейських та кишенькових пістолетах першої половини XX століття, зокрема у Walther PP.",
+      en: "Compact semi-rimmed pistol cartridge designed by John Browning, widely used in European police and pocket pistols such as the Walther PP.",
+      ru: "Компактный пистолетный патрон конструкции Джона Браунинга, популярный в европейских полицейских и карманных пистолетах, включая Walther PP."
+    },
+    features: {
+      ua: ["Мала віддача і компактні габарити", "Класичний калібр для Walther PP"],
+      en: ["Very low recoil and compact size", "Classic chambering for Walther PP"],
+      ru: ["Малая отдача и компактность", "Классический калибр для Walther PP"]
+    }
+  },
+  {
+    id: "a46x30", cat: "ammo", year: 1999, period: "modern", caliber: "Cartridge",
+    country: { ua: "Німеччина", en: "Germany", ru: "Германия" },
+    name: { ua: "4.6×30 мм", en: "4.6×30mm", ru: "4.6×30 мм" },
+    specs: { caliber: "4.6×30 мм", weight: "6.5 г", length: "38.5 мм", muzzleVel: "735 м/с" },
+    desc: {
+      ua: "Малокаліберний високошвидкісний набій класу PDW, розроблений компанією Heckler & Koch спеціально для HK MP7. Призначений для пробиття сучасних бронежилетів на дистанції до 200 м.",
+      en: "High-velocity small-caliber PDW cartridge developed by Heckler & Koch for the MP7, engineered to penetrate modern body armor out to 200 m.",
+      ru: "Малокалиберный высокоскоростной патрон класса PDW, разработанный Heckler & Koch для HK MP7 для пробития современных бронежилетов до 200 м."
+    },
+    features: {
+      ua: ["Висока бронепробивність при мінімальній віддачі", "Мала вага боєкомплекту"],
+      en: ["High armor penetration with minimal recoil", "Lightweight ammunition load"],
+      ru: ["Высокая бронепробиваемость при малой отдаче", "Малый вес боекомплекта"]
+    }
+  },
+  {
+    id: "a57x28", cat: "ammo", year: 1990, period: "coldwar", caliber: "Cartridge",
+    country: { ua: "Бельгія", en: "Belgium", ru: "Бельгия" },
+    name: { ua: "5.7×28 мм", en: "5.7×28mm", ru: "5.7×28 мм" },
+    specs: { caliber: "5.7×28 мм", weight: "6.0 г", length: "40.5 мм", muzzleVel: "715 м/с" },
+    desc: {
+      ua: "Бельгійський малоімпульсний високошвидкісний набій компанії FN Herstal для FN P90. Поєднує настильну траєкторію, слабку віддачу та здатність пробивати засоби індивідуального бронезахисту.",
+      en: "Belgian high-velocity PDW cartridge developed by FN Herstal for the FN P90, combining flat trajectory, low recoil, and armor-piercing capability.",
+      ru: "Бельгийский малоимпульсный высокоскоростной патрон FN Herstal для FN P90, сочетающий настильную траекторию, слабую отдачу и бронепробиваемость."
+    },
+    features: {
+      ua: ["Стандарт НАТО для систем PDW", "Настильна траєкторія до 200 м"],
+      en: ["NATO-standardized PDW cartridge", "Flat trajectory out to 200 m"],
+      ru: ["Стандарт НАТО для систем PDW", "Настильная траектория до 200 м"]
+    }
+  },
+  {
+    id: "a762x39", cat: "ammo", year: 1943, period: "ww2", caliber: "Cartridge",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "7.62×39 мм", en: "7.62×39mm", ru: "7.62×39 мм" },
+    specs: { caliber: "7.62×39 мм", weight: "16.3 г", length: "56 мм", muzzleVel: "715–745 м/с" },
+    desc: {
+      ua: "Класичний радянський проміжний набій зразка 1943 року для АКМ, РПК та РПД. Відзначається високою пробивною дією по перешкодах (цегла, дерево, легкі укриття) та надійною подачею.",
+      en: "Classic Soviet intermediate rifle cartridge used in the AKM, RPK, and RPD. Renowned for strong barrier penetration and reliable feeding in harsh environments.",
+      ru: "Классический советский промежуточный патрон образца 1943 года для АКМ, РПК и РПД. Отличается высокой пробивной способностью по преградам."
+    },
+    features: {
+      ua: ["Висока пробивна дія по укриттях", "Конічна гільза для надійної екстракції"],
+      en: ["Strong barrier penetration", "Tapered case for reliable extraction"],
+      ru: ["Высокое пробивное действие по укрытиям", "Коническая гильза для надёжной экстракции"]
+    }
+  },
+  {
+    id: "a762x51", cat: "ammo", year: 1954, period: "coldwar", caliber: "Cartridge",
+    country: { ua: "США / НАТО", en: "USA / NATO", ru: "США / НАТО" },
+    name: { ua: "7.62×51 мм NATO", en: "7.62×51mm NATO", ru: "7.62×51 мм NATO" },
+    specs: { caliber: "7.62×51 мм", weight: "24 г", length: "71.1 мм", muzzleVel: "790–850 м/с" },
+    desc: {
+      ua: "Стандартний гвинтівково-кулеметний набій країн НАТО. Застосовується у снайперських і бойових гвинтівках (M24, M14, FN FAL, SCAR-H) та єдиних кулеметах (FN MAG, M240B).",
+      en: "Standard NATO full-power rifle and machine gun cartridge used in sniper/battle rifles (M24, M14, FN FAL, SCAR-H) and medium machine guns (FN MAG, M240B).",
+      ru: "Стандартный винтовочно-пулемётный патрон НАТО для снайперских и боевых винтовок (M24, M14, FN FAL, SCAR-H) и единых пулемётов (FN MAG, M240B)."
+    },
+    features: {
+      ua: ["Висока точність і енергія на дистанціях 600–1000 м", "Уніфікований стандарт НАТО"],
+      en: ["High accuracy and energy at 600–1,000 m", "Unified NATO standard"],
+      ru: ["Высокая точность и энергия на 600–1000 м", "Унифицированный стандарт НАТО"]
+    }
+  },
+  {
+    id: "a9x39", cat: "ammo", year: 1987, period: "coldwar", caliber: "Cartridge",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "9×39 мм (СП-5 / СП-6)", en: "9×39mm (SP-5 / SP-6)", ru: "9×39 мм (СП-5 / СП-6)" },
+    specs: { caliber: "9×39 мм", weight: "23 г", length: "56 мм", muzzleVel: "290–300 м/с" },
+    desc: {
+      ua: "Спеціальний дозвуковий набій із важкою кулею (16 г), створений для безшумної зброї АС «Вал» та ВСС «Вінторєз». Версія СП-6 має загартоване сталеве осердя для пробиття бронежилетів.",
+      en: "Specialized subsonic cartridge with a heavy 16 g bullet designed for integrally suppressed weapons like the AS Val and VSS Vintorez. The SP-6 variant features a hardened steel armor-piercing core.",
+      ru: "Специальный дозвуковой патрон с тяжёлой пулей (16 г) для бесшумного оружия АС «Вал» и ВСС «Винторез». Версия СП-6 оснащена бронебойным сердечником."
+    },
+    features: {
+      ua: ["Дозвукова швидкість для безшумної стрільби", "Висока бронепробивність (СП-6) до 400 м"],
+      en: ["Subsonic velocity for suppressed fire", "Armor-piercing SP-6 capability out to 400 m"],
+      ru: ["Дозвуковая скорость для бесшумной стрельбы", "Бронепробиваемость (СП-6) до 400 м"]
+    }
+  },
+  {
+    id: "a127x99", cat: "ammo", year: 1921, period: "interwar", caliber: "Cartridge",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "12.7×99 мм (.50 BMG)", en: "12.7×99mm (.50 BMG)", ru: "12.7×99 мм (.50 BMG)" },
+    specs: { caliber: "12.7×99 мм", weight: "115 г", length: "138.4 мм", muzzleVel: "850–900 м/с" },
+    desc: {
+      ua: "Великокаліберний набій НАТО, створений для кулемета M2 Browning і сучасних антиматеріальних гвинтівок (Barrett M82A1). Призначений для ураження легкоброньованої техніки, укріплень та цілей на дистанціях понад 1500 м.",
+      en: "Heavy NATO cartridge developed for the M2 Browning and anti-materiel rifles like the Barrett M82A1. Capable of engaging light armor, equipment, and targets beyond 1,500 m.",
+      ru: "Крупнокалиберный патрон НАТО для пулемёта M2 Browning и антиматериальных винтовок (Barrett M82A1). Поражает легкобронированную технику и цели на дистанциях свыше 1500 м."
+    },
+    features: {
+      ua: ["Величезна дулова енергія (~18 000 Дж)", "Ефективна дальність понад 1800 м"],
+      en: ["Massive muzzle energy (~18,000 J)", "Effective range beyond 1,800 m"],
+      ru: ["Огромная дульная энергия (~18 000 Дж)", "Эффективная дальность свыше 1800 м"]
+    }
+  },
+  {
+    id: "a12ga", cat: "ammo", year: 1870, period: "ww1", caliber: "Cartridge",
+    country: { ua: "Велика Британія / США", en: "UK / USA", ru: "Великобритания / США" },
+    name: { ua: "12 калібр (12/70)", en: "12 Gauge (12/70)", ru: "12 калибр (12/70)" },
+    specs: { caliber: "12 калібр (18.5 мм)", weight: "45–50 г", length: "70 мм", muzzleVel: "380–420 м/с" },
+    desc: {
+      ua: "Найпоширеніший гладкоствольний набій для тактичних і бойових рушниць (Mossberg 500, Remington 870, Benelli M4, Сайга-12К, SPAS-12). Споряджається дробом, картеччю, кулями або спецбоєприпасами.",
+      en: "The most common shotgun shell for combat and tactical shotguns (Mossberg 500, Remington 870, Benelli M4, Saiga-12K, SPAS-12). Loaded with birdshot, buckshot, slugs, or specialty rounds.",
+      ru: "Самый распространённый гладкоствольный патрон для боевых ружей (Mossberg 500, Remington 870, Benelli M4, Сайга-12К, SPAS-12). Снаряжается дробью, картечью или пулями."
+    },
+    features: {
+      ua: ["Універсальність: дріб, картеч, куля, спецзасоби", "Потужна зупиняюча дія на ближніх дистанціях"],
+      en: ["Versatile loads: buckshot, slugs, breaching rounds", "Devastating close-quarters stopping power"],
+      ru: ["Универсальность: дробь, картечь, пуля", "Мощное останавливающее действие вблизи"]
+    }
+  },
+  {
+    id: "a40x46", cat: "ammo", year: 1961, period: "coldwar", caliber: "Cartridge",
+    country: { ua: "США", en: "USA", ru: "США" },
+    name: { ua: "40×46 мм (Гранатометний)", en: "40×46mm Grenade", ru: "40×46 мм (Гранатомётный)" },
+    specs: { caliber: "40×46 мм", weight: "230 г", length: "99 мм", muzzleVel: "76 м/с" },
+    desc: {
+      ua: "Низькошвидкісний гранатометний постріл стандарту НАТО для ручних і підствольних гранатометів (зокрема M79). Використовує схему високого/низького тиску, що зменшує віддачу при пострілі.",
+      en: "Standard NATO low-velocity grenade round for standalone and underbarrel launchers such as the M79. Uses a high-low propulsion system to keep recoil manageable.",
+      ru: "Низкоскоростной гранатомётный выстрел стандарта НАТО для ручных и подствольных гранатомётов (включая M79) с двухкамерной системой снижения отдачи."
+    },
+    features: {
+      ua: ["Осколково-фугасні (M406), димові та сигнальні варіанти", "Зведення підривника на безпечній відстані (14–27 м)"],
+      en: ["HE (M406), HEDP, smoke, and flare variants", "Safe arming distance of 14–27 m"],
+      ru: ["Осколочно-фугасные (M406), дымовые и сигнальные варианты", "Взведение на безопасной дистанции 14–27 м"]
+    }
+  },
+  {
+    id: "apg7v", cat: "ammo", year: 1961, period: "coldwar", caliber: "Cartridge",
+    country: { ua: "СРСР", en: "USSR", ru: "СССР" },
+    name: { ua: "ПГ-7В (40 мм постріл РПГ-7)", en: "PG-7V (40mm RPG-7 Round)", ru: "ПГ-7В (40 мм выстрел РПГ-7)" },
+    specs: { caliber: "40 мм (БЧ 85 мм)", weight: "2.2 кг", length: "925 мм", muzzleVel: "120 м/с (до 300 м/с)" },
+    desc: {
+      ua: "Базовий протитанковий кумулятивний гранатометний постріл для РПГ-7. Складається з надкаліберної кумулятивної бойової частини, реактивного двигуна та стартового порохового заряду.",
+      en: "Baseline anti-tank shaped-charge rocket-propelled grenade round for the RPG-7, consisting of an 85 mm over-caliber warhead, rocket sustainer motor, and booster charge.",
+      ru: "Базовый противотанковый кумулятивный выстрел для РПГ-7 с надкалиберной боевой частью (85 мм), маршевым реактивным двигателем и стартовым зарядом."
+    },
+    features: {
+      ua: ["Бронепробиття базової версії — до 260 мм", "Самоліквідатор на дистанції ~900 м"],
+      en: ["Baseline armor penetration up to 260 mm RHA", "Self-destruct at ~900 m"],
+      ru: ["Бронепробиваемость базовой версии — до 260 мм", "Самоликвидатор на дистанции ~900 м"]
+    }
   }
 ];
 
@@ -2671,7 +3013,10 @@ function renderQuiz() {
         <p>${qt.best}: ${Math.max(score, prev)} / ${questions.length}</p>
       </div>
       ${rows}
-      <button class="primary-btn" onclick="startQuizPlay()">${qt.retry}</button>
+      ${(QUIZ_LEVELS[activeQuizLevel + 1] && completedLevels.includes(activeQuizLevel))
+        ? `<button class="primary-btn" onclick="openQuizLevel(${activeQuizLevel + 1})">${qt.nextLevel}</button>
+           <button class="secondary-btn" onclick="startQuizPlay()">${qt.retry}</button>`
+        : `<button class="primary-btn" onclick="startQuizPlay()">${qt.retry}</button>`}
       <button class="secondary-btn" onclick="quizScreen='levels';renderQuiz();">${qt.toLevels}</button>`;
   }
 }
