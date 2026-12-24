@@ -403,6 +403,11 @@
       margin-bottom: 12px; position: relative; overflow: hidden;
     }
     .quiz-img-box img { width: 100%; height: 100%; object-fit: contain; padding: 14px; }
+    .quiz-img-box.photo { background: #ffffff; height: 165px; }
+    .quiz-question {
+      font-size: 20px; font-weight: 800; line-height: 1.25;
+      margin: 0 0 12px; color: var(--text); text-align: center;
+    }
     .quiz-opt {
       width: 100%; text-align: left; padding: 14px; margin-bottom: 8px;
       border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
@@ -599,7 +604,7 @@ const I18N = {
       badge: "ТРЕНУВАЛЬНИЙ МОДУЛЬ", title: "ВІКТОРИНА",
       subtitle: "Перевірка знань із розпізнавання зразків, ТТХ та історії.",
       modeSil: "За фото / силуетом", modeSilDesc: "Розпізнавання зразків за зовнішнім виглядом",
-      modeTth: "За ТТХ", modeTthDesc: "Визначення зразка за калібром, масою та дальністю",
+      modeTth: "За ТТХ", modeTthDesc: "Перевір свої знання ТТХ різної зброї",
       modeHist: "За історією", modeHistDesc: "Рік прийняття, країна-розробник та застосування",
       soon: "Скоро", open: "Відкрито", done: "Пройдено", back: "Назад",
       lockedPrev: "Пройдіть {n} рівень", lvl6Sub: "(Пістолети)",
@@ -608,6 +613,11 @@ const I18N = {
       rules: [
         "5 зображень (силуетів) різних типів озброєння.",
         "На кожне зображення — 3 варіанти відповіді того ж типу.",
+        "На кожну відповідь дається 10 секунд."
+      ],
+      rulesTth: [
+        "5 тестових питань щодо ТТХ різних зразків озброєння.",
+        "На кожне питання — 4 варіанти відповіді.",
         "На кожну відповідь дається 10 секунд."
       ],
       best: "Найкращий результат", start: "Почати",
@@ -668,7 +678,7 @@ const I18N = {
       badge: "TRAINING MODULE", title: "QUIZ",
       subtitle: "Test your knowledge of silhouettes, specs, and history.",
       modeSil: "By Photo / Silhouette", modeSilDesc: "Identify weapons by their outline",
-      modeTth: "By Specs", modeTthDesc: "Identify by caliber, weight, and range",
+      modeTth: "By Specs", modeTthDesc: "Test your knowledge of weapon specifications",
       modeHist: "By History", modeHistDesc: "Year of adoption, country, and service",
       soon: "Soon", open: "Open", done: "Done", back: "Back",
       lockedPrev: "Complete Level {n}", lvl6Sub: "(Pistols)",
@@ -677,6 +687,11 @@ const I18N = {
       rules: [
         "5 silhouette images across different weapon types.",
         "3 answer choices of the same weapon class per image.",
+        "10 seconds to answer each question."
+      ],
+      rulesTth: [
+        "5 multiple-choice questions on weapon specifications.",
+        "4 answer choices per question.",
         "10 seconds to answer each question."
       ],
       best: "Best score", start: "Start",
@@ -737,7 +752,7 @@ const I18N = {
       badge: "ТРЕНИРОВОЧНЫЙ МОДУЛЬ", title: "ВИКТОРИНА",
       subtitle: "Проверка знаний по силуэтам, ТТХ и истории вооружений.",
       modeSil: "По фото / силуэту", modeSilDesc: "Распознавание образцов по внешнему виду",
-      modeTth: "По ТТХ", modeTthDesc: "Определение образца по калибру, массе и дальности",
+      modeTth: "По ТТХ", modeTthDesc: "Проверь свои знания ТТХ разного оружия",
       modeHist: "По истории", modeHistDesc: "Год принятия, страна-разработчик и применение",
       soon: "Скоро", open: "Открыто", done: "Пройдено", back: "Назад",
       lockedPrev: "Пройдите {n} уровень", lvl6Sub: "(Пистолеты)",
@@ -746,6 +761,11 @@ const I18N = {
       rules: [
         "5 изображений (силуэтов) разных типов вооружения.",
         "На каждое изображение — 3 варианта ответа того же типа.",
+        "На каждый ответ даётся 10 секунд."
+      ],
+      rulesTth: [
+        "5 тестовых вопросов по ТТХ разных образцов вооружения.",
+        "На каждый вопрос — 4 варианта ответа.",
         "На каждый ответ даётся 10 секунд."
       ],
       best: "Лучший результат", start: "Начать",
@@ -2668,6 +2688,87 @@ const QUIZ_LEVELS = {
   ]
 };
 
+const QUIZ_TTH_LEVELS = {
+  1: [
+    {
+      weaponId: "pm", cat: "pistols",
+      q: {
+        ua: "Який калібр у пістолета ПМ?",
+        en: "What is the caliber of the PM pistol?",
+        ru: "Какой калибр у пистолета ПМ?"
+      },
+      answer: { ua: "9×18 мм", en: "9×18 mm", ru: "9×18 мм" },
+      options: [
+        { ua: "9×18 мм", en: "9×18 mm", ru: "9×18 мм" },
+        { ua: "9×19 мм", en: "9×19 mm", ru: "9×19 мм" },
+        { ua: "7.62×25 мм", en: "7.62×25 mm", ru: "7.62×25 мм" },
+        { ua: ".45 ACP", en: ".45 ACP", ru: ".45 ACP" }
+      ]
+    },
+    {
+      weaponId: "m4a1", cat: "assault",
+      q: {
+        ua: "Який калібр у M4A1?",
+        en: "What is the caliber of the M4A1?",
+        ru: "Какой калибр у M4A1?"
+      },
+      answer: { ua: "5.56×45 мм", en: "5.56×45 mm", ru: "5.56×45 мм" },
+      options: [
+        { ua: "5.56×45 мм", en: "5.56×45 mm", ru: "5.56×45 мм" },
+        { ua: "5.45×39 мм", en: "5.45×39 mm", ru: "5.45×39 мм" },
+        { ua: "7.62×39 мм", en: "7.62×39 mm", ru: "7.62×39 мм" },
+        { ua: "7.62×51 мм", en: "7.62×51 mm", ru: "7.62×51 мм" }
+      ]
+    },
+    {
+      weaponId: "svd", cat: "rifles",
+      q: {
+        ua: "Кількість набоїв у магазині СВД?",
+        en: "What is the magazine capacity of the SVD?",
+        ru: "Количество патронов в магазине СВД?"
+      },
+      answer: { ua: "10", en: "10", ru: "10" },
+      options: [
+        { ua: "10", en: "10", ru: "10" },
+        { ua: "5", en: "5", ru: "5" },
+        { ua: "20", en: "20", ru: "20" },
+        { ua: "30", en: "30", ru: "30" }
+      ]
+    },
+    {
+      weaponId: "m240b", cat: "mg",
+      q: {
+        ua: "Яка вага у кулемета M240B?",
+        en: "What is the weight of the M240B machine gun?",
+        ru: "Какой вес у пулемёта M240B?"
+      },
+      answer: { ua: "12.5 кг", en: "12.5 kg", ru: "12.5 кг" },
+      options: [
+        { ua: "12.5 кг", en: "12.5 kg", ru: "12.5 кг" },
+        { ua: "7.5 кг", en: "7.5 kg", ru: "7.5 кг" },
+        { ua: "9.1 кг", en: "9.1 kg", ru: "9.1 кг" },
+        { ua: "15.2 кг", en: "15.2 kg", ru: "15.2 кг" }
+      ]
+    },
+    {
+      weaponId: "glock17", cat: "pistols",
+      q: {
+        ua: "Яка прицільна дальність у пістолета Glock 17?",
+        en: "What is the effective range of the Glock 17 pistol?",
+        ru: "Какая прицельная дальность у пистолета Glock 17?"
+      },
+      answer: { ua: "50 м", en: "50 m", ru: "50 м" },
+      options: [
+        { ua: "50 м", en: "50 m", ru: "50 м" },
+        { ua: "25 м", en: "25 m", ru: "25 м" },
+        { ua: "100 м", en: "100 m", ru: "100 м" },
+        { ua: "150 м", en: "150 m", ru: "150 м" }
+      ]
+    }
+  ]
+};
+
+
 function safeGetJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -2682,11 +2783,13 @@ let lang = localStorage.getItem("arms_lang") || "ua";
 if (!I18N[lang]) lang = "ua";
 let savedIds = safeGetJson("arms_saved", []);
 let completedLevels = safeGetJson("arms_quiz_completed_levels", []);
+let completedTthLevels = safeGetJson("arms_quiz_tth_completed_levels", []);
 let activeCat = "pistols";
 let activeTab = "library";
 let activeFilters = { periods: [], calibers: [], countries: [] };
 let openArticles = new Set();
 let quizScreen = "menu";
+let activeQuizMode = "sil";
 let activeQuizLevel = 1;
 let quizIdx = 0;
 let quizResults = [];
@@ -2871,9 +2974,22 @@ function shuffleArray(arr) {
   return copy;
 }
 
+function getActiveLevelsMap() {
+  return activeQuizMode === "tth" ? QUIZ_TTH_LEVELS : QUIZ_LEVELS;
+}
+function getCompletedList() {
+  return activeQuizMode === "tth" ? completedTthLevels : completedLevels;
+}
+function getBestKey(lvl) {
+  return activeQuizMode === "tth" ? `arms_quiz_tth_lvl${lvl}_best` : `arms_quiz_lvl${lvl}_best`;
+}
+
 function renderQuiz() {
   const root = document.getElementById("quiz-root");
   const qt = t().quiz;
+  const levelsMap = getActiveLevelsMap();
+  const doneList = getCompletedList();
+
   if (quizScreen === "menu") {
     stopQuizTimer();
     root.innerHTML = `
@@ -2882,7 +2998,7 @@ function renderQuiz() {
         <h2>${qt.title}</h2>
         <p>${qt.subtitle}</p>
       </div>
-      <button class="quiz-mode" onclick="quizScreen='levels';renderQuiz();">
+      <button class="quiz-mode" onclick="activeQuizMode='sil';quizScreen='levels';renderQuiz();">
         <div class="quiz-mode-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/><line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
@@ -2894,7 +3010,7 @@ function renderQuiz() {
         </div>
         <span class="badge accent">${qt.open}</span>
       </button>
-      <button class="quiz-mode disabled" disabled>
+      <button class="quiz-mode" onclick="activeQuizMode='tth';quizScreen='levels';renderQuiz();">
         <div class="quiz-mode-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <line x1="6" y1="20" x2="6" y2="14"/><line x1="12" y1="20" x2="12" y2="6"/><line x1="18" y1="20" x2="18" y2="10"/>
@@ -2904,7 +3020,7 @@ function renderQuiz() {
           <div class="quiz-mode-title">${qt.modeTth}</div>
           <div class="quiz-mode-desc">${qt.modeTthDesc}</div>
         </div>
-        <span class="badge">${qt.soon}</span>
+        <span class="badge accent">${qt.open}</span>
       </button>
       <button class="quiz-mode disabled" disabled>
         <div class="quiz-mode-icon">
@@ -2924,12 +3040,14 @@ function renderQuiz() {
     stopQuizTimer();
     let grid = "";
     for (let i = 1; i <= 10; i++) {
-      const hasLevel = Boolean(QUIZ_LEVELS[i]);
-      const done = completedLevels.includes(i);
-      const isUnlocked = hasLevel && (i === 1 || completedLevels.includes(i - 1));
+      const hasLevel = Boolean(levelsMap[i]);
+      const done = doneList.includes(i);
+      const isUnlocked = hasLevel && (i === 1 || doneList.includes(i - 1));
       const cls = done ? "done" : (isUnlocked ? "open" : "locked");
       const badge = done ? qt.done : (isUnlocked ? qt.open : (hasLevel ? qt.lockedPrev.replace("{n}", i - 1) : qt.soon));
-      const lvlLabel = i === 6 ? `6 <span style="font-size:15px;font-weight:700;display:block;margin-top:2px;">${qt.lvl6Sub}</span>` : `${i}`;
+      const lvlLabel = (activeQuizMode === "sil" && i === 6)
+        ? `6 <span style="font-size:15px;font-weight:700;display:block;margin-top:2px;">${qt.lvl6Sub}</span>`
+        : `${i}`;
       const checkIcon = done
         ? `<span class="lvl-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`
         : "";
@@ -2949,24 +3067,48 @@ function renderQuiz() {
   }
   if (quizScreen === "rules") {
     stopQuizTimer();
-    const questions = QUIZ_LEVELS[activeQuizLevel] || QUIZ_LEVELS[1];
-    const best = localStorage.getItem(`arms_quiz_lvl${activeQuizLevel}_best`) || "0";
+    const questions = levelsMap[activeQuizLevel] || levelsMap[1];
+    const best = localStorage.getItem(getBestKey(activeQuizLevel)) || "0";
+    const rulesList = activeQuizMode === "tth" ? qt.rulesTth : qt.rules;
+    const lvlSub = (activeQuizMode === "sil" && activeQuizLevel === 6) ? " " + qt.lvl6Sub : "";
     root.innerHTML = `
       <div class="quiz-top">
         <button class="back-btn" onclick="quizScreen='levels';renderQuiz();">← ${qt.back}</button>
-        <div class="section-title">${qt.level} ${activeQuizLevel}${activeQuizLevel === 6 ? " " + qt.lvl6Sub : ""}</div>
+        <div class="section-title">${qt.level} ${activeQuizLevel}${lvlSub}</div>
       </div>
       <div class="quiz-banner">
-        <h2>${qt.rulesTitle} ${activeQuizLevel}${activeQuizLevel === 6 ? " " + qt.lvl6Sub : ""}</h2>
-        <ul class="dossier-ul">${qt.rules.map(r => `<li>${r}</li>`).join("")}</ul>
+        <h2>${qt.rulesTitle} ${activeQuizLevel}${lvlSub}</h2>
+        <ul class="dossier-ul">${rulesList.map(r => `<li>${r}</li>`).join("")}</ul>
         <div style="margin-top:12px;color:var(--accent);font-weight:700;">${qt.best}: ${best} / ${questions.length}</div>
       </div>
       <button class="primary-btn" onclick="startQuizPlay()">${qt.start}</button>`;
     return;
   }
   if (quizScreen === "play") {
-    const questions = QUIZ_LEVELS[activeQuizLevel] || QUIZ_LEVELS[1];
+    const questions = levelsMap[activeQuizLevel] || levelsMap[1];
     const q = questions[quizIdx];
+    if (activeQuizMode === "tth") {
+      const shuffledOptions = shuffleArray(q.options);
+      const optsHtml = shuffledOptions.map(opt => {
+        const val = opt[lang];
+        const safeVal = val.replace(/'/g, "\'");
+        return `<button class="quiz-opt" data-val="${val}" onclick="answerQuiz('${safeVal}')">${val}</button>`;
+      }).join("");
+      root.innerHTML = `
+        <div class="quiz-top">
+          <button class="back-btn" onclick="stopQuizTimer();quizScreen='levels';renderQuiz();">← ${qt.back}</button>
+          <div style="font-weight:800;">${qt.qOf} ${quizIdx + 1} / ${questions.length}</div>
+          <div id="quiz-sec" style="color:var(--accent);font-weight:800;">10${qt.sec}</div>
+        </div>
+        <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+        <div class="quiz-img-box photo">
+          <img src="assets/images/${q.weaponId}.png" alt="${q.weaponId}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span style="display:none;color:var(--muted);transform:scale(1.6)">${fallbackSvg(q.cat)}</span>
+        </div>
+        <div class="quiz-question">${q.q[lang]}</div>
+        <div id="quiz-opts">${optsHtml}</div>`;
+      return;
+    }
     const shuffledOptions = shuffleArray(q.options);
     const optsHtml = shuffledOptions.map(id => {
       const w = WEAPONS_DB.find(x => x.id === id);
@@ -2988,23 +3130,31 @@ function renderQuiz() {
   }
   if (quizScreen === "results") {
     stopQuizTimer();
-    const questions = QUIZ_LEVELS[activeQuizLevel] || QUIZ_LEVELS[1];
+    const questions = levelsMap[activeQuizLevel] || levelsMap[1];
     const score = quizResults.filter(r => r.status === "ok").length;
-    if (score === questions.length && !completedLevels.includes(activeQuizLevel)) {
-  completedLevels.push(activeQuizLevel);
-  try { localStorage.setItem("arms_quiz_completed_levels", JSON.stringify(completedLevels)); } catch (err) {}
-}
-    const bestKey = `arms_quiz_lvl${activeQuizLevel}_best`;
+    if (score === questions.length && !doneList.includes(activeQuizLevel)) {
+      doneList.push(activeQuizLevel);
+      const storageKey = activeQuizMode === "tth" ? "arms_quiz_tth_completed_levels" : "arms_quiz_completed_levels";
+      try { localStorage.setItem(storageKey, JSON.stringify(doneList)); } catch (err) {}
+    }
+    const bestKey = getBestKey(activeQuizLevel);
     const prev = parseInt(localStorage.getItem(bestKey) || "0", 10);
     if (score > prev) {
       try { localStorage.setItem(bestKey, String(score)); } catch (err) {}
     }
     const rows = quizResults.map((r, i) => {
-      const w = WEAPONS_DB.find(x => x.id === r.answerId);
+      let label = "";
+      if (activeQuizMode === "tth") {
+        const w = WEAPONS_DB.find(x => x.id === r.weaponId);
+        label = `${w ? w.name[lang] : r.weaponId} — ${r.answerText}`;
+      } else {
+        const w = WEAPONS_DB.find(x => x.id === r.answerId);
+        label = w ? w.name[lang] : r.answerId;
+      }
       const st = r.status === "ok" ? `<span class="res-ok">${qt.statusOk}</span>`
         : r.status === "timeout" ? `<span class="res-bad">${qt.statusTime}</span>`
         : `<span class="res-bad">${qt.statusErr}</span>`;
-      return `<div class="res-item"><span>${i + 1}. ${w.name[lang]}</span>${st}</div>`;
+      return `<div class="res-item"><span>${i + 1}. ${label}</span>${st}</div>`;
     }).join("");
     root.innerHTML = `
       <div class="quiz-banner" style="text-align:center;">
@@ -3013,7 +3163,7 @@ function renderQuiz() {
         <p>${qt.best}: ${Math.max(score, prev)} / ${questions.length}</p>
       </div>
       ${rows}
-      ${(QUIZ_LEVELS[activeQuizLevel + 1] && completedLevels.includes(activeQuizLevel))
+      ${(levelsMap[activeQuizLevel + 1] && doneList.includes(activeQuizLevel))
         ? `<button class="primary-btn" onclick="openQuizLevel(${activeQuizLevel + 1})">${qt.nextLevel}</button>
            <button class="secondary-btn" onclick="startQuizPlay()">${qt.retry}</button>`
         : `<button class="primary-btn" onclick="startQuizPlay()">${qt.retry}</button>`}
@@ -3052,18 +3202,30 @@ function startQuestionTimer() {
   }, 100);
 }
 
-function answerQuiz(chosenId) {
+function answerQuiz(chosenVal) {
   stopQuizTimer();
-  const questions = QUIZ_LEVELS[activeQuizLevel] || QUIZ_LEVELS[1];
+  const levelsMap = getActiveLevelsMap();
+  const questions = levelsMap[activeQuizLevel] || levelsMap[1];
   const q = questions[quizIdx];
   const btns = document.querySelectorAll(".quiz-opt");
-  btns.forEach(b => {
-    b.disabled = true;
-    if (b.dataset.id === q.answerId) b.classList.add("correct");
-    else if (b.dataset.id === chosenId) b.classList.add("wrong");
-  });
-  const status = chosenId === null ? "timeout" : (chosenId === q.answerId ? "ok" : "err");
-  quizResults.push({ answerId: q.answerId, status });
+  if (activeQuizMode === "tth") {
+    const correctVal = q.answer[lang];
+    btns.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.val === correctVal) b.classList.add("correct");
+      else if (b.dataset.val === chosenVal) b.classList.add("wrong");
+    });
+    const status = chosenVal === null ? "timeout" : (chosenVal === correctVal ? "ok" : "err");
+    quizResults.push({ weaponId: q.weaponId, answerText: correctVal, status });
+  } else {
+    btns.forEach(b => {
+      b.disabled = true;
+      if (b.dataset.id === q.answerId) b.classList.add("correct");
+      else if (b.dataset.id === chosenVal) b.classList.add("wrong");
+    });
+    const status = chosenVal === null ? "timeout" : (chosenVal === q.answerId ? "ok" : "err");
+    quizResults.push({ answerId: q.answerId, status });
+  }
   setTimeout(() => {
     if (activeTab !== "quiz" || quizScreen !== "play") return;
     if (quizIdx + 1 < questions.length) {
