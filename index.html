@@ -206,7 +206,22 @@
       font-size: 14px; font-weight: 800; color: var(--accent);
       text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 3px;
     }
-    .kb-sec-p { font-size: 15px; line-height: 1.45; color: var(--text); margin: 0; }
+    .kb-sec-p { font-size: 15px; line-height: 1.45; color: var(--text); margin: 0; white-space: pre-line; }
+    .kb-media { margin-top: 10px; }
+    .kb-img-box {
+      width: 100%; min-height: 130px; max-height: 240px; border-radius: 14px;
+      background: #ffffff; border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; position: relative;
+    }
+    .kb-img-box img {
+      width: 100%; height: 100%; max-height: 240px;
+      object-fit: contain; padding: 10px; display: block;
+    }
+    .kb-img-caption {
+      font-size: 12px; color: var(--muted); text-align: center;
+      margin-top: 5px; line-height: 1.3;
+    }
 
     /* Search */
     .search-box {
@@ -918,42 +933,216 @@ const KNOWLEDGE_ARTICLES = [
     }
   },
   {
-    id: "ballistics-intro",
-    category: { ua: "Балістика", en: "Ballistics", ru: "Баллистика" },
-    title: {
-      ua: "Що таке балістика?",
-      en: "What is Ballistics?",
-      ru: "Что такое баллистика?"
+    "id": "ballistics-intro",
+    "category": {
+      "ua": "Балістика",
+      "en": "Ballistics",
+      "ru": "Баллистика"
     },
-    summary: {
-      ua: "",
-      en: "",
-      ru: ""
+    "title": {
+      "ua": "Що таке балістика?",
+      "en": "What is Ballistics?",
+      "ru": "Что такое баллистика?"
     },
-    sections: {
-      ua: [
-        { heading: "Балістика", body: "Балістика — це наука, яка вивчає рух і зіткнення снарядів (куль, бомб, ракет та інших тіл) під дією різних сил у просторі. Базується на фізиці, математиці, хімії та інженерії для моделювання й прогнозування траєкторії та взаємодії з об’єктами." },
-        { heading: "Внутрішня балістика", body: "Вивчає процеси руху снаряда всередині каналу зброї під час пострілу, включаючи вибух пороху та прискорення снаряда." },
-        { heading: "Проміжна балістика", body: "Вивчає перехідний етап, коли снаряд залишає канал ствола: порохові гази ще продовжують впливати на нього, і починається взаємодія з навколишнім повітрям." },
-        { heading: "Зовнішня балістика", body: "Вивчає рух снаряда в повітрі після вильоту зі ствола і до моменту його зіткнення з ціллю." },
-        { heading: "Термінальна балістика", body: "Вивчає поведінку снаряда в момент контакту з ціллю та наслідки цього зіткнення." },
-        { heading: "Інші види балістики", body: "Також розрізняють раневу, експериментальну та кримінальну балістику." }
+    "summary": {
+      "ua": "",
+      "en": "",
+      "ru": ""
+    },
+    "sections": {
+      "ua": [
+        {
+          "heading": "Що таке балістика",
+          "body": "Балістика — це прикладна наука про рух, стабілізацію та взаємодію снарядів (куль, уламків, гранат, ракет) під дією сил у просторі. У стрілецькій і тактичній підготовці вона пов’язує сухі цифри з ТТХ із реальною роботою на рубежі: дозволяє оцінювати укриття, розуміти падіння енергії на дистанції та не плутати характеристики різних систем."
+        },
+        {
+          "heading": "Внутрішня балістика",
+          "body": "Охоплює процеси від спрацювання капсуля до моменту, коли снаряд починає рух каналом ствола. У цій фазі тиск порохових газів розганяє кулю, змушує її врізатися в нарізи та задає обертання для стабілізації в польоті. На практиці критичними є стан патронника, наважка й стабільність пороху, чистота каналу ствола та його довжина: на вкорочених зразках (наприклад, АКС-74У проти АК-74 або M4A1 проти M249) частина енергії газів не встигає спрацювати, що знижує початкову швидкість."
+        },
+        {
+          "heading": "Проміжна балістика",
+          "body": "Описує короткий, але важливий перехідний етап одразу після виходу кулі з дульного зрізу, поки порохові гази ще наздоганяють її та взаємодіють із повітрям. Саме тут формуються дульне полум’я, звукова хвиля, віддача та підкидання ствола. Конструкція дульних пристроїв (ДТК, полум’ягасників, глушників) безпосередньо змінює цю фазу — а разом із нею комфорт утримання, помітність стрільця й інколи точку влучання."
+        },
+        {
+          "heading": "Зовнішня балістика",
+          "body": "Вивчає політ снаряда від дульного зрізу до зустрічі з перешкодою чи ціллю. Траєкторія ніколи не буває прямою: лінія прицілювання перетинає її у двох точках (ближній і дальній «нуль»). На дистанції вирішальне значення мають початкова швидкість, балістичний коефіцієнт (здатність долати опір повітря), обертання та зовнішні чинники — вітер, гравітація, щільність повітря, температура і кут місця цілі (стрільба вгору або вниз)."
+        },
+        {
+          "heading": "Термінальна балістика",
+          "body": "Розглядає поведінку снаряда в момент контакту з ціллю чи укриттям і наслідки цього удару: передачу кінетичної енергії, деформацію, фрагментацію, пробиття ЗІБЗ та запреградну дію. Тут добре видно різницю між класами боєприпасів: малоімпульсні кулі (5.45×39, 5.56×45) поводяться інакше, ніж важкі гвинтівкові (7.62×54 R, 7.62×51) або великокаліберні (12.7×99), а під час роботи в місті чи по твердих поверхнях завжди потрібно враховувати рикошети та вторинні уламки."
+        },
+        {
+          "heading": "Інші види балістики",
+          "body": "• Ранева балістика — вивчає механізми ушкодження тканин і органів при влучанні кулі або уламка.\n• Експериментальна балістика — перевіряє розрахунки на стендах, балістичних стволах, хронографах і полігонах.\n• Криміналістична балістика — аналізує сліди на кулях і гільзах, дистанцію та напрямок пострілу під час розслідувань."
+        },
+        {
+          "heading": "Практична шпаргалка: на що дивитися в ТТХ",
+          "body": "• Довжина ствола і швидкість: коротший ствол — нижча початкова швидкість, крутіше падіння траєкторії та сильніше дульне полум’я.\n• Маса кулі та імпульс: важча куля краще тримає енергію і менше зноситься вітром, але дає більший імпульс віддачі й вагу боєкомплекту.\n• Дозвук проти надзвуку: дозвукові боєприпаси (наприклад, 9×39 мм для ВСС «Вінторєз» або .45 ACP) знижують акустичну помітність, але вимагають точного знання дистанції через крутіше зниження траєкторії.\n• Прицільна дальність ≠ дальність польоту: куля зберігає небезпечну енергію далеко за межами поділок прицілу."
+        },
+        {
+          "heading": "Типові помилки при читанні характеристик",
+          "body": "• Оцінка зброї лише за калібром: на купчастість і настильність впливають крок нарізів, маса кулі, газовідвід та оптика.\n• Ігнорування середовища: табличні значення подано для стандартних умов; спека, мороз, вітер і забруднення зміщують реальну СТП.\n• Недооцінка перешкод: гіпсокартон, дерево, автокузови та тонкий метал рідко зупиняють кулю повністю, а бетон і сталь здатні дати небезпечний рикошет."
+        }
       ],
-      en: [
-        { heading: "Ballistics", body: "Ballistics is the science that studies the motion and impact of projectiles (bullets, bombs, rockets, and other bodies) under various forces in space. It relies on physics, mathematics, chemistry, and engineering to model and predict trajectories and target interactions." },
-        { heading: "Internal Ballistics", body: "Studies projectile motion inside the barrel during firing, including propellant combustion and acceleration." },
-        { heading: "Intermediate Ballistics", body: "Studies the transitional phase as the projectile exits the bore, while propellant gases still act on it and airflow interaction begins." },
-        { heading: "External Ballistics", body: "Studies the projectile's flight in air from muzzle exit until target impact." },
-        { heading: "Terminal Ballistics", body: "Studies projectile behavior upon hitting a target and the effects of that impact." },
-        { heading: "Other Branches", body: "Also includes wound (forensic/medical), experimental, and forensic ballistics." }
+      "en": [
+        {
+          "heading": "What is Ballistics",
+          "body": "Ballistics is the applied science of projectile motion, stabilization, and impact (bullets, fragments, grenades, rockets) under physical forces. In shooting and tactical training, it connects raw spec-sheet numbers with real-world performance: evaluating cover, understanding energy drop over distance, and comparing different weapon systems."
+        },
+        {
+          "heading": "Internal Ballistics",
+          "body": "Covers everything from primer ignition to the projectile traveling down the bore. Propellant gas pressure accelerates the bullet, engages the rifling, and imparts spin for flight stability. In practice, chamber condition, powder consistency, bore cleanliness, and barrel length are critical: shorter barrels (e.g., AKS-74U vs. AK-74 or M4A1 vs. M249) leave less time for gas expansion, reducing muzzle velocity."
+        },
+        {
+          "heading": "Intermediate Ballistics",
+          "body": "Describes the brief transitional phase immediately after the bullet exits the muzzle while propellant gases still push behind it and interact with the air. This phase creates muzzle flash, blast wave, recoil, and muzzle climb. Muzzle devices (brakes, flash hiders, suppressors) directly alter this stage — affecting control, signature, and sometimes point of impact."
+        },
+        {
+          "heading": "External Ballistics",
+          "body": "Studies the projectile's flight from muzzle exit to target impact. A bullet's path is never a straight line: the line of sight intersects the trajectory twice (near and far zero). Over distance, muzzle velocity, ballistic coefficient (aerodynamic efficiency), spin, and environmental factors — wind, gravity, air density, temperature, and shooting angle (uphill/downhill) — determine accuracy."
+        },
+        {
+          "heading": "Terminal Ballistics",
+          "body": "Examines projectile behavior upon hitting a target or barrier: kinetic energy transfer, deformation, fragmentation, armor penetration, and behind-armor effects. Different cartridge classes behave distinctly — intermediate rounds (5.45×39, 5.56×45) differ sharply from full-power rifle (7.62×54R, 7.62×51) or heavy anti-materiel (.50 BMG / 12.7×99) rounds. Urban and hard-surface engagements also require accounting for ricochets and secondary fragments."
+        },
+        {
+          "heading": "Other Branches of Ballistics",
+          "body": "• Wound ballistics — studies how projectiles and fragments damage biological tissue.\n• Experimental ballistics — validates models using test barrels, chronographs, and range trials.\n• Forensic ballistics — analyzes markings on bullets and casings, firing distance, and trajectory in investigations."
+        },
+        {
+          "heading": "Practical Cheat Sheet: Reading Specs",
+          "body": "• Barrel length & velocity: shorter barrels mean lower velocity, steeper drop, and larger muzzle flash.\n• Bullet weight & momentum: heavier bullets retain energy better and resist wind drift, at the cost of higher recoil and ammo weight.\n• Subsonic vs. supersonic: subsonic rounds (e.g., 9×39mm in VSS Vintorez or .45 ACP) reduce acoustic signature but demand accurate range estimation due to steeper drop.\n• Effective range ≠ maximum travel: bullets remain lethal far beyond sight graduation limits."
+        },
+        {
+          "heading": "Common Mistakes When Reading Specs",
+          "body": "• Judging a weapon by caliber alone: twist rate, bullet weight, gas system, and optics all shape accuracy and trajectory.\n• Ignoring environment: chart figures assume standard conditions; heat, cold, wind, and fouling shift real-world point of impact.\n• Underestimating barriers: drywall, wood, car bodies, and thin sheet metal rarely stop rifle rounds, while concrete and steel can produce dangerous ricochets."
+        }
       ],
-      ru: [
-        { heading: "Баллистика", body: "Баллистика — наука, изучающая движение и столкновение снарядов (пуль, бомб, ракет и других тел) под действием различных сил в пространстве. Опирается на физику, математику, химию и инженерию для моделирования траектории и взаимодействия с целями." },
-        { heading: "Внутренняя баллистика", body: "Изучает процессы движения снаряда внутри канала ствола при выстреле, включая горение пороха и разгон снаряда." },
-        { heading: "Промежуточная баллистика", body: "Изучает переходный этап выхода снаряда из канала ствола, когда пороховые газы ещё воздействуют на него и начинается взаимодействие с воздухом." },
-        { heading: "Внешняя баллистика", body: "Изучает полёт снаряда в воздухе после вылета из ствола до момента столкновения с целью." },
-        { heading: "Терминальная баллистика", body: "Изучает поведение снаряда в момент контакта с целью и последствия этого столкновения." },
-        { heading: "Другие виды баллистики", body: "Также выделяют раневую, экспериментальную и криминалистическую баллистику." }
+      "ru": [
+        {
+          "heading": "Что такое баллистика",
+          "body": "Баллистика — это прикладная наука о движении, стабилизации и взаимодействии снарядов (пуль, осколков, гранат, ракет) под действием сил в пространстве. В стрелковой и тактической подготовке она связывает сухие цифры из ТТХ с реальной работой на рубеже: позволяет оценивать укрытия, понимать падение энергии на дистанции и не путать характеристики разных систем."
+        },
+        {
+          "heading": "Внутренняя баллистика",
+          "body": "Охватывает процессы от срабатывания капсюля до момента, когда снаряд движется по каналу ствола. В этой фазе давление пороховых газов разгоняет пулю, заставляет её врезаться в нарезы и задаёт вращение для стабилизации в полёте. На практике критичны состояние патронника, навеска и стабильность пороха, чистота канала ствола и его длина: на укороченных образцах (например, АКС-74У против АК-74 или M4A1 против M249) часть энергии газов не успевает сработать, что снижает начальную скорость."
+        },
+        {
+          "heading": "Промежуточная баллистика",
+          "body": "Описывает короткий, но важный переходный этап сразу после выхода пули из дульного среза, пока пороховые газы ещё догоняют её и взаимодействуют с воздухом. Именно здесь формируются дульное пламя, звуковая волна, отдача и подброс ствола. Конструкция дульных устройств (ДТК, пламегасителей, глушителей) напрямую меняет эту фазу — а вместе с ней комфорт удержания, заметность стрелка и иногда точку попадания."
+        },
+        {
+          "heading": "Внешняя баллистика",
+          "body": "Изучает полёт снаряда от дульного среза до встречи с преградой или целью. Траектория никогда не бывает прямой: линия прицеливания пересекает её в двух точках (ближний и дальний «ноль»). На дистанции решающее значение имеют начальная скорость, баллистический коэффициент (способность преодолевать сопротивление воздуха), вращение и внешние факторы — ветер, гравитация, плотность воздуха, температура и угол места цели (стрельба вверх или вниз)."
+        },
+        {
+          "heading": "Терминальная баллистика",
+          "body": "Рассматривает поведение снаряда в момент контакта с целью или укрытием и последствия этого удара: передачу кинетической энергии, деформацию, фрагментацию, пробитие СИБЗ и запреградное действие. Здесь хорошо видна разница между классами боеприпасов: малоимпульсные пули (5.45×39, 5.56×45) ведут себя иначе, чем тяжёлые винтовочные (7.62×54 R, 7.62×51) или крупнокалиберные (12.7×99), а при работе в городе или по твёрдым поверхностям всегда нужно учитывать рикошеты и вторичные осколки."
+        },
+        {
+          "heading": "Другие виды баллистики",
+          "body": "• Раневая баллистика — изучает механизмы повреждения тканей и органов при попадании пули или осколка.\n• Экспериментальная баллистика — проверяет расчёты на стендах, баллистических стволах, хронографах и полигонах.\n• Криминалистическая баллистика — анализирует следы на пулях и гильзах, дистанцию и направление выстрела при расследованиях."
+        },
+        {
+          "heading": "Практическая шпаргалка: на что смотреть в ТТХ",
+          "body": "• Длина ствола и скорость: короче ствол — ниже начальная скорость, круче падение траектории и сильнее дульное пламя.\n• Масса пули и импульс: тяжёлая пуля лучше держит энергию и меньше сдувается ветром, но даёт больший импульс отдачи и вес боекомплекта.\n• Дозвук против сверхзвука: дозвуковые боеприпасы (например, 9×39 мм для ВСС «Винторез» или .45 ACP) снижают акустическую заметность, но требуют точного знания дистанции из-за более крутого снижения траектории.\n• Прицельная дальность ≠ дальность полёта: пуля сохраняет опасную энергию далеко за пределами делений прицела."
+        },
+        {
+          "heading": "Типовые ошибки при чтении характеристик",
+          "body": "• Оценка оружия только по калибру: на кучность и настильность влияют шаг нарезов, масса пули, газоотвод и оптика.\n• Игнорирование среды: табличные значения даны для стандартных условий; жара, мороз, ветер и загрязнение смещают реальную СТП.\n• Недооценка преград: гипсокартон, дерево, автокузова и тонкий металл редко останавливают пулю полностью, а бетон и сталь способны дать опасный рикошет."
+        }
+      ]
+    }
+  },
+  {
+    "id": "gauge-12-intro",
+    "category": {
+      "ua": "Боєприпаси",
+      "en": "Ammunition",
+      "ru": "Боеприпасы"
+    },
+    "title": {
+      "ua": "12 калібр: історія, вимірювання та види",
+      "en": "12 Gauge: History, Measurement & Types",
+      "ru": "12 калибр: история, измерение и виды"
+    },
+    "summary": {
+      "ua": "",
+      "en": "",
+      "ru": ""
+    },
+    "sections": {
+      "ua": [
+        {
+          "heading": "Що таке 12 калібр",
+          "body": "12 калібр (12 gauge, у метричній системі — близько 18,5 мм) — найпоширеніший у світі калібр гладкоствольної зброї. Він використовується як у мисливських рушницях, так і в армійських та тактичних моделях із нашого каталогу (Mossberg 500, Remington 870, Benelli M4, Сайга-12К, SPAS-12). Популярність пояснюється вдалим балансом потужності, віддачі, ваги зброї та величезним вибором боєприпасів під будь-яке завдання."
+        },
+        {
+          "heading": "Чому калібр вимірюється саме так?",
+          "body": "На відміну від нарізної зброї, де калібр позначає діаметр каналу ствола (наприклад, 9×19 мм або 5.56×45 мм), у гладкоствольній зброї збереглася старовинна вагова система вимірювання.\n\nЧисло 12 означає: якщо взяти 1 англійський фунт чистого свинцю (близько 453,6 г) і відлити з нього 12 однакових круглих куль, то діаметр кожної такої кулі приблизно дорівнюватиме внутрішньому діаметру ствола 12 калібру (~18,5 мм).\n\nЗвідси правило: чим менша цифра калібру, тим товщий ствол:\n• 10 калібр — 10 куль із фунта (~19,7 мм, ствол ширший за 12-й)\n• 12 калібр — 12 куль (~18,5 мм)\n• 16 калібр — 16 куль (~16,8 мм)\n• 20 калібр — 20 куль (~15,6 мм, ствол вужчий за 12-й)\n\nВиняток — малий .410 калібр: його позначають не кількістю куль, а діаметром у частках дюйма (0,410 дюйма, або ~10,4 мм).",
+          "image": "assets/images/kb/shotgun_shell_comparison.png",
+          "imageCaption": "Порівняння гільз різних калібрів та розмірів"
+        },
+        {
+          "heading": "Коротка історія",
+          "body": "• XVII–XIX століття: в епоху дульнозарядної зброї вимірювати стволи за вагою свинцевої кулі було найпростішим способом стандартизації боєприпасів.\n• Середина XIX століття: із появою унітарного патрона та паперових/латунних гільз вагове маркування збереглося, а 12 калібр виявився «золотою серединою» між потужністю та комфортом.\n• XX століття: у Першій світовій війні помпові рушниці 12 калібру отримали прізвисько «окопні мітли» (trench guns), а згодом стали стандартом для поліції та штурмових підрозділів.\n• XXI століття: 12 калібр залишається найбільш універсальним боєприпасом — від спорту й полювання до тактичних завдань та протидронової оборони."
+        },
+        {
+          "heading": "Основні види набоїв 12 калібру (за спорядженням)",
+          "body": "• Дріб (свинцеві або сталеві кульки): дрібний (№9–№5) — для спорту й дрібної дичини; великий (№3–№0000) — для щільнішої осипу на середніх дистанціях та ураження малих маневрених цілей.\n• Картеч: великі свинцеві кулі діаметром ~5,25–8,5 мм (найвідоміша тактична картеч — 00 Buck, зазвичай 8–9 куль по ~8,4 мм) з високою зупиняючою дією на дистанції до 25–35 м.\n• Куля: один важкий снаряд (каліберний або підкаліберний у контейнері) для точної стрільби на 50–100 м.\n• Спецбоєприпаси: вибивні (breaching rounds із пресованого металевого порошку для замків), травматичні/нелетальні (гумові кулі, bean bag, газові, світлошумові) та сигнальні."
+        },
+        {
+          "heading": "Різновиди за довжиною патронника (гільзи)",
+          "body": "Набої 12 калібру також поділяються за довжиною розкритої (стріляної) гільзи:\n• 12/65 мм — старий мисливський стандарт.\n• 12/70 мм (2¾\") — головний світовий стандарт для більшості рушниць.\n• 12/76 мм «Magnum» (3\") — посилений набій зі збільшеною наважкою.\n• 12/89 мм «Super Magnum» (3½\") — потужний набій, створений переважно під сталевий дріб.\n\nПравило безпеки: у рушницю можна заряджати набій рівної або меншої довжини, ніж указано на стволі (у патронник 12/76 підходить 12/70), але заборонено використовувати довший набій у короткому патроннику — це різко підвищує тиск і може призвести до розриву ствола."
+        }
+      ],
+      "en": [
+        {
+          "heading": "What is 12 Gauge",
+          "body": "12 gauge (roughly 18.5 mm bore diameter) is the most widely used shotgun caliber in the world. It is found in both sporting shotguns and military/tactical models in our catalog (Mossberg 500, Remington 870, Benelli M4, Saiga-12K, SPAS-12). Its popularity comes from balancing power, manageable recoil, weapon weight, and unmatched ammunition versatility."
+        },
+        {
+          "heading": "Why Is It Measured This Way?",
+          "body": "Unlike rifled firearms measured by bore diameter (such as 9×19mm or 5.56×45mm), shotguns retained a historic weight-based measurement system.\n\nThe number 12 means: if you take 1 pound of pure lead (~453.6 g) and cast 12 equal-sized lead spheres from it, the diameter of each sphere equals the bore diameter of a 12-gauge barrel (~18.5 mm).\n\nTherefore, the smaller the gauge number, the wider the barrel:\n• 10 gauge — 10 lead balls per pound (~19.7 mm, wider than 12 gauge)\n• 12 gauge — 12 balls (~18.5 mm)\n• 16 gauge — 16 balls (~16.8 mm)\n• 20 gauge — 20 balls (~15.6 mm, narrower than 12 gauge)\n\nThe exception is the .410 bore, which is measured directly in inches (0.410 in, or ~10.4 mm).",
+          "image": "assets/images/kb/shotgun_shell_comparison.png",
+          "imageCaption": "Shotgun shell size and gauge comparison"
+        },
+        {
+          "heading": "Brief History",
+          "body": "• 17th–19th centuries: in the muzzleloader era, measuring bores by lead ball weight was the simplest way to standardize ammunition.\n• Mid-19th century: when self-contained paper and brass shells appeared, the gauge system remained, and 12 gauge emerged as the sweet spot between power and weight.\n• 20th century: pump-action 12-gauge shotguns earned the nickname 'trench guns' in WWI and later became standard tools for police, breaching, and close-quarters combat.\n• 21st century: 12 gauge remains the world's most versatile smoothbore round — from hunting and sport to tactical breaching and counter-drone defense."
+        },
+        {
+          "heading": "Main Types of 12-Gauge Loads",
+          "body": "• Birdshot (small lead or steel pellets): fine shot (#9–#5) for clay sports and small game; larger shot (#3–#0000) for denser patterns at medium range and small agile targets.\n• Buckshot: large lead pellets (~5.25–8.5 mm); the classic military/tactical load is 00 Buck (typically 8–9 pellets of ~8.4 mm) offering high stopping power out to 25–35 m.\n• Slugs: a single heavy projectile (rifled or sabot) for accurate fire at 50–100 m.\n• Specialty rounds: breaching rounds (frangible powdered metal for locks/hinges), less-lethal rounds (rubber slugs, bean bags, tear gas, flashbang), and signal flares."
+        },
+        {
+          "heading": "Chamber & Shell Length Variants",
+          "body": "12-gauge shells are also classified by their fired (unfolded) hull length:\n• 12/65 mm (2½\") — vintage sporting standard.\n• 12/70 mm (2¾\") — primary global standard fitting most shotguns.\n• 12/76 mm 'Magnum' (3\") — heavier payload and powder charge.\n• 12/89 mm 'Super Magnum' (3½\") — high-capacity shell developed mainly for steel waterfowl shot.\n\nSafety rule: you may fire a shell equal to or shorter than the chamber length stamped on the barrel (e.g., 12/70 in a 12/76 chamber), but never fire a longer shell in a shorter chamber — this can cause dangerous overpressure and barrel rupture."
+        }
+      ],
+      "ru": [
+        {
+          "heading": "Что такое 12 калибр",
+          "body": "12 калибр (12 gauge, в метрической системе — около 18,5 мм) — самый распространённый в мире калибр гладкоствольного оружия. Он используется как в охотничьих ружьях, так и в армейских и тактических моделях из нашего каталога (Mossberg 500, Remington 870, Benelli M4, Сайга-12К, SPAS-12). Популярность объясняется удачным балансом мощности, отдачи, веса оружия и огромного выбора боеприпасов под любую задачу."
+        },
+        {
+          "heading": "Почему калибр измеряется именно так?",
+          "body": "В отличие от нарезного оружия, где калибр обозначает диаметр канала ствола (например, 9×19 мм или 5.56×45 мм), у гладкоствольного оружия сохранилась старинная весовая система измерения.\n\nЧисло 12 означает: если взять 1 английский фунт чистого свинца (около 453,6 г) и отлить из него 12 одинаковых круглых пуль, то диаметр каждой такой пули будет примерно равен внутреннему диаметру ствола 12 калибра (~18,5 мм).\n\nОтсюда правило: чем меньше цифра калибра, тем толще ствол:\n• 10 калибр — 10 шаров из фунта (~19,7 мм, ствол шире 12-го)\n• 12 калибр — 12 шаров (~18,5 мм)\n• 16 калибр — 16 шаров (~16,8 мм)\n• 20 калибр — 20 шаров (~15,6 мм, ствол уже 12-го)\n\nИсключение — малый .410 калибр: его обозначают не количеством шаров, а диаметром в долях дюйма (0,410 дюйма, или ~10,4 мм).",
+          "image": "assets/images/kb/shotgun_shell_comparison.png",
+          "imageCaption": "Сравнение гильз разных калибров и размеров"
+        },
+        {
+          "heading": "Краткая история",
+          "body": "• XVII–XIX века: в эпоху дульнозарядного оружия измерять стволы по весу свинцового шара было самым простым способом стандартизации боеприпасов.\n• Середина XIX века: с появлением унитарного патрона и бумажных/латунных гильз весовая маркировка сохранилась, а 12 калибр оказался «золотой серединой» по мощности и отдаче.\n• XX век: в Первой мировой войне помповые ружья 12 калибра получили прозвище «окопные мётлы» (trench guns), а позже стали стандартом для полиции и штурмовых подразделений.\n• XXI век: 12 калибр остаётся самым универсальным боеприпасом — от спорта и охоты до тактических задач и противодроновой обороны."
+        },
+        {
+          "heading": "Основные виды патронов 12 калибра (по снаряжению)",
+          "body": "• Дробь (свинцовые или стальные шарики): мелкая (№9–№5) — для спорта и мелкой дичи; крупная (№3–№0000) — для плотной осыпи на средних дистанциях и поражения мелких маневренных целей.\n• Картечь: крупные свинцовые шары диаметром ~5,25–8,5 мм (самая известная тактическая картечь — 00 Buck, обычно 8–9 шаров по ~8,4 мм) с высокой останавливающей силой на дистанции до 25–35 м.\n• Пуля: один тяжёлый снаряд (калиберный или подкалиберный в контейнере) для точной стрельбы на 50–100 м.\n• Спецбоеприпасы: вышибные (breaching rounds из прессованного металлического порошка для дверных замков), травматические/нелетальные (резиновые пули, bean bag, газовые, светошумовые) и сигнальные."
+        },
+        {
+          "heading": "Разновидности по длине патронника (гильзы)",
+          "body": "Патроны 12 калибра также различаются по длине раскрытой (стреляной) гильзы:\n• 12/65 мм — старый охотничий стандарт.\n• 12/70 мм (2¾\") — главный мировой стандарт для большинства ружей.\n• 12/76 мм «Magnum» (3\") — усиленный патрон с увеличенной навеской.\n• 12/89 мм «Super Magnum» (3½\") — мощный патрон, созданный в основном под стальную дробь.\n\nПравило безопасности: в ружьё можно заряжать патрон равной или меньшей длины, чем указано на стволе (в патронник 12/76 можно ставить 12/70), но нельзя использовать более длинный патрон в коротком патроннике — это резко повышает давление и может привести к разрыву ствола."
+        }
       ]
     }
   }
@@ -2936,10 +3125,32 @@ function renderKnowledgeBase() {
     const summary = (art.summary && (art.summary[lang] || art.summary.ua || art.summary.en)) || "";
     const sections = (art.sections && (art.sections[lang] || art.sections.ua || art.sections.en)) || [];
 
-    const secsHtml = sections.map(s => `
+    const renderKbMedia = (imgPath, caption, altText) => {
+      if (!imgPath) return "";
+      const capHtml = caption ? `<div class="kb-img-caption">${caption}</div>` : "";
+      return `
+        <div class="kb-media">
+          <div class="kb-img-box">
+            <img src="${imgPath}" alt="${altText || ""}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <span style="display:none;color:var(--muted);transform:scale(1.4)">${fallbackSvg("ammo")}</span>
+          </div>
+          ${capHtml}
+        </div>`;
+    };
+
+    const artImgHtml = art.image
+      ? renderKbMedia(
+          art.image,
+          art.imageCaption ? (art.imageCaption[lang] || art.imageCaption.ua || art.imageCaption.en || "") : "",
+          title
+        )
+      : "";
+
+    const secsHtml = artImgHtml + sections.map(s => `
       <div class="kb-sec">
         <div class="kb-sec-h">${s.heading}</div>
         <p class="kb-sec-p">${s.body}</p>
+        ${s.image ? renderKbMedia(s.image, s.imageCaption || "", s.heading) : ""}
       </div>
     `).join("");
 
