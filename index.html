@@ -668,6 +668,11 @@ const I18N = {
         "На кожне питання — 4 варіанти відповіді.",
         "На кожну відповідь дається 10 секунд."
       ],
+      "rulesHist": [
+        "5 питань з історії створення та застосування озброєння.",
+        "На кожне питання — 4 варіанти відповіді.",
+        "На кожну відповідь дається 20 секунд."
+      ],
       "best": "Найкращий результат",
       "start": "Почати",
       "qOf": "Питання",
@@ -790,6 +795,11 @@ const I18N = {
         "5 multiple-choice questions on weapon specifications.",
         "4 answer choices per question.",
         "10 seconds to answer each question."
+      ],
+      "rulesHist": [
+        "5 questions on the history and service of firearms.",
+        "4 answer choices per question.",
+        "20 seconds to answer each question."
       ],
       "best": "Best score",
       "start": "Start",
@@ -5874,7 +5884,7 @@ const WEAPONS_DB = [
   {
     "id": "rpg22",
     "cat": "gl",
-    "year": 1985,
+    "year": 1980,
     "period": "coldwar",
     "caliber": "72.5 мм",
     "country": {
@@ -5893,8 +5903,8 @@ const WEAPONS_DB = [
       "muzzleVel": "133 м/с"
     },
     "desc": {
-      "ua": "Радянська одноразова реактивна протитанкова граната («Нетто») 1985 року, розроблена на заміну РПГ-18 «Муха» у відповідь на посилення бронювання західних танків. Збільшення калібру з 64 до 72.5 мм підняло бронепробиття до 400 мм гомогенної броні при майже незмінній вазі 2.7 кг, а висувний склопластиковий насадок зробив конструкцію компактнішою у похідному положенні.",
-      "en": "Soviet 1985 single-shot disposable anti-tank rocket launcher ('Netto') developed to succeed the RPG-18 against thicker Western armor. Stepping up warhead caliber from 64 to 72.5 mm boosted penetration to 400 mm RHA while keeping total weight at a portable 2.7 kg."
+      "ua": "Радянська одноразова реактивна протитанкова граната («Нетто») 1980 року, розроблена на заміну РПГ-18 «Муха» у відповідь на посилення бронювання західних танків. Збільшення калібру з 64 до 72.5 мм підняло бронепробиття до 400 мм гомогенної броні при майже незмінній вазі 2.7 кг, а висувний склопластиковий насадок зробив конструкцію компактнішою у похідному положенні.",
+      "en": "Soviet 1980 single-shot disposable anti-tank rocket launcher ('Netto') developed to succeed the RPG-18 against thicker Western armor. Stepping up warhead caliber from 64 to 72.5 mm boosted penetration to 400 mm RHA while keeping total weight at a portable 2.7 kg."
     },
     "features": {
       "ua": [
@@ -12612,6 +12622,794 @@ const QUIZ_TTH_LEVELS = {
 };
 
 
+const QUIZ_HIST_LEVELS = {
+  "1": [
+    {
+      "weaponId": "akm",
+      "cat": "assault",
+      "showImg": true,
+      "q": {
+        "ua": "У якому році був прийнятий на озброєння автомат АКМ?",
+        "en": "In what year was the AKM assault rifle adopted?"
+      },
+      "answer": {
+        "ua": "1959",
+        "en": "1959"
+      },
+      "options": [
+        {
+          "ua": "1959",
+          "en": "1959"
+        },
+        {
+          "ua": "1947",
+          "en": "1947"
+        },
+        {
+          "ua": "1963",
+          "en": "1963"
+        },
+        {
+          "ua": "1974",
+          "en": "1974"
+        }
+      ]
+    },
+    {
+      "weaponId": "m1911",
+      "cat": "pistols",
+      "showImg": true,
+      "q": {
+        "ua": "Хто розробив пістолет Colt M1911?",
+        "en": "Who designed the Colt M1911 pistol?"
+      },
+      "answer": {
+        "ua": "Джон Браунінг",
+        "en": "John Browning"
+      },
+      "options": [
+        {
+          "ua": "Гастон Глок",
+          "en": "Gaston Glock"
+        },
+        {
+          "ua": "Гуго Шмайссер",
+          "en": "Hugo Schmeisser"
+        },
+        {
+          "ua": "Георг Люгер",
+          "en": "Georg Luger"
+        },
+        {
+          "ua": "Джон Браунінг",
+          "en": "John Browning"
+        }
+      ]
+    },
+    {
+      "weaponId": "berettam9",
+      "cat": "pistols",
+      "showImg": false,
+      "q": {
+        "ua": "Який пістолет у 1985 році переміг у конкурсі XM9 на заміну Colt M1911 в армії США?",
+        "en": "Which pistol won the 1985 US Army XM9 trials to replace the Colt M1911?"
+      },
+      "answer": {
+        "ua": "Beretta M9",
+        "en": "Beretta M9"
+      },
+      "options": [
+        {
+          "ua": "Glock 17",
+          "en": "Glock 17"
+        },
+        {
+          "ua": "Beretta M9",
+          "en": "Beretta M9"
+        },
+        {
+          "ua": "SIG Sauer P226",
+          "en": "SIG Sauer P226"
+        },
+        {
+          "ua": "FN Five-seveN",
+          "en": "FN Five-seveN"
+        }
+      ]
+    },
+    {
+      "weaponId": "winchester1897",
+      "cat": "shotguns",
+      "showImg": false,
+      "q": {
+        "ua": "Під час Першої світової війни США використовували для боїв в окопах рушницю, через яку у 1918 році Німеччина подала офіційний дипломатичний протест. Як називається ця рушниця?",
+        "en": "Which US trench shotgun prompted Germany to lodge an official diplomatic protest in 1918 during WWI?"
+      },
+      "answer": {
+        "ua": "Winchester Model 1897",
+        "en": "Winchester Model 1897"
+      },
+      "options": [
+        {
+          "ua": "Winchester Model 1897",
+          "en": "Winchester Model 1897"
+        },
+        {
+          "ua": "Browning Auto-5",
+          "en": "Browning Auto-5"
+        },
+        {
+          "ua": "Ithaca 37",
+          "en": "Ithaca 37"
+        },
+        {
+          "ua": "Mossberg 500",
+          "en": "Mossberg 500"
+        }
+      ]
+    },
+    {
+      "weaponId": "tac50",
+      "cat": "rifles",
+      "showImg": false,
+      "q": {
+        "ua": "У 2017 році в Іраку було встановлено світовий рекорд найдальшого підтвердженого снайперського пострілу (3540 м). Яку гвинтівку використовував канадський снайпер?",
+        "en": "Which rifle did a Canadian sniper use in Iraq in 2017 to set a world record confirmed kill at 3,540 m?"
+      },
+      "answer": {
+        "ua": "McMillan TAC-50",
+        "en": "McMillan TAC-50"
+      },
+      "options": [
+        {
+          "ua": "McMillan TAC-50",
+          "en": "McMillan TAC-50"
+        },
+        {
+          "ua": "Remington M24",
+          "en": "Remington M24"
+        },
+        {
+          "ua": "Barrett MRAD",
+          "en": "Barrett MRAD"
+        },
+        {
+          "ua": "Barrett M82A1",
+          "en": "Barrett M82A1"
+        }
+      ]
+    }
+  ],
+  "2": [
+    {
+      "weaponId": "mp40",
+      "cat": "smg",
+      "showImg": true,
+      "q": {
+        "ua": "Яку країну представляє пістолет-кулемет MP 40?",
+        "en": "Which country developed the MP 40 submachine gun?"
+      },
+      "answer": {
+        "ua": "Німеччина",
+        "en": "Germany"
+      },
+      "options": [
+        {
+          "ua": "Німеччина",
+          "en": "Germany"
+        },
+        {
+          "ua": "Австрія",
+          "en": "Austria"
+        },
+        {
+          "ua": "Чехословаччина",
+          "en": "Czechoslovakia"
+        },
+        {
+          "ua": "Швеція",
+          "en": "Sweden"
+        }
+      ]
+    },
+    {
+      "weaponId": "m1garand",
+      "cat": "rifles",
+      "showImg": true,
+      "q": {
+        "ua": "Хто створив самозарядну гвинтівку M1?",
+        "en": "Who designed the M1 semi-automatic rifle?"
+      },
+      "answer": {
+        "ua": "Джон Гаранд",
+        "en": "John Garand"
+      },
+      "options": [
+        {
+          "ua": "Юджин Стоунер",
+          "en": "Eugene Stoner"
+        },
+        {
+          "ua": "Джон Гаранд",
+          "en": "John Garand"
+        },
+        {
+          "ua": "Джон Браунінг",
+          "en": "John Browning"
+        },
+        {
+          "ua": "Семюел Кольт",
+          "en": "Samuel Colt"
+        }
+      ]
+    },
+    {
+      "weaponId": "suomikp31",
+      "cat": "smg",
+      "showImg": false,
+      "q": {
+        "ua": "Який фінський пістолет-кулемет у Зимовій війні 1939–1940 рр. прямо підштовхнув СРСР до створення ППШ-41?",
+        "en": "Which Finnish submachine gun in the 1939–1940 Winter War directly inspired the USSR to develop the PPSh-41?"
+      },
+      "answer": {
+        "ua": "Suomi KP/-31",
+        "en": "Suomi KP/-31"
+      },
+      "options": [
+        {
+          "ua": "Carl Gustaf m/45",
+          "en": "Carl Gustaf m/45"
+        },
+        {
+          "ua": "Suomi KP/-31",
+          "en": "Suomi KP/-31"
+        },
+        {
+          "ua": "MP 18",
+          "en": "MP 18"
+        },
+        {
+          "ua": "Sten Mk II",
+          "en": "Sten Mk II"
+        }
+      ]
+    },
+    {
+      "weaponId": "stg44",
+      "cat": "assault",
+      "showImg": false,
+      "q": {
+        "ua": "Яку німецьку зброю часів Другої світової війни вважають першою у світі масовою штурмовою гвинтівкою?",
+        "en": "Which WWII German firearm is considered the world's first mass-produced assault rifle?"
+      },
+      "answer": {
+        "ua": "StG 44",
+        "en": "StG 44"
+      },
+      "options": [
+        {
+          "ua": "HK G3",
+          "en": "HK G3"
+        },
+        {
+          "ua": "StG 44",
+          "en": "StG 44"
+        },
+        {
+          "ua": "Karabiner 98k",
+          "en": "Karabiner 98k"
+        },
+        {
+          "ua": "MG 42",
+          "en": "MG 42"
+        }
+      ]
+    },
+    {
+      "weaponId": "pps43",
+      "cat": "smg",
+      "showImg": false,
+      "q": {
+        "ua": "Який радянський пістолет-кулемет розробили й запустили у виробництво прямо в блокадному Ленінграді?",
+        "en": "Which Soviet submachine gun was designed and put into production inside besieged Leningrad?"
+      },
+      "answer": {
+        "ua": "ППС-43",
+        "en": "PPS-43"
+      },
+      "options": [
+        {
+          "ua": "ППШ-41",
+          "en": "PPSh-41"
+        },
+        {
+          "ua": "ППС-43",
+          "en": "PPS-43"
+        },
+        {
+          "ua": "АПС",
+          "en": "APS Stechkin"
+        },
+        {
+          "ua": "ПП-91 «Кедр»",
+          "en": "PP-91 Kedr"
+        }
+      ]
+    }
+  ],
+  "3": [
+    {
+      "weaponId": "glock17",
+      "cat": "pistols",
+      "showImg": true,
+      "q": {
+        "ua": "У якому році з'явився пістолет Glock 17?",
+        "en": "In what year was the Glock 17 pistol introduced?"
+      },
+      "answer": {
+        "ua": "1982",
+        "en": "1982"
+      },
+      "options": [
+        {
+          "ua": "1975",
+          "en": "1975"
+        },
+        {
+          "ua": "1982",
+          "en": "1982"
+        },
+        {
+          "ua": "1991",
+          "en": "1991"
+        },
+        {
+          "ua": "1968",
+          "en": "1968"
+        }
+      ]
+    },
+    {
+      "weaponId": "svd",
+      "cat": "rifles",
+      "showImg": true,
+      "q": {
+        "ua": "Хто є конструктором снайперської гвинтівки СВД?",
+        "en": "Who designed the SVD sniper rifle?"
+      },
+      "answer": {
+        "ua": "Євген Драгунов",
+        "en": "Evgeny Dragunov"
+      },
+      "options": [
+        {
+          "ua": "Михайло Калашников",
+          "en": "Mikhail Kalashnikov"
+        },
+        {
+          "ua": "Євген Драгунов",
+          "en": "Evgeny Dragunov"
+        },
+        {
+          "ua": "Сергій Симонов",
+          "en": "Sergei Simonov"
+        },
+        {
+          "ua": "Федір Токарєв",
+          "en": "Fedor Tokarev"
+        }
+      ]
+    },
+    {
+      "weaponId": "fnfal",
+      "cat": "rifles",
+      "showImg": false,
+      "q": {
+        "ua": "Яку бельгійську гвинтівку Холодної війни прозвали «Правою рукою вільного світу»?",
+        "en": "Which Belgian Cold War battle rifle was nicknamed 'The Right Arm of the Free World'?"
+      },
+      "answer": {
+        "ua": "FN FAL",
+        "en": "FN FAL"
+      },
+      "options": [
+        {
+          "ua": "FN F2000",
+          "en": "FN F2000"
+        },
+        {
+          "ua": "FN FAL",
+          "en": "FN FAL"
+        },
+        {
+          "ua": "FN SCAR-H",
+          "en": "FN SCAR-H"
+        },
+        {
+          "ua": "HK G3",
+          "en": "HK G3"
+        }
+      ]
+    },
+    {
+      "weaponId": "mp5",
+      "cat": "smg",
+      "showImg": false,
+      "q": {
+        "ua": "Який німецький пістолет-кулемет став світовим символом спецпідрозділів після штурму іранського посольства в Лондоні (1980)?",
+        "en": "Which German SMG became a global counter-terrorism icon after the 1980 Iranian Embassy siege in London?"
+      },
+      "answer": {
+        "ua": "HK MP5",
+        "en": "HK MP5"
+      },
+      "options": [
+        {
+          "ua": "HK UMP",
+          "en": "HK UMP"
+        },
+        {
+          "ua": "HK MP5",
+          "en": "HK MP5"
+        },
+        {
+          "ua": "HK MP7",
+          "en": "HK MP7"
+        },
+        {
+          "ua": "Uzi",
+          "en": "Uzi"
+        }
+      ]
+    },
+    {
+      "weaponId": "m2browning",
+      "cat": "mg",
+      "showImg": false,
+      "q": {
+        "ua": "Який кулемет перебуває на озброєнні США найдовше — неперервно з 1933 року?",
+        "en": "Which machine gun has remained in continuous US military service the longest — since 1933?"
+      },
+      "answer": {
+        "ua": "M2 Browning",
+        "en": "M2 Browning"
+      },
+      "options": [
+        {
+          "ua": "M60",
+          "en": "M60"
+        },
+        {
+          "ua": "M240B",
+          "en": "M240B"
+        },
+        {
+          "ua": "M2 Browning",
+          "en": "M2 Browning"
+        },
+        {
+          "ua": "BAR M1918",
+          "en": "BAR M1918"
+        }
+      ]
+    }
+  ],
+  "4": [
+    {
+      "weaponId": "waltherpp",
+      "cat": "pistols",
+      "showImg": true,
+      "q": {
+        "ua": "Який радянський пістолет був створений під прямим впливом конструкції Walther PP?",
+        "en": "Which Soviet pistol was directly influenced by the Walther PP design?"
+      },
+      "answer": {
+        "ua": "ПМ",
+        "en": "PM (Makarov)"
+      },
+      "options": [
+        {
+          "ua": "ТТ-33",
+          "en": "TT-33"
+        },
+        {
+          "ua": "ПМ",
+          "en": "PM (Makarov)"
+        },
+        {
+          "ua": "АПС",
+          "en": "APS Stechkin"
+        },
+        {
+          "ua": "Форт-12",
+          "en": "Fort-12"
+        }
+      ]
+    },
+    {
+      "weaponId": "m50finnish",
+      "cat": "grenades",
+      "showImg": true,
+      "q": {
+        "ua": "Яку фінську ручну гранату створили шляхом переробки запасів мінометних мін часів ДСВ?",
+        "en": "Which Finnish hand grenade was created by converting surplus WWII mortar shells?"
+      },
+      "answer": {
+        "ua": "Sirpalekäsikranaatti M/50",
+        "en": "Sirpalekäsikranaatti M/50"
+      },
+      "options": [
+        {
+          "ua": "DM51",
+          "en": "DM51"
+        },
+        {
+          "ua": "Sirpalekäsikranaatti M/50",
+          "en": "Sirpalekäsikranaatti M/50"
+        },
+        {
+          "ua": "RG-4",
+          "en": "RG-4"
+        },
+        {
+          "ua": "OF37",
+          "en": "OF37"
+        }
+      ]
+    },
+    {
+      "weaponId": "sterling",
+      "cat": "smg",
+      "showImg": false,
+      "q": {
+        "ua": "Який британський пістолет-кулемет послужив основою для бластера штурмовиків E-11 у «Зоряних війнах»?",
+        "en": "Which British submachine gun served as the prop base for the Stormtrooper E-11 blaster in Star Wars?"
+      },
+      "answer": {
+        "ua": "Sterling L2A3",
+        "en": "Sterling L2A3"
+      },
+      "options": [
+        {
+          "ua": "Sten Mk II",
+          "en": "Sten Mk II"
+        },
+        {
+          "ua": "Sterling L2A3",
+          "en": "Sterling L2A3"
+        },
+        {
+          "ua": "Uzi",
+          "en": "Uzi"
+        },
+        {
+          "ua": "MP 40",
+          "en": "MP 40"
+        }
+      ]
+    },
+    {
+      "weaponId": "sigp320",
+      "cat": "pistols",
+      "showImg": false,
+      "q": {
+        "ua": "Який модульний пістолет у 2017 році замінив Beretta M9 в Армії США під індексами M17/M18?",
+        "en": "Which modular pistol replaced the Beretta M9 in the US Army in 2017 as the M17/M18?"
+      },
+      "answer": {
+        "ua": "SIG Sauer P320",
+        "en": "SIG Sauer P320"
+      },
+      "options": [
+        {
+          "ua": "Glock 19",
+          "en": "Glock 19"
+        },
+        {
+          "ua": "CZ P-10 C",
+          "en": "CZ P-10 C"
+        },
+        {
+          "ua": "SIG Sauer P320",
+          "en": "SIG Sauer P320"
+        },
+        {
+          "ua": "HK SFP9",
+          "en": "HK SFP9"
+        }
+      ]
+    },
+    {
+      "weaponId": "mcxspear",
+      "cat": "assault",
+      "showImg": false,
+      "q": {
+        "ua": "Яка гвинтівка в конкурсі Армії США (програма NGSW, 2022) отримала індекс XM7 на заміну карабіну M4A1?",
+        "en": "Which rifle won the US Army NGSW program in 2022 as the XM7 to succeed the M4A1?"
+      },
+      "answer": {
+        "ua": "SIG MCX Spear",
+        "en": "SIG MCX Spear"
+      },
+      "options": [
+        {
+          "ua": "HK416",
+          "en": "HK416"
+        },
+        {
+          "ua": "CZ Bren 2",
+          "en": "CZ Bren 2"
+        },
+        {
+          "ua": "SIG MCX Spear",
+          "en": "SIG MCX Spear"
+        },
+        {
+          "ua": "FN SCAR-L",
+          "en": "FN SCAR-L"
+        }
+      ]
+    }
+  ],
+  "5": [
+    {
+      "weaponId": "lugerp08",
+      "cat": "pistols",
+      "showImg": true,
+      "q": {
+        "ua": "Який культовий набій був створений у 1902 році спеціально для пістолета Luger P08?",
+        "en": "Which iconic cartridge was created in 1902 specifically for the Luger P08 pistol?"
+      },
+      "answer": {
+        "ua": "9×19 мм Parabellum",
+        "en": "9×19mm Parabellum"
+      },
+      "options": [
+        {
+          "ua": "7.65×17 мм",
+          "en": "7.65×17mm"
+        },
+        {
+          "ua": "9×19 мм Parabellum",
+          "en": "9×19mm Parabellum"
+        },
+        {
+          "ua": "9×18 мм",
+          "en": "9×18mm"
+        },
+        {
+          "ua": ".45 ACP",
+          "en": ".45 ACP"
+        }
+      ]
+    },
+    {
+      "weaponId": "lewisgun",
+      "cat": "mg",
+      "showImg": true,
+      "q": {
+        "ua": "Чим кулемет Lewis Gun увійшов в історію Першої світової війни?",
+        "en": "How did the Lewis Gun make history during World War I?"
+      },
+      "answer": {
+        "ua": "Перший кулемет, з якого стріляли з літака",
+        "en": "First machine gun fired from an airplane"
+      },
+      "options": [
+        {
+          "ua": "Перший кулемет, з якого стріляли з літака",
+          "en": "First machine gun fired from an airplane"
+        },
+        {
+          "ua": "Перший кулемет із водяним охолодженням",
+          "en": "First water-cooled machine gun"
+        },
+        {
+          "ua": "Перший кулемет під проміжний набій",
+          "en": "First intermediate-caliber machine gun"
+        },
+        {
+          "ua": "Перший великокаліберний кулемет",
+          "en": "First heavy-caliber machine gun"
+        }
+      ]
+    },
+    {
+      "weaponId": "pmd6",
+      "cat": "mines",
+      "showImg": false,
+      "q": {
+        "ua": "Корпуси якої старої радянської міни в сучасній війні масово почали друкувати на 3D-принтері замість дерева?",
+        "en": "Which vintage Soviet mine's casings are now widely 3D-printed out of plastic instead of wood in modern warfare?"
+      },
+      "answer": {
+        "ua": "ПМД-6",
+        "en": "PMD-6"
+      },
+      "options": [
+        {
+          "ua": "ПМН-1",
+          "en": "PMN-1"
+        },
+        {
+          "ua": "ПОМЗ-2(М)",
+          "en": "POMZ-2(M)"
+        },
+        {
+          "ua": "ПМД-6",
+          "en": "PMD-6"
+        },
+        {
+          "ua": "ТМ-46",
+          "en": "TM-46"
+        }
+      ]
+    },
+    {
+      "weaponId": "ks23",
+      "cat": "shotguns",
+      "showImg": false,
+      "q": {
+        "ua": "Яку радянську помпову рушницю 4 калібру спочатку виготовляли із бракованих стволів авіаційних гармат?",
+        "en": "Which Soviet 4-gauge pump shotgun was originally built from rejected aircraft autocannon barrels?"
+      },
+      "answer": {
+        "ua": "КС-23",
+        "en": "KS-23"
+      },
+      "options": [
+        {
+          "ua": "ТОЗ-106",
+          "en": "TOZ-106"
+        },
+        {
+          "ua": "КС-23",
+          "en": "KS-23"
+        },
+        {
+          "ua": "Сайга-12К",
+          "en": "Saiga-12K"
+        },
+        {
+          "ua": "МР-155",
+          "en": "MP-155"
+        }
+      ]
+    },
+    {
+      "weaponId": "sw29",
+      "cat": "pistols",
+      "showImg": false,
+      "q": {
+        "ua": "Який револьвер прославився на весь світ після фільму «Брудний Гаррі» (1971) із Клінтом Іствудом?",
+        "en": "Which revolver became world-famous after Clint Eastwood's 'Dirty Harry' (1971)?"
+      },
+      "answer": {
+        "ua": "Smith & Wesson Model 29",
+        "en": "Smith & Wesson Model 29"
+      },
+      "options": [
+        {
+          "ua": "Colt Python",
+          "en": "Colt Python"
+        },
+        {
+          "ua": "Револьвер Нагана",
+          "en": "Nagant M1895"
+        },
+        {
+          "ua": "Smith & Wesson Model 29",
+          "en": "Smith & Wesson Model 29"
+        },
+        {
+          "ua": "Desert Eagle",
+          "en": "Desert Eagle"
+        }
+      ]
+    }
+  ]
+};
+
 function safeGetJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -12627,6 +13425,7 @@ if (!I18N[lang]) lang = "ua";
 let savedIds = safeGetJson("arms_saved", []);
 let completedLevels = safeGetJson("arms_quiz_completed_levels", []);
 let completedTthLevels = safeGetJson("arms_quiz_tth_completed_levels", []);
+let completedHistLevels = safeGetJson("arms_quiz_hist_completed_levels", []);
 let activeCat = "pistols";
 let activeTab = "library";
 let activeFilters = { periods: [], calibers: [], countries: [] };
@@ -12840,13 +13639,22 @@ function shuffleArray(arr) {
 }
 
 function getActiveLevelsMap() {
-  return activeQuizMode === "tth" ? QUIZ_TTH_LEVELS : QUIZ_LEVELS;
+  if (activeQuizMode === "tth") return QUIZ_TTH_LEVELS;
+  if (activeQuizMode === "hist") return QUIZ_HIST_LEVELS;
+  return QUIZ_LEVELS;
 }
 function getCompletedList() {
-  return activeQuizMode === "tth" ? completedTthLevels : completedLevels;
+  if (activeQuizMode === "tth") return completedTthLevels;
+  if (activeQuizMode === "hist") return completedHistLevels;
+  return completedLevels;
 }
 function getBestKey(lvl) {
-  return activeQuizMode === "tth" ? `arms_quiz_tth_lvl${lvl}_best` : `arms_quiz_lvl${lvl}_best`;
+  if (activeQuizMode === "tth") return `arms_quiz_tth_lvl${lvl}_best`;
+  if (activeQuizMode === "hist") return `arms_quiz_hist_lvl${lvl}_best`;
+  return `arms_quiz_lvl${lvl}_best`;
+}
+function getQuestionTimeLimit() {
+  return activeQuizMode === "hist" ? 20 : 10;
 }
 
 function renderQuiz() {
@@ -12887,7 +13695,7 @@ function renderQuiz() {
         </div>
         <span class="badge accent">${qt.open}</span>
       </button>
-      <button class="quiz-mode disabled" disabled>
+      <button class="quiz-mode" onclick="activeQuizMode='hist';quizScreen='levels';renderQuiz();">
         <div class="quiz-mode-icon">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/>
@@ -12897,7 +13705,7 @@ function renderQuiz() {
           <div class="quiz-mode-title">${qt.modeHist}</div>
           <div class="quiz-mode-desc">${qt.modeHistDesc}</div>
         </div>
-        <span class="badge">${qt.soon}</span>
+        <span class="badge accent">${qt.open}</span>
       </button>`;
     return;
   }
@@ -12934,7 +13742,7 @@ function renderQuiz() {
     stopQuizTimer();
     const questions = levelsMap[activeQuizLevel] || levelsMap[1];
     const best = localStorage.getItem(getBestKey(activeQuizLevel)) || "0";
-    const rulesList = activeQuizMode === "tth" ? qt.rulesTth : qt.rules;
+    const rulesList = activeQuizMode === "tth" ? qt.rulesTth : (activeQuizMode === "hist" ? qt.rulesHist : qt.rules);
     const lvlSub = (activeQuizMode === "sil" && activeQuizLevel === 6) ? " " + qt.lvl6Sub : "";
     root.innerHTML = `
       <div class="quiz-top">
@@ -12952,24 +13760,28 @@ function renderQuiz() {
   if (quizScreen === "play") {
     const questions = levelsMap[activeQuizLevel] || levelsMap[1];
     const q = questions[quizIdx];
-    if (activeQuizMode === "tth") {
+    if (activeQuizMode === "tth" || activeQuizMode === "hist") {
       const shuffledOptions = shuffleArray(q.options);
+      const timeLimit = getQuestionTimeLimit();
+      const showPhoto = activeQuizMode === "tth" || Boolean(q.showImg);
       const optsHtml = shuffledOptions.map(opt => {
         const val = opt[lang];
-        const safeVal = val.replace(/'/g, "\'");
-        return `<button class="quiz-opt" data-val="${val}" onclick="answerQuiz('${safeVal}')">${val}</button>`;
+        const attrVal = val.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
+        return `<button class="quiz-opt" data-val="${attrVal}" onclick="answerQuiz(this.dataset.val)">${val}</button>`;
       }).join("");
+      const imgBlock = showPhoto ? `
+        <div class="quiz-img-box photo">
+          <img src="assets/images/${q.weaponId}.png" alt="${q.weaponId}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+          <span style="display:none;color:var(--muted);transform:scale(1.6)">${fallbackSvg(q.cat)}</span>
+        </div>` : "";
       root.innerHTML = `
         <div class="quiz-top">
           <button class="back-btn" onclick="stopQuizTimer();quizScreen='levels';renderQuiz();">← ${qt.back}</button>
           <div style="font-weight:800;">${qt.qOf} ${quizIdx + 1} / ${questions.length}</div>
-          <div id="quiz-sec" style="color:var(--accent);font-weight:800;">10${qt.sec}</div>
+          <div id="quiz-sec" style="color:var(--accent);font-weight:800;">${timeLimit}${qt.sec}</div>
         </div>
         <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
-        <div class="quiz-img-box photo">
-          <img src="assets/images/${q.weaponId}.png" alt="${q.weaponId}" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
-          <span style="display:none;color:var(--muted);transform:scale(1.6)">${fallbackSvg(q.cat)}</span>
-        </div>
+        ${imgBlock}
         <div class="quiz-question">${q.q[lang]}</div>
         <div id="quiz-opts">${optsHtml}</div>`;
       return;
@@ -12999,7 +13811,7 @@ function renderQuiz() {
     const score = quizResults.filter(r => r.status === "ok").length;
     if (score === questions.length && !doneList.includes(activeQuizLevel)) {
       doneList.push(activeQuizLevel);
-      const storageKey = activeQuizMode === "tth" ? "arms_quiz_tth_completed_levels" : "arms_quiz_completed_levels";
+      const storageKey = activeQuizMode === "tth" ? "arms_quiz_tth_completed_levels" : (activeQuizMode === "hist" ? "arms_quiz_hist_completed_levels" : "arms_quiz_completed_levels");
       try { localStorage.setItem(storageKey, JSON.stringify(doneList)); } catch (err) {}
     }
     const bestKey = getBestKey(activeQuizLevel);
@@ -13012,6 +13824,9 @@ function renderQuiz() {
       if (activeQuizMode === "tth") {
         const w = WEAPONS_DB.find(x => x.id === r.weaponId);
         label = `${w ? w.name[lang] : r.weaponId} — ${r.answerText}`;
+      } else if (activeQuizMode === "hist") {
+        const w = WEAPONS_DB.find(x => x.id === r.weaponId);
+        label = r.showImg ? `${w ? w.name[lang] : r.weaponId} — ${r.answerText}` : r.answerText;
       } else {
         const w = WEAPONS_DB.find(x => x.id === r.answerId);
         label = w ? w.name[lang] : r.answerId;
@@ -13053,13 +13868,14 @@ function startQuizPlay() {
 
 function startQuestionTimer() {
   stopQuizTimer();
-  quizTimeLeft = 10;
+  const limit = getQuestionTimeLimit();
+  quizTimeLeft = limit;
   quizTimer = setInterval(() => {
     quizTimeLeft -= 0.1;
     const secEl = document.getElementById("quiz-sec");
     const fill = document.getElementById("timer-fill");
     if (secEl) secEl.textContent = `${Math.max(0, Math.ceil(quizTimeLeft))}${t().quiz.sec}`;
-    if (fill) fill.style.width = `${Math.max(0, (quizTimeLeft / 10) * 100)}%`;
+    if (fill) fill.style.width = `${Math.max(0, (quizTimeLeft / limit) * 100)}%`;
     if (quizTimeLeft <= 0) {
       stopQuizTimer();
       answerQuiz(null);
@@ -13073,7 +13889,7 @@ function answerQuiz(chosenVal) {
   const questions = levelsMap[activeQuizLevel] || levelsMap[1];
   const q = questions[quizIdx];
   const btns = document.querySelectorAll(".quiz-opt");
-  if (activeQuizMode === "tth") {
+  if (activeQuizMode === "tth" || activeQuizMode === "hist") {
     const correctVal = q.answer[lang];
     btns.forEach(b => {
       b.disabled = true;
@@ -13081,7 +13897,7 @@ function answerQuiz(chosenVal) {
       else if (b.dataset.val === chosenVal) b.classList.add("wrong");
     });
     const status = chosenVal === null ? "timeout" : (chosenVal === correctVal ? "ok" : "err");
-    quizResults.push({ weaponId: q.weaponId, answerText: correctVal, status });
+    quizResults.push({ weaponId: q.weaponId, answerText: correctVal, showImg: Boolean(q.showImg), status });
   } else {
     btns.forEach(b => {
       b.disabled = true;
