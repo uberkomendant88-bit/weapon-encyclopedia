@@ -13881,17 +13881,7 @@ function renderLibrary() {
   ).join("");
   let items = WEAPONS_DB.filter(w => w.cat === activeCat);
   const loc = lang === "ua" ? "uk" : lang;
-  const cmpStr = (a, b) => String(a || "").localeCompare(String(b || ""), loc, { numeric: true, sensitivity: "base" });
-  items.sort((a, b) => {
-    if (activeSort === "name_desc") return cmpStr(b.name[lang], a.name[lang]);
-    if (activeSort === "year_asc") return (a.year - b.year) || cmpStr(a.name[lang], b.name[lang]);
-    if (activeSort === "year_desc") return (b.year - a.year) || cmpStr(a.name[lang], b.name[lang]);
-    if (activeSort === "caliber_asc") return cmpStr(locCaliber(a.caliber), locCaliber(b.caliber)) || cmpStr(a.name[lang], b.name[lang]);
-    if (activeSort === "country_asc") return cmpStr(a.country[lang], b.country[lang]) || cmpStr(a.name[lang], b.name[lang]);
-    return cmpStr(a.name[lang], b.name[lang]);
-  });
-  const sortBtn = document.getElementById("open-sort-btn");
-  if (sortBtn) sortBtn.classList.toggle("active-btn", activeSort !== "name_asc");
+  items.sort((a, b) => a.name[lang].localeCompare(b.name[lang], loc, { numeric: true, sensitivity: "base" }));
   document.getElementById("lib-cat-title").textContent = t().cats[activeCat];
   document.getElementById("lib-count").textContent = `${t().found}: ${items.length}`;
   document.getElementById("lib-cards").innerHTML = items.length
@@ -13910,7 +13900,17 @@ function renderSearch() {
   if (activeFilters.calibers.length) items = items.filter(w => activeFilters.calibers.includes(w.caliber));
   if (activeFilters.countries.length) items = items.filter(w => activeFilters.countries.includes(w.country.en));
   const loc = lang === "ua" ? "uk" : lang;
-  items.sort((a, b) => a.name[lang].localeCompare(b.name[lang], loc, { numeric: true, sensitivity: "base" }));
+  const cmpStr = (a, b) => String(a || "").localeCompare(String(b || ""), loc, { numeric: true, sensitivity: "base" });
+  items.sort((a, b) => {
+    if (activeSort === "name_desc") return cmpStr(b.name[lang], a.name[lang]);
+    if (activeSort === "year_asc") return (a.year - b.year) || cmpStr(a.name[lang], b.name[lang]);
+    if (activeSort === "year_desc") return (b.year - a.year) || cmpStr(a.name[lang], b.name[lang]);
+    if (activeSort === "caliber_asc") return cmpStr(locCaliber(a.caliber), locCaliber(b.caliber)) || cmpStr(a.name[lang], b.name[lang]);
+    if (activeSort === "country_asc") return cmpStr(a.country[lang], b.country[lang]) || cmpStr(a.name[lang], b.name[lang]);
+    return cmpStr(a.name[lang], b.name[lang]);
+  });
+  const sortBtn = document.getElementById("open-sort-btn");
+  if (sortBtn) sortBtn.classList.toggle("active-btn", activeSort !== "name_asc");
   document.getElementById("search-count").textContent = `${t().found}: ${items.length}`;
   document.getElementById("search-cards").innerHTML = items.length
     ? items.map(weaponCardHtml).join("")
