@@ -813,7 +813,7 @@ const I18N = {
       "modeHistDesc": "Рік прийняття, країна-розробник та застосування",
       "modeExam": "Екзамен",
       "modeExamDesc": "Комплексний тест: силуети, ТТХ та історія в одному рівні",
-      "examLockedDesc": "Пройдіть рівні 1–5 у Силуетах, ТТХ та Історії ({done}/15)",
+      "examLockedDesc": "Пройдіть рівні 1–10 у Силуетах, ТТХ та Історії ({done}/30)",
       "locked": "Закрито",
       "rulesExam": [
         "10 змішаних питань: силуети, ТТХ та історія озброєння.",
@@ -827,6 +827,29 @@ const I18N = {
       "back": "Назад",
       "lockedPrev": "Пройдіть {n} рівень",
       "lvl6Sub": "(Пістолети)",
+      "lvlSubs": {
+        "sil": {
+          "6": "(Пістолети)",
+          "7": "(Пістолети-кулемети)",
+          "8": "(Автомати)",
+          "9": "(Кулемети)",
+          "10": "(Гранати / Міни)"
+        },
+        "tth": {
+          "6": "(Пістолети та ПП)",
+          "7": "(Автомати та гвинтівки)",
+          "8": "(Кулемети та рушниці)",
+          "9": "(Гранатомети)",
+          "10": "(Гранати та міни)"
+        },
+        "hist": {
+          "6": "(ПМВ та XIX ст.)",
+          "7": "(Друга світова)",
+          "8": "(Холодна війна)",
+          "9": "(Гранати та міни)",
+          "10": "(Сучасність та ЗСУ)"
+        }
+      },
       "pickLevel": "Оберіть рівень",
       "level": "Рівень",
       "rulesTitle": "Правила рівня",
@@ -976,7 +999,7 @@ const I18N = {
       "modeHistDesc": "Year of adoption, country, and service",
       "modeExam": "Exam",
       "modeExamDesc": "Comprehensive test: silhouettes, specs & history combined",
-      "examLockedDesc": "Complete Levels 1–5 in Silhouettes, Specs & History ({done}/15)",
+      "examLockedDesc": "Complete Levels 1–10 in Silhouettes, Specs & History ({done}/30)",
       "locked": "Locked",
       "rulesExam": [
         "10 mixed questions covering silhouettes, specs, and history.",
@@ -990,6 +1013,29 @@ const I18N = {
       "back": "Back",
       "lockedPrev": "Complete Level {n}",
       "lvl6Sub": "(Pistols)",
+      "lvlSubs": {
+        "sil": {
+          "6": "(Pistols)",
+          "7": "(SMGs)",
+          "8": "(Assault Rifles)",
+          "9": "(Machine Guns)",
+          "10": "(Grenades / Mines)"
+        },
+        "tth": {
+          "6": "(Pistols & SMGs)",
+          "7": "(Assault & Rifles)",
+          "8": "(MGs & Shotguns)",
+          "9": "(Grenade Launchers)",
+          "10": "(Grenades & Mines)"
+        },
+        "hist": {
+          "6": "(WWI & 19th c.)",
+          "7": "(World War II)",
+          "8": "(Cold War & Vietnam)",
+          "9": "(Grenades & Mines)",
+          "10": "(Modern & AFU)"
+        }
+      },
       "pickLevel": "Select Level",
       "level": "Level",
       "rulesTitle": "Level Rules",
@@ -12142,6 +12188,34 @@ const QUIZ_LEVELS = {
     { cat: "pistols", answerId: "tt33", img: "assets/images/quiz/silhouette_tt33.png", options: ["tt33", "pm", "aps"] },
     { cat: "pistols", answerId: "aps", img: "assets/images/quiz/silhouette_aps.png", options: ["aps", "fort12", "waltherpp"] },
     { cat: "pistols", answerId: "p226", img: "assets/images/quiz/silhouette_p226.png", options: ["p226", "hksfp9", "rugersr9"] }
+  ],
+  7: [
+    { cat: "smg", answerId: "mp40", img: "assets/images/quiz/silhouette_mp40.png", options: ["mp40", "stenmk2", "pps43"] },
+    { cat: "smg", answerId: "thompson", img: "assets/images/quiz/silhouette_thompson.png", options: ["thompson", "suomikp31", "ppsh41"] },
+    { cat: "smg", answerId: "krissvector", img: "assets/images/quiz/silhouette_krissvector.png", options: ["krissvector", "ump45", "scorpionevo3"] },
+    { cat: "smg", answerId: "pp19", img: "assets/images/quiz/silhouette_pp19.png", options: ["pp19", "pp1901", "mp5"] },
+    { cat: "smg", answerId: "mp7", img: "assets/images/quiz/silhouette_mp7.png", options: ["mp7", "mac10", "skorpionvz61"] }
+  ],
+  8: [
+    { cat: "assault", answerId: "m16a1", img: "assets/images/quiz/silhouette_m16a1.png", options: ["m16a1", "m4a1", "hk416"] },
+    { cat: "assault", answerId: "steyraug", img: "assets/images/quiz/silhouette_steyraug.png", options: ["steyraug", "famas", "malyuk"] },
+    { cat: "assault", answerId: "g36", img: "assets/images/quiz/silhouette_g36.png", options: ["g36", "bren2", "scarl"] },
+    { cat: "assault", answerId: "fnf2000", img: "assets/images/quiz/silhouette_fnf2000.png", options: ["fnf2000", "tavor21", "l85a2"] },
+    { cat: "assault", answerId: "stg44", img: "assets/images/quiz/silhouette_stg44.png", options: ["stg44", "akm", "ak47"] }
+  ],
+  9: [
+    { cat: "mg", answerId: "m2browning", img: "assets/images/quiz/silhouette_m2browning.png", options: ["m2browning", "dshkm", "nsv"] },
+    { cat: "mg", answerId: "m60", img: "assets/images/quiz/silhouette_m60.png", options: ["m60", "fnmag", "pkp"] },
+    { cat: "mg", answerId: "bren", img: "assets/images/quiz/silhouette_bren.png", options: ["bren", "barm1918", "dp27"] },
+    { cat: "mg", answerId: "maxim1910", img: "assets/images/quiz/silhouette_maxim1910.png", options: ["maxim1910", "lewisgun", "m1919"] },
+    { cat: "mg", answerId: "rpk", img: "assets/images/quiz/silhouette_rpk.png", options: ["rpk", "rpd", "pkm"] }
+  ],
+  10: [
+    { cat: "grenades", answerId: "rgd5", img: "assets/images/quiz/silhouette_rgd5.png", options: ["rgd5", "rgn", "f1"] },
+    { cat: "grenades", answerId: "rkg3", img: "assets/images/quiz/silhouette_rkg3.png", options: ["rkg3", "rdg2", "m18"] },
+    { cat: "mines", answerId: "ptm3", img: "assets/images/quiz/silhouette_ptm3.png", options: ["ptm3", "tm83", "dm22"] },
+    { cat: "mines", answerId: "pfm1", img: "assets/images/quiz/silhouette_pfm1.png", options: ["pfm1", "pmn2", "pmd6"] },
+    { cat: "mines", answerId: "ozm72", img: "assets/images/quiz/silhouette_ozm72.png", options: ["ozm72", "pom2", "pom3"] }
   ]
 };
 
@@ -12822,6 +12896,766 @@ const QUIZ_TTH_LEVELS = {
         {
           "ua": "15",
           "en": "15"
+        }
+      ]
+    }
+  ],
+  6: [
+    {
+      "weaponId": "tt33",
+      "cat": "pistols",
+      "q": {
+        "ua": "Який калібр у пістолета ТТ?",
+        "en": "What is the caliber of the TT-33 pistol?"
+      },
+      "answer": {
+        "ua": "7.62×25 мм",
+        "en": "7.62×25 mm"
+      },
+      "options": [
+        {
+          "ua": "7.62×25 мм",
+          "en": "7.62×25 mm"
+        },
+        {
+          "ua": "9×18 мм",
+          "en": "9×18 mm"
+        },
+        {
+          "ua": "9×19 мм",
+          "en": "9×19 mm"
+        },
+        {
+          "ua": ".45 ACP",
+          "en": ".45 ACP"
+        }
+      ]
+    },
+    {
+      "weaponId": "aps",
+      "cat": "pistols",
+      "q": {
+        "ua": "Скільки набоїв вміщує магазин пістолета АПС?",
+        "en": "What is the magazine capacity of the APS Stechkin?"
+      },
+      "answer": {
+        "ua": "20",
+        "en": "20"
+      },
+      "options": [
+        {
+          "ua": "20",
+          "en": "20"
+        },
+        {
+          "ua": "8",
+          "en": "8"
+        },
+        {
+          "ua": "12",
+          "en": "12"
+        },
+        {
+          "ua": "15",
+          "en": "15"
+        }
+      ]
+    },
+    {
+      "weaponId": "krissvector",
+      "cat": "smg",
+      "q": {
+        "ua": "Яка скорострільність у пістолета-кулемета KRISS Vector?",
+        "en": "What is the rate of fire of the KRISS Vector SMG?"
+      },
+      "answer": {
+        "ua": "1200/хв",
+        "en": "1200 rpm"
+      },
+      "options": [
+        {
+          "ua": "1200/хв",
+          "en": "1200 rpm"
+        },
+        {
+          "ua": "600/хв",
+          "en": "600 rpm"
+        },
+        {
+          "ua": "800/хв",
+          "en": "800 rpm"
+        },
+        {
+          "ua": "950/хв",
+          "en": "950 rpm"
+        }
+      ]
+    },
+    {
+      "weaponId": "pp19",
+      "cat": "smg",
+      "q": {
+        "ua": "Скільки набоїв вміщує шнековий магазин ПП-19 «Бізон»?",
+        "en": "What is the helical magazine capacity of the PP-19 Bizon?"
+      },
+      "answer": {
+        "ua": "64",
+        "en": "64"
+      },
+      "options": [
+        {
+          "ua": "64",
+          "en": "64"
+        },
+        {
+          "ua": "30",
+          "en": "30"
+        },
+        {
+          "ua": "32",
+          "en": "32"
+        },
+        {
+          "ua": "50",
+          "en": "50"
+        }
+      ]
+    },
+    {
+      "weaponId": "deserteagle",
+      "cat": "pistols",
+      "q": {
+        "ua": "Яка прицільна дальність у пістолета Desert Eagle?",
+        "en": "What is the effective range of the Desert Eagle?"
+      },
+      "answer": {
+        "ua": "100 м",
+        "en": "100 m"
+      },
+      "options": [
+        {
+          "ua": "100 м",
+          "en": "100 m"
+        },
+        {
+          "ua": "25 м",
+          "en": "25 m"
+        },
+        {
+          "ua": "50 м",
+          "en": "50 m"
+        },
+        {
+          "ua": "150 м",
+          "en": "150 m"
+        }
+      ]
+    }
+  ],
+  7: [
+    {
+      "weaponId": "m16a1",
+      "cat": "assault",
+      "q": {
+        "ua": "Яка початкова швидкість кулі в гвинтівки M16A1?",
+        "en": "What is the muzzle velocity of the M16A1 rifle?"
+      },
+      "answer": {
+        "ua": "990 м/с",
+        "en": "990 m/s"
+      },
+      "options": [
+        {
+          "ua": "990 м/с",
+          "en": "990 m/s"
+        },
+        {
+          "ua": "715 м/с",
+          "en": "715 m/s"
+        },
+        {
+          "ua": "830 м/с",
+          "en": "830 m/s"
+        },
+        {
+          "ua": "900 м/с",
+          "en": "900 m/s"
+        }
+      ]
+    },
+    {
+      "weaponId": "an94",
+      "cat": "assault",
+      "q": {
+        "ua": "Яка скорострільність у автомата АН-94 «Абакан» (відсічка / автомат)?",
+        "en": "What is the rate of fire of the AN-94 Abakan (2-round burst / full-auto)?"
+      },
+      "answer": {
+        "ua": "1800 / 600/хв",
+        "en": "1800 / 600 rpm"
+      },
+      "options": [
+        {
+          "ua": "1800 / 600/хв",
+          "en": "1800 / 600 rpm"
+        },
+        {
+          "ua": "600/хв",
+          "en": "600 rpm"
+        },
+        {
+          "ua": "900 / 600/хв",
+          "en": "900 / 600 rpm"
+        },
+        {
+          "ua": "1200 / 700/хв",
+          "en": "1200 / 700 rpm"
+        }
+      ]
+    },
+    {
+      "weaponId": "scarh",
+      "cat": "assault",
+      "q": {
+        "ua": "Який калібр використовує FN SCAR-H?",
+        "en": "What caliber does the FN SCAR-H use?"
+      },
+      "answer": {
+        "ua": "7.62×51 мм",
+        "en": "7.62×51 mm"
+      },
+      "options": [
+        {
+          "ua": "7.62×51 мм",
+          "en": "7.62×51 mm"
+        },
+        {
+          "ua": "5.56×45 мм",
+          "en": "5.56×45 mm"
+        },
+        {
+          "ua": "7.62×39 мм",
+          "en": "7.62×39 mm"
+        },
+        {
+          "ua": "5.45×39 мм",
+          "en": "5.45×39 mm"
+        }
+      ]
+    },
+    {
+      "weaponId": "mrad",
+      "cat": "rifles",
+      "q": {
+        "ua": "Яка прицільна дальність у гвинтівки Barrett MRAD?",
+        "en": "What is the effective range of the Barrett MRAD?"
+      },
+      "answer": {
+        "ua": "1500 м",
+        "en": "1500 m"
+      },
+      "options": [
+        {
+          "ua": "1500 м",
+          "en": "1500 m"
+        },
+        {
+          "ua": "800 м",
+          "en": "800 m"
+        },
+        {
+          "ua": "1000 м",
+          "en": "1000 m"
+        },
+        {
+          "ua": "2000 м",
+          "en": "2000 m"
+        }
+      ]
+    },
+    {
+      "weaponId": "m1garand",
+      "cat": "rifles",
+      "q": {
+        "ua": "Яка місткість магазина (пачки) у гвинтівки M1 Garand?",
+        "en": "What is the en-bloc clip capacity of the M1 Garand?"
+      },
+      "answer": {
+        "ua": "8 (пачка)",
+        "en": "8 (en-bloc clip)"
+      },
+      "options": [
+        {
+          "ua": "8 (пачка)",
+          "en": "8 (en-bloc clip)"
+        },
+        {
+          "ua": "5",
+          "en": "5"
+        },
+        {
+          "ua": "10",
+          "en": "10"
+        },
+        {
+          "ua": "20",
+          "en": "20"
+        }
+      ]
+    }
+  ],
+  8: [
+    {
+      "weaponId": "m2browning",
+      "cat": "mg",
+      "q": {
+        "ua": "Яка маса тіла кулемета M2 Browning?",
+        "en": "What is the weight of the M2 Browning heavy machine gun?"
+      },
+      "answer": {
+        "ua": "38 кг",
+        "en": "38 kg"
+      },
+      "options": [
+        {
+          "ua": "38 кг",
+          "en": "38 kg"
+        },
+        {
+          "ua": "12.5 кг",
+          "en": "12.5 kg"
+        },
+        {
+          "ua": "25 кг",
+          "en": "25 kg"
+        },
+        {
+          "ua": "64.3 кг",
+          "en": "64.3 kg"
+        }
+      ]
+    },
+    {
+      "weaponId": "mg42",
+      "cat": "mg",
+      "q": {
+        "ua": "Яка скорострільність у кулемета MG 42?",
+        "en": "What is the rate of fire of the MG 42?"
+      },
+      "answer": {
+        "ua": "1200–1500/хв",
+        "en": "1200–1500 rpm"
+      },
+      "options": [
+        {
+          "ua": "1200–1500/хв",
+          "en": "1200–1500 rpm"
+        },
+        {
+          "ua": "550–650/хв",
+          "en": "550–650 rpm"
+        },
+        {
+          "ua": "700–800/хв",
+          "en": "700–800 rpm"
+        },
+        {
+          "ua": "850–950/хв",
+          "en": "850–950 rpm"
+        }
+      ]
+    },
+    {
+      "weaponId": "toz106",
+      "cat": "shotguns",
+      "q": {
+        "ua": "Який калібр у компактної рушниці ТОЗ-106?",
+        "en": "What is the caliber of the compact TOZ-106 shotgun?"
+      },
+      "answer": {
+        "ua": "20/70",
+        "en": "20/70"
+      },
+      "options": [
+        {
+          "ua": "20/70",
+          "en": "20/70"
+        },
+        {
+          "ua": "12/70",
+          "en": "12/70"
+        },
+        {
+          "ua": "16/70",
+          "en": "16/70"
+        },
+        {
+          "ua": ".410",
+          "en": ".410"
+        }
+      ]
+    },
+    {
+      "weaponId": "ksg",
+      "cat": "shotguns",
+      "q": {
+        "ua": "Яка місткість магазинів у рушниці Kel-Tec KSG?",
+        "en": "What is the total magazine capacity of the Kel-Tec KSG?"
+      },
+      "answer": {
+        "ua": "7+7+1",
+        "en": "7+7+1"
+      },
+      "options": [
+        {
+          "ua": "7+7+1",
+          "en": "7+7+1"
+        },
+        {
+          "ua": "5+1",
+          "en": "5+1"
+        },
+        {
+          "ua": "8+1",
+          "en": "8+1"
+        },
+        {
+          "ua": "4+4+1",
+          "en": "4+4+1"
+        }
+      ]
+    },
+    {
+      "weaponId": "dshkm",
+      "cat": "mg",
+      "q": {
+        "ua": "Яка прицільна дальність у великокаліберного кулемета ДШКМ?",
+        "en": "What is the effective range of the DShKM heavy machine gun?"
+      },
+      "answer": {
+        "ua": "2000 м",
+        "en": "2000 m"
+      },
+      "options": [
+        {
+          "ua": "2000 м",
+          "en": "2000 m"
+        },
+        {
+          "ua": "800 м",
+          "en": "800 m"
+        },
+        {
+          "ua": "1200 м",
+          "en": "1200 m"
+        },
+        {
+          "ua": "1500 м",
+          "en": "1500 m"
+        }
+      ]
+    }
+  ],
+  9: [
+    {
+      "weaponId": "ags17",
+      "cat": "gl",
+      "q": {
+        "ua": "Яка прицільна дальність у гранатомета АГС-17 «Полум'я»?",
+        "en": "What is the effective range of the AGS-17 Plamya?"
+      },
+      "answer": {
+        "ua": "1700 м",
+        "en": "1700 m"
+      },
+      "options": [
+        {
+          "ua": "1700 м",
+          "en": "1700 m"
+        },
+        {
+          "ua": "400 м",
+          "en": "400 m"
+        },
+        {
+          "ua": "800 м",
+          "en": "800 m"
+        },
+        {
+          "ua": "1000 м",
+          "en": "1000 m"
+        }
+      ]
+    },
+    {
+      "weaponId": "mk19",
+      "cat": "gl",
+      "q": {
+        "ua": "Який калібр використовує автоматичний гранатомет Mk 19?",
+        "en": "What caliber does the Mk 19 automatic grenade launcher fire?"
+      },
+      "answer": {
+        "ua": "40×53 мм",
+        "en": "40×53 mm"
+      },
+      "options": [
+        {
+          "ua": "40×53 мм",
+          "en": "40×53 mm"
+        },
+        {
+          "ua": "40×46 мм",
+          "en": "40×46 mm"
+        },
+        {
+          "ua": "30×29 мм",
+          "en": "30×29 mm"
+        },
+        {
+          "ua": "84 мм",
+          "en": "84 mm"
+        }
+      ]
+    },
+    {
+      "weaponId": "rg6",
+      "cat": "gl",
+      "q": {
+        "ua": "Яка місткість барабана у гранатомета РГ-6 «Гном»?",
+        "en": "What is the cylinder capacity of the RG-6 grenade launcher?"
+      },
+      "answer": {
+        "ua": "6",
+        "en": "6"
+      },
+      "options": [
+        {
+          "ua": "6",
+          "en": "6"
+        },
+        {
+          "ua": "4",
+          "en": "4"
+        },
+        {
+          "ua": "8",
+          "en": "8"
+        },
+        {
+          "ua": "10",
+          "en": "10"
+        }
+      ]
+    },
+    {
+      "weaponId": "at4",
+      "cat": "gl",
+      "q": {
+        "ua": "Яка початкова швидкість гранати у гранатомета AT4?",
+        "en": "What is the muzzle velocity of the AT4 launcher?"
+      },
+      "answer": {
+        "ua": "290 м/с",
+        "en": "290 m/s"
+      },
+      "options": [
+        {
+          "ua": "290 м/с",
+          "en": "290 m/s"
+        },
+        {
+          "ua": "76 м/с",
+          "en": "76 m/s"
+        },
+        {
+          "ua": "140 м/с",
+          "en": "140 m/s"
+        },
+        {
+          "ua": "200 м/с",
+          "en": "200 m/s"
+        }
+      ]
+    },
+    {
+      "weaponId": "rpg18",
+      "cat": "gl",
+      "q": {
+        "ua": "Яка маса у одноразового гранатомета РПГ-18 «Муха»?",
+        "en": "What is the weight of the RPG-18 Mukha disposable launcher?"
+      },
+      "answer": {
+        "ua": "2.6 кг",
+        "en": "2.6 kg"
+      },
+      "options": [
+        {
+          "ua": "2.6 кг",
+          "en": "2.6 kg"
+        },
+        {
+          "ua": "4.5 кг",
+          "en": "4.5 kg"
+        },
+        {
+          "ua": "6.3 кг",
+          "en": "6.3 kg"
+        },
+        {
+          "ua": "8.2 кг",
+          "en": "8.2 kg"
+        }
+      ]
+    }
+  ],
+  10: [
+    {
+      "weaponId": "m67",
+      "cat": "grenades",
+      "q": {
+        "ua": "Який час сповільнення запалу у гранати M67?",
+        "en": "What is the fuse delay of the M67 grenade?"
+      },
+      "answer": {
+        "ua": "4–5 с",
+        "en": "4–5 s"
+      },
+      "options": [
+        {
+          "ua": "4–5 с",
+          "en": "4–5 s"
+        },
+        {
+          "ua": "1.2–2 с",
+          "en": "1.2–2 s"
+        },
+        {
+          "ua": "3.2–4.2 с",
+          "en": "3.2–4.2 s"
+        },
+        {
+          "ua": "6–7 с",
+          "en": "6–7 s"
+        }
+      ]
+    },
+    {
+      "weaponId": "m18a1",
+      "cat": "mines",
+      "q": {
+        "ua": "Яка маса вибухової речовини у міни M18A1 Claymore?",
+        "en": "What is the explosive mass of the M18A1 Claymore mine?"
+      },
+      "answer": {
+        "ua": "0.68 кг (C4)",
+        "en": "0.68 kg (C4)"
+      },
+      "options": [
+        {
+          "ua": "0.68 кг (C4)",
+          "en": "0.68 kg (C4)"
+        },
+        {
+          "ua": "0.2 кг (тротил)",
+          "en": "0.2 kg (TNT)"
+        },
+        {
+          "ua": "1.8 кг (ТГ-40)",
+          "en": "1.8 kg (TG-40)"
+        },
+        {
+          "ua": "6.2 кг (ПВВ-4)",
+          "en": "6.2 kg (PVV-4)"
+        }
+      ]
+    },
+    {
+      "weaponId": "mon90",
+      "cat": "mines",
+      "q": {
+        "ua": "Який радіус ураження у спрямованої міни МОН-90?",
+        "en": "What is the lethal range of the MON-90 directional mine?"
+      },
+      "answer": {
+        "ua": "90/99 м",
+        "en": "90/99 m"
+      },
+      "options": [
+        {
+          "ua": "90/99 м",
+          "en": "90/99 m"
+        },
+        {
+          "ua": "25 м",
+          "en": "25 m"
+        },
+        {
+          "ua": "50–58 м",
+          "en": "50–58 m"
+        },
+        {
+          "ua": "150 м",
+          "en": "150 m"
+        }
+      ]
+    },
+    {
+      "weaponId": "m19",
+      "cat": "mines",
+      "q": {
+        "ua": "Яке зусилля спрацювання у протитанкової міни M19?",
+        "en": "What is the activation force of the M19 anti-tank mine?"
+      },
+      "answer": {
+        "ua": "136–227 кгс",
+        "en": "136–227 kgf"
+      },
+      "options": [
+        {
+          "ua": "136–227 кгс",
+          "en": "136–227 kgf"
+        },
+        {
+          "ua": "5–25 кгс",
+          "en": "5–25 kgf"
+        },
+        {
+          "ua": "50–80 кгс",
+          "en": "50–80 kgf"
+        },
+        {
+          "ua": "350–500 кгс",
+          "en": "350–500 kgf"
+        }
+      ]
+    },
+    {
+      "weaponId": "pfm1",
+      "cat": "mines",
+      "q": {
+        "ua": "Яка маса у протипіхотної міни ПФМ-1 («Пелюстка»)?",
+        "en": "What is the weight of the PFM-1 ('Butterfly') mine?"
+      },
+      "answer": {
+        "ua": "75 г",
+        "en": "75 g"
+      },
+      "options": [
+        {
+          "ua": "75 г",
+          "en": "75 g"
+        },
+        {
+          "ua": "130 г",
+          "en": "130 g"
+        },
+        {
+          "ua": "300 г",
+          "en": "300 g"
+        },
+        {
+          "ua": "550 г",
+          "en": "550 g"
         }
       ]
     }
@@ -13614,9 +14448,793 @@ const QUIZ_HIST_LEVELS = {
         }
       ]
     }
+  ],
+  "6": [
+    {
+      "weaponId": "mp18",
+      "cat": "smg",
+      "showImg": true,
+      "q": {
+        "ua": "Хто розробив перший у світі масовий пістолет-кулемет MP 18?",
+        "en": "Who designed the MP 18, the world's first mass-produced submachine gun?"
+      },
+      "answer": {
+        "ua": "Гуго Шмайссер",
+        "en": "Hugo Schmeisser"
+      },
+      "options": [
+        {
+          "ua": "Гуго Шмайссер",
+          "en": "Hugo Schmeisser"
+        },
+        {
+          "ua": "Генріх Фольмер",
+          "en": "Heinrich Vollmer"
+        },
+        {
+          "ua": "Георг Люгер",
+          "en": "Georg Luger"
+        },
+        {
+          "ua": "Джон Томпсон",
+          "en": "John Thompson"
+        }
+      ]
+    },
+    {
+      "weaponId": "leeenfield",
+      "cat": "rifles",
+      "showImg": true,
+      "q": {
+        "ua": "Скільки прицільних пострілів за 60 секунд робили британські стрільці з Lee-Enfield у вправі «Божевільна хвилина»?",
+        "en": "How many aimed shots in 60 seconds could trained British riflemen achieve with the Lee-Enfield in the 'Mad Minute'?"
+      },
+      "answer": {
+        "ua": "30–38",
+        "en": "30–38"
+      },
+      "options": [
+        {
+          "ua": "30–38",
+          "en": "30–38"
+        },
+        {
+          "ua": "10–15",
+          "en": "10–15"
+        },
+        {
+          "ua": "18–22",
+          "en": "18–22"
+        },
+        {
+          "ua": "50–60",
+          "en": "50–60"
+        }
+      ]
+    },
+    {
+      "weaponId": "browninga5",
+      "cat": "shotguns",
+      "showImg": false,
+      "q": {
+        "ua": "Яка рушниця стала першою у світі комерційно успішною самозарядною рушницею та випускалася майже ціле століття (до 1998 р.)?",
+        "en": "Which shotgun became the world's first commercially successful semi-automatic shotgun and stayed in production until 1998?"
+      },
+      "answer": {
+        "ua": "Browning Auto-5",
+        "en": "Browning Auto-5"
+      },
+      "options": [
+        {
+          "ua": "Browning Auto-5",
+          "en": "Browning Auto-5"
+        },
+        {
+          "ua": "Winchester Model 1897",
+          "en": "Winchester Model 1897"
+        },
+        {
+          "ua": "Remington 1100",
+          "en": "Remington 1100"
+        },
+        {
+          "ua": "Ithaca 37",
+          "en": "Ithaca 37"
+        }
+      ]
+    },
+    {
+      "weaponId": "nagan1895",
+      "cat": "pistols",
+      "showImg": false,
+      "q": {
+        "ua": "Який револьвер завдяки механізму обтюрації (насування барабана на ствол) дозволяв ефективно встановлювати глушник («Браміт»)?",
+        "en": "Which revolver used a gas-seal mechanism (pushing the cylinder forward) that allowed effective suppressor mounting ('Bramit')?"
+      },
+      "answer": {
+        "ua": "Револьвер Нагана (зр. 1895 р.)",
+        "en": "Nagant M1895"
+      },
+      "options": [
+        {
+          "ua": "Револьвер Нагана (зр. 1895 р.)",
+          "en": "Nagant M1895"
+        },
+        {
+          "ua": "Colt Python",
+          "en": "Colt Python"
+        },
+        {
+          "ua": "Smith & Wesson Model 29",
+          "en": "Smith & Wesson Model 29"
+        },
+        {
+          "ua": "Mauser C96",
+          "en": "Mauser C96"
+        }
+      ]
+    },
+    {
+      "weaponId": "m1903",
+      "cat": "rifles",
+      "showImg": false,
+      "q": {
+        "ua": "За конструкцію якої гвинтівки уряд США виплачував патентні відрахування німецькій фірмі Mauser?",
+        "en": "For which rifle design did the US government pay patent royalties to the German firm Mauser?"
+      },
+      "answer": {
+        "ua": "Springfield M1903",
+        "en": "Springfield M1903"
+      },
+      "options": [
+        {
+          "ua": "Springfield M1903",
+          "en": "Springfield M1903"
+        },
+        {
+          "ua": "M1 Garand",
+          "en": "M1 Garand"
+        },
+        {
+          "ua": "M1 Carbine",
+          "en": "M1 Carbine"
+        },
+        {
+          "ua": "Lee-Enfield No. 4 Mk I",
+          "en": "Lee-Enfield No. 4 Mk I"
+        }
+      ]
+    }
+  ],
+  "7": [
+    {
+      "weaponId": "mg42",
+      "cat": "mg",
+      "showImg": true,
+      "q": {
+        "ua": "Яке прізвисько солдати союзників дали кулемету MG 42 через його шалену скорострільність?",
+        "en": "What nickname did Allied soldiers give the MG 42 due to its blistering rate of fire?"
+      },
+      "answer": {
+        "ua": "«Пила Гітлера»",
+        "en": "'Hitler's Buzzsaw'"
+      },
+      "options": [
+        {
+          "ua": "«Пила Гітлера»",
+          "en": "'Hitler's Buzzsaw'"
+        },
+        {
+          "ua": "«Окопна мітла»",
+          "en": "'Trench Broom'"
+        },
+        {
+          "ua": "«Свиня»",
+          "en": "'The Pig'"
+        },
+        {
+          "ua": "«Маслянка»",
+          "en": "'Grease Gun'"
+        }
+      ]
+    },
+    {
+      "weaponId": "stenmk2",
+      "cat": "smg",
+      "showImg": true,
+      "q": {
+        "ua": "Після якої події Другої світової війни Велика Британія терміново створила дешевий ПП Sten Mk II?",
+        "en": "After which WWII event did Britain urgently develop the inexpensive Sten Mk II SMG?"
+      },
+      "answer": {
+        "ua": "Евакуація з Дюнкерка",
+        "en": "Evacuation of Dunkirk"
+      },
+      "options": [
+        {
+          "ua": "Евакуація з Дюнкерка",
+          "en": "Evacuation of Dunkirk"
+        },
+        {
+          "ua": "Висадка в Нормандії",
+          "en": "Normandy landings"
+        },
+        {
+          "ua": "Битва за Британію",
+          "en": "Battle of Britain"
+        },
+        {
+          "ua": "Північноафриканська кампанія",
+          "en": "North African campaign"
+        }
+      ]
+    },
+    {
+      "weaponId": "m3greasegun",
+      "cat": "smg",
+      "showImg": false,
+      "q": {
+        "ua": "Який дешевий штампований ПП часів ДСВ служив танкістам США аж до війни в Перській затоці (1991)?",
+        "en": "Which inexpensive stamped WWII SMG remained in service with US tank crews until the 1991 Gulf War?"
+      },
+      "answer": {
+        "ua": "M3 «Grease Gun»",
+        "en": "M3 'Grease Gun'"
+      },
+      "options": [
+        {
+          "ua": "M3 «Grease Gun»",
+          "en": "M3 'Grease Gun'"
+        },
+        {
+          "ua": "Thompson M1928A1 / M1A1",
+          "en": "Thompson M1928A1 / M1A1"
+        },
+        {
+          "ua": "Sterling L2A3",
+          "en": "Sterling L2A3"
+        },
+        {
+          "ua": "Sten Mk II",
+          "en": "Sten Mk II"
+        }
+      ]
+    },
+    {
+      "weaponId": "hipower",
+      "cat": "pistols",
+      "showImg": false,
+      "q": {
+        "ua": "Який пістолет став першим масовим армійським пістолетом із дворядним магазином на 13 набоїв і використовувався обома сторонами в ДСВ?",
+        "en": "Which pistol was the first mass-issued military sidearm with a 13-round double-stack magazine and saw use by both sides in WWII?"
+      },
+      "answer": {
+        "ua": "Browning Hi-Power",
+        "en": "Browning Hi-Power"
+      },
+      "options": [
+        {
+          "ua": "Browning Hi-Power",
+          "en": "Browning Hi-Power"
+        },
+        {
+          "ua": "Walther P38",
+          "en": "Walther P38"
+        },
+        {
+          "ua": "Colt M1911",
+          "en": "Colt M1911"
+        },
+        {
+          "ua": "Пістолет ТТ",
+          "en": "TT-33 Pistol"
+        }
+      ]
+    },
+    {
+      "weaponId": "rg42",
+      "cat": "grenades",
+      "showImg": false,
+      "q": {
+        "ua": "Яку масову радянську наступальну гранату 1942 року могли штампувати навіть на звичайних консервних заводах?",
+        "en": "Which mass-produced 1942 Soviet offensive grenade had a simple body that could be manufactured at ordinary canning factories?"
+      },
+      "answer": {
+        "ua": "РГ-42",
+        "en": "RG-42"
+      },
+      "options": [
+        {
+          "ua": "РГ-42",
+          "en": "RG-42"
+        },
+        {
+          "ua": "Ф-1",
+          "en": "F-1"
+        },
+        {
+          "ua": "РГД-5",
+          "en": "RGD-5"
+        },
+        {
+          "ua": "РГО",
+          "en": "RGO"
+        }
+      ]
+    }
+  ],
+  "8": [
+    {
+      "weaponId": "m60",
+      "cat": "mg",
+      "showImg": true,
+      "q": {
+        "ua": "Конструктивні ідеї яких двох німецьких систем поєднав американський кулемет M60?",
+        "en": "Which two WWII German weapon designs inspired the American M60 machine gun?"
+      },
+      "answer": {
+        "ua": "FG 42 і MG 42",
+        "en": "FG 42 and MG 42"
+      },
+      "options": [
+        {
+          "ua": "FG 42 і MG 42",
+          "en": "FG 42 and MG 42"
+        },
+        {
+          "ua": "MG 34 і StG 44",
+          "en": "MG 34 and StG 44"
+        },
+        {
+          "ua": "MP 40 і Kar98k",
+          "en": "MP 40 and Kar98k"
+        },
+        {
+          "ua": "MG 3 і HK G3",
+          "en": "MG 3 and HK G3"
+        }
+      ]
+    },
+    {
+      "weaponId": "m16a1",
+      "cat": "assault",
+      "showImg": true,
+      "q": {
+        "ua": "У якому незвичному форматі випустили інструкцію з догляду та чищення для гвинтівки M16A1 у В'єтнамі?",
+        "en": "In what unusual format was the maintenance and cleaning manual issued for the M16A1 in Vietnam?"
+      },
+      "answer": {
+        "ua": "Інструкція у вигляді коміксу",
+        "en": "Comic-book manual"
+      },
+      "options": [
+        {
+          "ua": "Інструкція у вигляді коміксу",
+          "en": "Comic-book manual"
+        },
+        {
+          "ua": "Пластикова картка на ремені",
+          "en": "Laminated sling card"
+        },
+        {
+          "ua": "Відеокасета VHS",
+          "en": "VHS training tape"
+        },
+        {
+          "ua": "Вигравіювана на прикладі схема",
+          "en": "Diagram engraved on the stock"
+        }
+      ]
+    },
+    {
+      "weaponId": "m79",
+      "cat": "gl",
+      "showImg": false,
+      "q": {
+        "ua": "Який однозарядний 40-мм гранатомет часів В'єтнаму прозвали «Thumper» або «Blooper» за характерний звук пострілу?",
+        "en": "Which Vietnam-era single-shot 40 mm grenade launcher earned the nicknames 'Thumper' and 'Blooper'?"
+      },
+      "answer": {
+        "ua": "M79",
+        "en": "M79"
+      },
+      "options": [
+        {
+          "ua": "M79",
+          "en": "M79"
+        },
+        {
+          "ua": "M203",
+          "en": "M203"
+        },
+        {
+          "ua": "M320",
+          "en": "M320"
+        },
+        {
+          "ua": "Mk 19",
+          "en": "Mk 19"
+        }
+      ]
+    },
+    {
+      "weaponId": "mk19",
+      "cat": "gl",
+      "showImg": false,
+      "q": {
+        "ua": "Для озброєння яких сил США спершу розробили автоматичний гранатомет Mk 19 під час війни у В'єтнамі?",
+        "en": "For which US platform was the Mk 19 automatic grenade launcher originally developed during the Vietnam War?"
+      },
+      "answer": {
+        "ua": "Річкові патрульні катери ВМС",
+        "en": "US Navy river patrol boats"
+      },
+      "options": [
+        {
+          "ua": "Річкові патрульні катери ВМС",
+          "en": "US Navy river patrol boats"
+        },
+        {
+          "ua": "Ударні вертольоти",
+          "en": "Attack helicopters"
+        },
+        {
+          "ua": "Танкові підрозділи",
+          "en": "Main battle tanks"
+        },
+        {
+          "ua": "Повітряно-десантні війська",
+          "en": "Airborne troops"
+        }
+      ]
+    },
+    {
+      "weaponId": "rpg18",
+      "cat": "gl",
+      "showImg": false,
+      "q": {
+        "ua": "Під впливом якого трофейного американського гранатомета з В'єтнаму створили радянський РПГ-18 «Муха»?",
+        "en": "Which captured US launcher from Vietnam inspired the Soviet RPG-18 Mukha?"
+      },
+      "answer": {
+        "ua": "M72 LAW",
+        "en": "M72 LAW"
+      },
+      "options": [
+        {
+          "ua": "M72 LAW",
+          "en": "M72 LAW"
+        },
+        {
+          "ua": "AT4",
+          "en": "AT4"
+        },
+        {
+          "ua": "M79",
+          "en": "M79"
+        },
+        {
+          "ua": "Carl Gustaf M3 / M4",
+          "en": "Carl Gustaf M3 / M4"
+        }
+      ]
+    }
+  ],
+  "9": [
+    {
+      "weaponId": "f1",
+      "cat": "grenades",
+      "showImg": true,
+      "q": {
+        "ua": "На основі гранати якої країни часів Першої світової війни створили радянську Ф-1?",
+        "en": "Which country's WWI grenade served as the basis for the Soviet F-1?"
+      },
+      "answer": {
+        "ua": "Франція (F1)",
+        "en": "France (F1)"
+      },
+      "options": [
+        {
+          "ua": "Франція (F1)",
+          "en": "France (F1)"
+        },
+        {
+          "ua": "Німеччина",
+          "en": "Germany"
+        },
+        {
+          "ua": "США",
+          "en": "USA"
+        },
+        {
+          "ua": "Велика Британія",
+          "en": "United Kingdom"
+        }
+      ]
+    },
+    {
+      "weaponId": "rgo",
+      "cat": "grenades",
+      "showImg": true,
+      "q": {
+        "ua": "Для яких умов бою спеціально створили ударно-дистанційний запал УДЗ у гранати РГО?",
+        "en": "For which combat environment was the UDZ impact/delay fuze of the RGO specifically developed?"
+      },
+      "answer": {
+        "ua": "Бої в горах (зокрема в Афганістані)",
+        "en": "Mountain warfare (incl. Afghanistan)"
+      },
+      "options": [
+        {
+          "ua": "Бої в горах (зокрема в Афганістані)",
+          "en": "Mountain warfare (incl. Afghanistan)"
+        },
+        {
+          "ua": "Морські десантні операції",
+          "en": "Amphibious landings"
+        },
+        {
+          "ua": "Штурм підземних тунелів",
+          "en": "Tunnel clearing"
+        },
+        {
+          "ua": "Зимові бої за −40 °C",
+          "en": "Arctic warfare at −40 °C"
+        }
+      ]
+    },
+    {
+      "weaponId": "pfm1",
+      "cat": "mines",
+      "showImg": false,
+      "q": {
+        "ua": "З якої американської міни часів В'єтнаму скопіювали радянську ПФМ-1 («Пелюстка»)?",
+        "en": "Which Vietnam-era US mine was copied to create the Soviet PFM-1 ('Butterfly')?"
+      },
+      "answer": {
+        "ua": "BLU-43 Dragontooth",
+        "en": "BLU-43 Dragontooth"
+      },
+      "options": [
+        {
+          "ua": "BLU-43 Dragontooth",
+          "en": "BLU-43 Dragontooth"
+        },
+        {
+          "ua": "M18A1 Claymore",
+          "en": "M18A1 Claymore"
+        },
+        {
+          "ua": "M14 (Міна)",
+          "en": "M14 (Mine)"
+        },
+        {
+          "ua": "M19",
+          "en": "M19"
+        }
+      ]
+    },
+    {
+      "weaponId": "pmn1",
+      "cat": "mines",
+      "showImg": false,
+      "q": {
+        "ua": "Яку радянську протипіхотну міну сапери прозвали «Чорна вдова» через масивний заряд у 200 г тротилу?",
+        "en": "Which Soviet anti-personnel mine with a massive 200 g TNT charge was nicknamed the 'Black Widow' by deminers?"
+      },
+      "answer": {
+        "ua": "ПМН-1 (ПМН)",
+        "en": "PMN-1 (PMN)"
+      },
+      "options": [
+        {
+          "ua": "ПМН-1 (ПМН)",
+          "en": "PMN-1 (PMN)"
+        },
+        {
+          "ua": "ПМН-4",
+          "en": "PMN-4"
+        },
+        {
+          "ua": "ПОМ-2",
+          "en": "POM-2"
+        },
+        {
+          "ua": "ПФМ-1 («Пелюстка»)",
+          "en": "PFM-1 ('Butterfly')"
+        }
+      ]
+    },
+    {
+      "weaponId": "m67",
+      "cat": "grenades",
+      "showImg": false,
+      "q": {
+        "ua": "Яке прізвисько отримала американська сферична граната M67 за свою форму та розмір?",
+        "en": "What nickname did the spherical US M67 grenade earn for its shape and size?"
+      },
+      "answer": {
+        "ua": "«Baseball»",
+        "en": "'Baseball'"
+      },
+      "options": [
+        {
+          "ua": "«Baseball»",
+          "en": "'Baseball'"
+        },
+        {
+          "ua": "«Pineapple»",
+          "en": "'Pineapple'"
+        },
+        {
+          "ua": "«Lemon»",
+          "en": "'Lemon'"
+        },
+        {
+          "ua": "«Egg»",
+          "en": "'Egg'"
+        }
+      ]
+    }
+  ],
+  "10": [
+    {
+      "weaponId": "alligator",
+      "cat": "rifles",
+      "showImg": true,
+      "q": {
+        "ua": "Яка харківська компанія розробила українську великокаліберну гвинтівку Snipex Alligator?",
+        "en": "Which Kharkiv-based company developed Ukraine's Snipex Alligator anti-materiel rifle?"
+      },
+      "answer": {
+        "ua": "XADO-Holding",
+        "en": "XADO-Holding"
+      },
+      "options": [
+        {
+          "ua": "XADO-Holding",
+          "en": "XADO-Holding"
+        },
+        {
+          "ua": "НВО «Форт»",
+          "en": "RPC Fort"
+        },
+        {
+          "ua": "Zbroyar",
+          "en": "Zbroyar"
+        },
+        {
+          "ua": "«ІнтерПроІнвест»",
+          "en": "InterProInvest"
+        }
+      ]
+    },
+    {
+      "weaponId": "malyuk",
+      "cat": "assault",
+      "showImg": true,
+      "q": {
+        "ua": "На базі механіки якого автомата створили українську булл-пап гвинтівку Вулкан-М («Малюк»)?",
+        "en": "Which rifle's proven action was deeply converted to build Ukraine's Malyuk (Vulcan-M) bullpup?"
+      },
+      "answer": {
+        "ua": "АК-74 / АКМ",
+        "en": "AK-74 / AKM"
+      },
+      "options": [
+        {
+          "ua": "АК-74 / АКМ",
+          "en": "AK-74 / AKM"
+        },
+        {
+          "ua": "AR-15 / M4",
+          "en": "AR-15 / M4"
+        },
+        {
+          "ua": "CZ Bren 2",
+          "en": "CZ Bren 2"
+        },
+        {
+          "ua": "FN F2000",
+          "en": "FN F2000"
+        }
+      ]
+    },
+    {
+      "weaponId": "awm",
+      "cat": "rifles",
+      "showImg": false,
+      "q": {
+        "ua": "Яка снайперська гвинтівка (у версії L115A3) у 2009 році встановила рекорд підтвердженого пострілу в Афганістані (2475 м)?",
+        "en": "Which sniper rifle (as the L115A3) set the 2009 confirmed sniper kill record of 2,475 m in Afghanistan?"
+      },
+      "answer": {
+        "ua": "Accuracy International AWM (L115A3)",
+        "en": "Accuracy International AWM (L115A3)"
+      },
+      "options": [
+        {
+          "ua": "Accuracy International AWM (L115A3)",
+          "en": "Accuracy International AWM (L115A3)"
+        },
+        {
+          "ua": "Barrett M82A1",
+          "en": "Barrett M82A1"
+        },
+        {
+          "ua": "Sako TRG-42",
+          "en": "Sako TRG-42"
+        },
+        {
+          "ua": "Remington M24",
+          "en": "Remington M24"
+        }
+      ]
+    },
+    {
+      "weaponId": "hk416",
+      "cat": "assault",
+      "showImg": false,
+      "q": {
+        "ua": "На прохання якого американського спецпідрозділу Heckler & Koch розробила штурмову гвинтівку HK416?",
+        "en": "At the request of which US special operations unit did Heckler & Koch develop the HK416?"
+      },
+      "answer": {
+        "ua": "Delta Force",
+        "en": "Delta Force"
+      },
+      "options": [
+        {
+          "ua": "Delta Force",
+          "en": "Delta Force"
+        },
+        {
+          "ua": "82-га повітряно-десантна дивізія",
+          "en": "82nd Airborne Division"
+        },
+        {
+          "ua": "SWAT поліції Лос-Анджелеса",
+          "en": "LAPD SWAT"
+        },
+        {
+          "ua": "Національна гвардія США",
+          "en": "US National Guard"
+        }
+      ]
+    },
+    {
+      "weaponId": "nlaw",
+      "cat": "gl",
+      "showImg": false,
+      "q": {
+        "ua": "Які дві країни спільно розробили переносний протитанковий комплекс NLAW?",
+        "en": "Which two countries jointly developed the NLAW portable anti-tank system?"
+      },
+      "answer": {
+        "ua": "Швеція та Велика Британія",
+        "en": "Sweden and the UK"
+      },
+      "options": [
+        {
+          "ua": "Швеція та Велика Британія",
+          "en": "Sweden and the UK"
+        },
+        {
+          "ua": "США та Німеччина",
+          "en": "USA and Germany"
+        },
+        {
+          "ua": "Франція та Італія",
+          "en": "France and Italy"
+        },
+        {
+          "ua": "Польща та Чехія",
+          "en": "Poland and Czechia"
+        }
+      ]
+    }
   ]
 };
-
 function safeGetJson(key, fallback) {
   try {
     const raw = localStorage.getItem(key);
@@ -13644,12 +15262,12 @@ const RANKS_CONFIG = [
   { id: "recruit", min: 0, img: null, name: { ua: "Рекрут", en: "Recruit" } },
   { id: "private", min: 5, img: "assets/images/ranks/rank_1.png", name: { ua: "Солдат", en: "Private" } },
   { id: "corporal", min: 10, img: "assets/images/ranks/rank_2.png", name: { ua: "Молодший сержант", en: "Corporal" } },
-  { id: "sergeant", min: 15, img: "assets/images/ranks/rank_3.png", name: { ua: "Сержант", en: "Sergeant" } },
-  { id: "staff_sgt", min: 20, img: "assets/images/ranks/rank_4.png", name: { ua: "Штаб-сержант", en: "Staff Sergeant" } },
-  { id: "master_sgt", min: 25, img: "assets/images/ranks/rank_5.png", name: { ua: "Майстер-сержант", en: "Master Sergeant" } }
+  { id: "sergeant", min: 20, img: "assets/images/ranks/rank_3.png", name: { ua: "Сержант", en: "Sergeant" } },
+  { id: "staff_sgt", min: 30, img: "assets/images/ranks/rank_4.png", name: { ua: "Штаб-сержант", en: "Staff Sergeant" } },
+  { id: "master_sgt", min: 40, img: "assets/images/ranks/rank_5.png", name: { ua: "Майстер-сержант", en: "Master Sergeant" } }
 ];
 
-const QUIZ_EXAM_LEVELS = { 1: true, 2: true, 3: true, 4: true, 5: true };
+const QUIZ_EXAM_LEVELS = { 1: true, 2: true, 3: true, 4: true, 5: true, 6: true, 7: true, 8: true, 9: true, 10: true };
 
 function getTotalCompletedLevels() {
   return completedLevels.length + completedTthLevels.length + completedHistLevels.length + completedExamLevels.length;
@@ -13669,7 +15287,7 @@ function getRankInfo() {
 }
 
 function getExamBaseProgress() {
-  const base = [1, 2, 3, 4, 5];
+  const base = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
   const sil = base.filter(n => completedLevels.includes(n)).length;
   const tth = base.filter(n => completedTthLevels.includes(n)).length;
   const hist = base.filter(n => completedHistLevels.includes(n)).length;
@@ -13677,16 +15295,28 @@ function getExamBaseProgress() {
 }
 
 function isExamUnlocked() {
-  return getExamBaseProgress() >= 15;
+  return getExamBaseProgress() >= 30;
 }
 
 function buildExamQuestions() {
+  const pickUnique = (pool, count, usedIds) => {
+    const out = [];
+    for (const q of shuffleArray(pool)) {
+      const wid = q.weaponId || q.answerId;
+      if (wid && usedIds.has(wid)) continue;
+      out.push(q);
+      if (wid) usedIds.add(wid);
+      if (out.length >= count) break;
+    }
+    return out;
+  };
+  const used = new Set();
   const allSil = Object.values(QUIZ_LEVELS).flat().map(q => ({ ...q, subMode: "sil" }));
   const allTth = Object.values(QUIZ_TTH_LEVELS).flat().map(q => ({ ...q, subMode: "tth" }));
   const allHist = Object.values(QUIZ_HIST_LEVELS).flat().map(q => ({ ...q, subMode: "hist" }));
-  const pickSil = shuffleArray(allSil).slice(0, 3);
-  const pickTth = shuffleArray(allTth).slice(0, 4);
-  const pickHist = shuffleArray(allHist).slice(0, 3);
+  const pickSil = pickUnique(allSil, 3, used);
+  const pickTth = pickUnique(allTth, 4, used);
+  const pickHist = pickUnique(allHist, 3, used);
   return shuffleArray([...pickSil, ...pickTth, ...pickHist]);
 }
 
@@ -14106,8 +15736,9 @@ function renderQuiz() {
       const isUnlocked = hasLevel && (i === 1 || doneList.includes(i - 1));
       const cls = done ? "done" : (isUnlocked ? "open" : "locked");
       const badge = done ? qt.done : (isUnlocked ? qt.open : (hasLevel ? qt.lockedPrev.replace("{n}", i - 1) : qt.soon));
-      const lvlLabel = (activeQuizMode === "sil" && i === 6)
-        ? `6 <span style="font-size:15px;font-weight:700;display:block;margin-top:2px;">${qt.lvl6Sub}</span>`
+      const modeSub = (qt.lvlSubs && qt.lvlSubs[activeQuizMode] && qt.lvlSubs[activeQuizMode][i]) || "";
+      const lvlLabel = modeSub
+        ? `${i} <span style="font-size:13px;font-weight:700;display:block;margin-top:2px;line-height:1.15;">${modeSub}</span>`
         : `${i}`;
       const checkIcon = done
         ? `<span class="lvl-check" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span>`
@@ -14131,7 +15762,7 @@ function renderQuiz() {
     const totalQ = activeQuizMode === "exam" ? 10 : (levelsMap[activeQuizLevel] || levelsMap[1]).length;
     const best = localStorage.getItem(getBestKey(activeQuizLevel)) || "0";
     const rulesList = activeQuizMode === "tth" ? qt.rulesTth : (activeQuizMode === "hist" ? qt.rulesHist : (activeQuizMode === "exam" ? qt.rulesExam : qt.rules));
-    const lvlSub = (activeQuizMode === "sil" && activeQuizLevel === 6) ? " " + qt.lvl6Sub : "";
+    const lvlSub = (qt.lvlSubs && qt.lvlSubs[activeQuizMode] && qt.lvlSubs[activeQuizMode][activeQuizLevel]) ? " " + qt.lvlSubs[activeQuizMode][activeQuizLevel] : "";
     root.innerHTML = `
       <div class="quiz-top">
         <button class="back-btn" onclick="quizScreen='levels';renderQuiz();">← ${qt.back}</button>
