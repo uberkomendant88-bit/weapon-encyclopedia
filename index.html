@@ -63,23 +63,24 @@
       overflow: hidden; text-overflow: ellipsis;
     }
     .header-actions {
-      margin-left: auto; display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+      margin-left: auto; display: flex; align-items: center; gap: 6px; flex-shrink: 0;
     }
     .info-btn {
-      background: #171610; border: 1px solid var(--border);
+      background: #171610; border: 1.5px solid var(--border);
       color: var(--text); font-family: inherit;
-      font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
-      padding: 6px 12px; border-radius: 999px; line-height: 1.15;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer;
+      height: 32px; min-width: 32px; padding: 0 11px; border-radius: 9px;
+      font-size: 14px; font-weight: 800; letter-spacing: 0.04em; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0;
     }
-    .lang-wrap { position: relative; }
+    .lang-wrap { position: relative; flex-shrink: 0; }
     .lang-btn {
-      background: #171610; border: 1px solid var(--border);
+      background: #171610; border: 1.5px solid var(--border);
       color: var(--text); font-family: inherit;
-      font-size: 14px; font-weight: 700; letter-spacing: 0.04em;
-      padding: 6px 10px; border-radius: 999px; line-height: 1.15;
-      display: flex; align-items: center; gap: 4px; cursor: pointer;
+      height: 32px; padding: 0 10px; border-radius: 9px;
+      font-size: 14px; font-weight: 800; letter-spacing: 0.04em; line-height: 1;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      cursor: pointer; white-space: nowrap;
     }
     .lang-menu {
       position: absolute; right: 0; top: calc(100% + 6px);
@@ -443,18 +444,19 @@
     .rank-btn {
       background: #171610; border: 1.5px solid var(--border);
       color: var(--text); font-family: inherit;
-      height: 32px; border-radius: 8px;
-      padding: 0 8px; display: flex; align-items: center; justify-content: center;
+      height: 32px; border-radius: 9px;
+      padding: 0 9px; display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; flex-shrink: 0; gap: 4px;
     }
     .rank-btn.rank-recruit {
-      border-color: var(--accent);
+      border-color: var(--border);
       background: #171610;
-      padding: 0 9px;
+      padding: 0 10px;
+      border-radius: 9px;
     }
     .rank-btn.rank-recruit span {
-      font-size: 12px; font-weight: 800; letter-spacing: 0.05em;
-      text-transform: uppercase; color: var(--accent); line-height: 1;
+      font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+      text-transform: uppercase; color: var(--text); line-height: 1;
     }
     .rank-btn.rank-chevron {
       padding: 2px 6px; border-color: rgba(245, 158, 11, 0.55);
