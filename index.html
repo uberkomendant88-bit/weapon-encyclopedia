@@ -438,6 +438,116 @@
     }
     .res-ok { color: var(--ok); font-weight: 800; }
     .res-bad { color: var(--err); font-weight: 800; }
+
+    /* Rank button & modal */
+    .rank-btn {
+      background: #171610; border: 1.5px solid var(--border);
+      color: var(--text); font-family: inherit;
+      height: 32px; border-radius: 8px;
+      padding: 0 8px; display: flex; align-items: center; justify-content: center;
+      cursor: pointer; flex-shrink: 0; gap: 4px;
+    }
+    .rank-btn.rank-recruit {
+      border-color: var(--accent);
+      background: #171610;
+      padding: 0 9px;
+    }
+    .rank-btn.rank-recruit span {
+      font-size: 12px; font-weight: 800; letter-spacing: 0.05em;
+      text-transform: uppercase; color: var(--accent); line-height: 1;
+    }
+    .rank-btn.rank-chevron {
+      padding: 2px 6px; border-color: rgba(245, 158, 11, 0.55);
+      background: rgba(245, 158, 11, 0.08);
+    }
+    .rank-btn.rank-chevron img {
+      width: 24px; height: 24px; object-fit: contain; display: block;
+    }
+    .rank-hero {
+      background: #171610; border: 1px solid var(--accent);
+      border-radius: 14px; padding: 14px; text-align: center; margin-bottom: 12px;
+    }
+    .rank-hero-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-bottom: 8px;
+    }
+    .rank-hero-badge img { width: 68px; height: 68px; object-fit: contain; }
+    .rank-hero-recruit {
+      display: inline-block; padding: 7px 18px; border-radius: 8px;
+      border: 2px solid var(--accent); background: var(--surface);
+      font-size: 20px; font-weight: 800; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .rank-hero-title { font-size: 22px; font-weight: 800; text-transform: uppercase; margin: 2px 0 4px; }
+    .rank-hero-sub { font-size: 14px; color: var(--muted); }
+    .rank-bar {
+      height: 8px; border-radius: 999px; background: var(--surface-2);
+      border: 1px solid var(--border); overflow: hidden; margin: 10px 0 6px;
+    }
+    .rank-bar-fill { height: 100%; background: var(--accent); transition: width 0.25s ease; }
+    .rank-stats-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 12px;
+    }
+    .rank-stat-box {
+      background: #171610; border: 1px solid var(--border);
+      border-radius: 10px; padding: 6px 4px; text-align: center;
+    }
+    .rank-stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; font-weight: 700; }
+    .rank-stat-val { font-size: 16px; font-weight: 800; color: var(--accent); margin-top: 1px; }
+    .rank-list { display: flex; flex-direction: column; gap: 7px; }
+    .rank-row {
+      display: flex; align-items: center; gap: 10px;
+      background: #171610; border: 1px solid var(--border);
+      border-radius: 11px; padding: 8px 10px;
+    }
+    .rank-row.current { border-color: var(--accent); background: var(--accent-soft); }
+    .rank-row.locked { opacity: 0.48; }
+    .rank-row-icon {
+      width: 38px; height: 38px; border-radius: 8px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .rank-row-icon img { width: 30px; height: 30px; object-fit: contain; }
+    .rank-row-icon .mini-rec {
+      font-size: 10px; font-weight: 800; color: var(--accent); text-transform: uppercase;
+    }
+    .rank-row-body { flex: 1; min-width: 0; }
+    .rank-row-name { font-size: 16px; font-weight: 800; line-height: 1.1; }
+    .rank-row-req { font-size: 12px; color: var(--muted); }
+
+    /* Search sort & filter buttons */
+    .search-actions { display: flex; align-items: center; gap: 6px; }
+    .filter-btn.active-btn { border-color: var(--accent); color: var(--accent); }
+    .sort-opt {
+      width: 100%; text-align: left; padding: 12px 14px; margin-bottom: 7px;
+      border-radius: 11px; background: #171610; border: 1px solid var(--border);
+      color: var(--text); font-family: inherit; font-size: 16px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; cursor: pointer;
+    }
+    .sort-opt.active { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+
+    /* Cross-links */
+    .badge-link {
+      cursor: pointer; font-family: inherit;
+      transition: transform 0.12s ease, background 0.12s ease;
+    }
+    .badge-link:active { transform: scale(0.96); }
+    .spec-link {
+      background: none; border: none; padding: 0; margin: 0;
+      color: var(--accent); font-family: inherit; font-size: 16px; font-weight: 700;
+      cursor: pointer; text-align: left; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .cross-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .cross-chip {
+      background: #171610; border: 1px solid rgba(245, 158, 11, 0.45);
+      color: var(--text); font-family: inherit; font-size: 14px; font-weight: 700;
+      padding: 6px 10px; border-radius: 9px; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .cross-chip:active { background: var(--accent-soft); color: var(--accent); }
+    .res-item.clickable { cursor: pointer; }
+    .res-item.clickable:active { border-color: var(--accent); }
+
   </style>
 </head>
 <body>
@@ -454,6 +564,7 @@
     </div>
     <div class="header-title" id="hdr-title">ЕНЦИКЛОПЕДІЯ ОЗБРОЄНЬ</div>
     <div class="header-actions">
+      <button class="rank-btn rank-recruit" id="rank-btn" title="Rank" aria-label="Rank"><span>РЕКРУТ</span></button>
       <button class="info-btn" id="info-btn" title="Info" aria-label="Info">i</button>
       <div class="lang-wrap">
         <button class="lang-btn" id="lang-btn"><span id="lang-code">UA</span> ▾</button>
@@ -484,7 +595,10 @@
       <input class="search-box" id="search-input" type="search" />
       <div class="section-head" style="margin-top:0;">
         <div class="section-sub" id="search-count"></div>
-        <button class="filter-btn" id="open-filter-btn">☰ <span id="lbl-filter"></span></button>
+        <div class="search-actions">
+          <button class="filter-btn" id="open-sort-btn">⇅ <span id="lbl-sort"></span></button>
+          <button class="filter-btn" id="open-filter-btn">☰ <span id="lbl-filter"></span></button>
+        </div>
       </div>
       <div class="cards" id="search-cards"></div>
     </section>
@@ -564,6 +678,29 @@
   </div>
 </div>
 
+
+<!-- Sort Modal -->
+<div class="backdrop" id="sort-modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="sort-title"></h3>
+      <button class="close-btn" id="sort-close">✕</button>
+    </div>
+    <div id="sort-content"></div>
+  </div>
+</div>
+
+<!-- Rank Modal -->
+<div class="backdrop center" id="rank-modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="rank-modal-title"></h3>
+      <button class="close-btn" id="rank-close">✕</button>
+    </div>
+    <div id="rank-modal-content"></div>
+  </div>
+</div>
+
 <!-- Info Modal -->
 <div class="backdrop center" id="info-modal">
   <div class="sheet">
@@ -599,6 +736,31 @@ const I18N = {
     },
     "found": "Знайдено",
     "filter": "Фільтр",
+    "sort": "Сортувати",
+    "sortTitle": "Сортування",
+    "sortOpts": {
+      "name_asc": "За алфавітом (А → Я)",
+      "name_desc": "За алфавітом (Я → А)",
+      "year_asc": "За роком (від старішого до новішого)",
+      "year_desc": "За роком (від новішого до старішого)",
+      "caliber_asc": "За калібром / типом",
+      "country_asc": "За країною-виробником"
+    },
+    "usedIn": "Використовується в",
+    "ranks": {
+      "title": "Звання та прогрес",
+      "levelsDone": "Пройдено рівнів",
+      "nextRank": "До наступного звання",
+      "maxRank": "Максимальне звання досягнуто!",
+      "reqLevels": "Потрібно рівнів",
+      "current": "Поточне",
+      "unlocked": "Відкрито",
+      "base": "Базове звання",
+      "shortSil": "Силуети",
+      "shortTth": "ТТХ",
+      "shortHist": "Історія",
+      "shortExam": "Екзамен"
+    },
     "apply": "Застосувати",
     "reset": "Скинути",
     "searchPh": "Пошук за назвою, калібром, країною...",
@@ -649,6 +811,16 @@ const I18N = {
       "modeTthDesc": "Перевір свої знання ТТХ різної зброї",
       "modeHist": "За історією",
       "modeHistDesc": "Рік прийняття, країна-розробник та застосування",
+      "modeExam": "Екзамен",
+      "modeExamDesc": "Комплексний тест: силуети, ТТХ та історія в одному рівні",
+      "examLockedDesc": "Пройдіть рівні 1–5 у Силуетах, ТТХ та Історії ({done}/15)",
+      "locked": "Закрито",
+      "rulesExam": [
+        "10 змішаних питань: силуети, ТТХ та історія озброєння.",
+        "На кожне питання дається 15 секунд.",
+        "Для зарахування рівня потрібно набрати щонайменше 8 з 10."
+      ],
+      "passReq": "Прохідний бал: 8 / 10",
       "soon": "Скоро",
       "open": "Відкрито",
       "done": "Пройдено",
@@ -727,6 +899,31 @@ const I18N = {
     },
     "found": "Found",
     "filter": "Filter",
+    "sort": "Sort",
+    "sortTitle": "Sort By",
+    "sortOpts": {
+      "name_asc": "Alphabetical (A → Z)",
+      "name_desc": "Alphabetical (Z → A)",
+      "year_asc": "Year (oldest to newest)",
+      "year_desc": "Year (newest to oldest)",
+      "caliber_asc": "By caliber / type",
+      "country_asc": "By country"
+    },
+    "usedIn": "Used in",
+    "ranks": {
+      "title": "Ranks & Progress",
+      "levelsDone": "Levels completed",
+      "nextRank": "Next rank",
+      "maxRank": "Maximum rank achieved!",
+      "reqLevels": "Levels required",
+      "current": "Current",
+      "unlocked": "Unlocked",
+      "base": "Starting rank",
+      "shortSil": "Outlines",
+      "shortTth": "Specs",
+      "shortHist": "History",
+      "shortExam": "Exam"
+    },
     "apply": "Apply",
     "reset": "Reset",
     "searchPh": "Search by name, caliber, country...",
@@ -777,6 +974,16 @@ const I18N = {
       "modeTthDesc": "Test your knowledge of weapon specifications",
       "modeHist": "By History",
       "modeHistDesc": "Year of adoption, country, and service",
+      "modeExam": "Exam",
+      "modeExamDesc": "Comprehensive test: silhouettes, specs & history combined",
+      "examLockedDesc": "Complete Levels 1–5 in Silhouettes, Specs & History ({done}/15)",
+      "locked": "Locked",
+      "rulesExam": [
+        "10 mixed questions covering silhouettes, specs, and history.",
+        "15 seconds to answer each question.",
+        "Score at least 8 out of 10 to pass the level."
+      ],
+      "passReq": "Passing score: 8 / 10",
       "soon": "Soon",
       "open": "Open",
       "done": "Done",
@@ -13426,9 +13633,148 @@ let savedIds = safeGetJson("arms_saved", []);
 let completedLevels = safeGetJson("arms_quiz_completed_levels", []);
 let completedTthLevels = safeGetJson("arms_quiz_tth_completed_levels", []);
 let completedHistLevels = safeGetJson("arms_quiz_hist_completed_levels", []);
+let completedExamLevels = safeGetJson("arms_quiz_exam_completed_levels", []);
+let activeExamQuestions = [];
 let activeCat = "pistols";
 let activeTab = "library";
 let activeFilters = { periods: [], calibers: [], countries: [] };
+let activeSort = localStorage.getItem("arms_search_sort") || "name_asc";
+
+const RANKS_CONFIG = [
+  { id: "recruit", min: 0, img: null, name: { ua: "Рекрут", en: "Recruit" } },
+  { id: "private", min: 5, img: "assets/images/ranks/rank_1.png", name: { ua: "Солдат", en: "Private" } },
+  { id: "corporal", min: 10, img: "assets/images/ranks/rank_2.png", name: { ua: "Молодший сержант", en: "Corporal" } },
+  { id: "sergeant", min: 15, img: "assets/images/ranks/rank_3.png", name: { ua: "Сержант", en: "Sergeant" } },
+  { id: "staff_sgt", min: 20, img: "assets/images/ranks/rank_4.png", name: { ua: "Штаб-сержант", en: "Staff Sergeant" } },
+  { id: "master_sgt", min: 25, img: "assets/images/ranks/rank_5.png", name: { ua: "Майстер-сержант", en: "Master Sergeant" } }
+];
+
+const QUIZ_EXAM_LEVELS = { 1: true, 2: true, 3: true, 4: true, 5: true };
+
+function getTotalCompletedLevels() {
+  return completedLevels.length + completedTthLevels.length + completedHistLevels.length + completedExamLevels.length;
+}
+
+function getRankInfo() {
+  const total = getTotalCompletedLevels();
+  let current = RANKS_CONFIG[0];
+  let next = null;
+  for (let i = 0; i < RANKS_CONFIG.length; i++) {
+    if (total >= RANKS_CONFIG[i].min) {
+      current = RANKS_CONFIG[i];
+      next = RANKS_CONFIG[i + 1] || null;
+    }
+  }
+  return { total, current, next };
+}
+
+function getExamBaseProgress() {
+  const base = [1, 2, 3, 4, 5];
+  const sil = base.filter(n => completedLevels.includes(n)).length;
+  const tth = base.filter(n => completedTthLevels.includes(n)).length;
+  const hist = base.filter(n => completedHistLevels.includes(n)).length;
+  return sil + tth + hist;
+}
+
+function isExamUnlocked() {
+  return getExamBaseProgress() >= 15;
+}
+
+function buildExamQuestions() {
+  const allSil = Object.values(QUIZ_LEVELS).flat().map(q => ({ ...q, subMode: "sil" }));
+  const allTth = Object.values(QUIZ_TTH_LEVELS).flat().map(q => ({ ...q, subMode: "tth" }));
+  const allHist = Object.values(QUIZ_HIST_LEVELS).flat().map(q => ({ ...q, subMode: "hist" }));
+  const pickSil = shuffleArray(allSil).slice(0, 3);
+  const pickTth = shuffleArray(allTth).slice(0, 4);
+  const pickHist = shuffleArray(allHist).slice(0, 3);
+  return shuffleArray([...pickSil, ...pickTth, ...pickHist]);
+}
+
+function findAmmoForWeapon(w) {
+  if (!w || w.cat === "ammo") return null;
+  const c = w.caliber || "";
+  if (c === "12 калібр") return WEAPONS_DB.find(a => a.id === "a12ga") || null;
+  if (c === "40 мм") return w.id === "rpg7" ? (WEAPONS_DB.find(a => a.id === "apg7v") || null) : null;
+  return WEAPONS_DB.find(a => a.cat === "ammo" && a.specs && a.specs.caliber === c) || null;
+}
+
+function findWeaponsForAmmo(ammoItem) {
+  if (!ammoItem || ammoItem.cat !== "ammo") return [];
+  const loc = lang === "ua" ? "uk" : lang;
+  return WEAPONS_DB
+    .filter(w => w.cat !== "ammo" && (findAmmoForWeapon(w)?.id === ammoItem.id))
+    .sort((a, b) => a.name[lang].localeCompare(b.name[lang], loc, { numeric: true, sensitivity: "base" }));
+}
+
+function renderRankBadge() {
+  const btn = document.getElementById("rank-btn");
+  if (!btn) return;
+  const { current } = getRankInfo();
+  const title = current.name[lang];
+  btn.title = title;
+  btn.setAttribute("aria-label", title);
+  if (!current.img) {
+    btn.className = "rank-btn rank-recruit";
+    btn.innerHTML = `<span>${title}</span>`;
+  } else {
+    btn.className = "rank-btn rank-chevron";
+    btn.innerHTML = `<img src="${current.img}" alt="${title}" />`;
+  }
+}
+
+function openRankModal() {
+  const rk = t().ranks;
+  const { total, current, next } = getRankInfo();
+  document.getElementById("rank-modal-title").textContent = rk.title;
+  const pct = next
+    ? Math.min(100, Math.round(((total - current.min) / (next.min - current.min)) * 100))
+    : 100;
+  const heroBadge = current.img
+    ? `<img src="${current.img}" alt="${current.name[lang]}" />`
+    : `<span class="rank-hero-recruit">${current.name[lang]}</span>`;
+  const progressText = next
+    ? `${rk.nextRank}: <strong style="color:var(--text);">${next.name[lang]}</strong> (${total} / ${next.min})`
+    : `<strong style="color:var(--ok);">${rk.maxRank}</strong>`;
+
+  const ladderHtml = RANKS_CONFIG.map(r => {
+    const unlocked = total >= r.min;
+    const isCur = r.id === current.id;
+    const cls = isCur ? "current" : (unlocked ? "" : "locked");
+    const iconHtml = r.img
+      ? `<img src="${r.img}" alt="${r.name[lang]}" />`
+      : `<span class="mini-rec">${r.name[lang].slice(0, 3)}</span>`;
+    const reqText = r.min === 0 ? rk.base : `${rk.reqLevels}: ${r.min}`;
+    const rightBadge = isCur
+      ? `<span class="badge accent">${rk.current}</span>`
+      : (unlocked ? `<span class="badge" style="color:var(--ok);border-color:rgba(34,197,94,0.45);">${rk.unlocked}</span>` : `<span class="badge">${r.min}</span>`);
+    return `
+      <div class="rank-row ${cls}">
+        <div class="rank-row-icon">${iconHtml}</div>
+        <div class="rank-row-body">
+          <div class="rank-row-name">${r.name[lang]}</div>
+          <div class="rank-row-req">${reqText}</div>
+        </div>
+        ${rightBadge}
+      </div>`;
+  }).join("");
+
+  document.getElementById("rank-modal-content").innerHTML = `
+    <div class="rank-hero">
+      <div class="rank-hero-badge">${heroBadge}</div>
+      <div class="rank-hero-title">${current.name[lang]}</div>
+      <div class="rank-hero-sub">${rk.levelsDone}: <strong style="color:var(--accent);">${total}</strong></div>
+      <div class="rank-bar"><div class="rank-bar-fill" style="width:${pct}%;"></div></div>
+      <div class="rank-hero-sub">${progressText}</div>
+    </div>
+    <div class="rank-stats-grid">
+      <div class="rank-stat-box"><div class="rank-stat-lbl">${rk.shortSil}</div><div class="rank-stat-val">${completedLevels.length}</div></div>
+      <div class="rank-stat-box"><div class="rank-stat-lbl">${rk.shortTth}</div><div class="rank-stat-val">${completedTthLevels.length}</div></div>
+      <div class="rank-stat-box"><div class="rank-stat-lbl">${rk.shortHist}</div><div class="rank-stat-val">${completedHistLevels.length}</div></div>
+      <div class="rank-stat-box"><div class="rank-stat-lbl">${rk.shortExam}</div><div class="rank-stat-val">${completedExamLevels.length}</div></div>
+    </div>
+    <div class="rank-list">${ladderHtml}</div>`;
+  document.getElementById("rank-modal").classList.add("open");
+}
 let openArticles = new Set();
 let quizScreen = "menu";
 let activeQuizMode = "sil";
@@ -13509,6 +13855,11 @@ function renderHeaderAndNav() {
   document.getElementById("nav-knowledge").textContent = t().nav.knowledge;
   document.getElementById("nav-quiz").textContent = t().nav.quiz;
   document.getElementById("lbl-filter").textContent = t().filter;
+  document.getElementById("lbl-sort").textContent = t().sort;
+  document.getElementById("sort-title").textContent = t().sortTitle;
+  const sortBtn = document.getElementById("open-sort-btn");
+  if (sortBtn) sortBtn.classList.toggle("active-btn", activeSort !== "name_asc");
+  renderRankBadge();
   document.getElementById("search-input").placeholder = t().searchPh;
   document.getElementById("saved-title").textContent = t().nav.saved;
   document.getElementById("knowledge-title").textContent = t().nav.knowledge;
@@ -13530,7 +13881,17 @@ function renderLibrary() {
   ).join("");
   let items = WEAPONS_DB.filter(w => w.cat === activeCat);
   const loc = lang === "ua" ? "uk" : lang;
-  items.sort((a, b) => a.name[lang].localeCompare(b.name[lang], loc, { numeric: true, sensitivity: "base" }));
+  const cmpStr = (a, b) => String(a || "").localeCompare(String(b || ""), loc, { numeric: true, sensitivity: "base" });
+  items.sort((a, b) => {
+    if (activeSort === "name_desc") return cmpStr(b.name[lang], a.name[lang]);
+    if (activeSort === "year_asc") return (a.year - b.year) || cmpStr(a.name[lang], b.name[lang]);
+    if (activeSort === "year_desc") return (b.year - a.year) || cmpStr(a.name[lang], b.name[lang]);
+    if (activeSort === "caliber_asc") return cmpStr(locCaliber(a.caliber), locCaliber(b.caliber)) || cmpStr(a.name[lang], b.name[lang]);
+    if (activeSort === "country_asc") return cmpStr(a.country[lang], b.country[lang]) || cmpStr(a.name[lang], b.name[lang]);
+    return cmpStr(a.name[lang], b.name[lang]);
+  });
+  const sortBtn = document.getElementById("open-sort-btn");
+  if (sortBtn) sortBtn.classList.toggle("active-btn", activeSort !== "name_asc");
   document.getElementById("lib-cat-title").textContent = t().cats[activeCat];
   document.getElementById("lib-count").textContent = `${t().found}: ${items.length}`;
   document.getElementById("lib-cards").innerHTML = items.length
@@ -13641,20 +14002,29 @@ function shuffleArray(arr) {
 function getActiveLevelsMap() {
   if (activeQuizMode === "tth") return QUIZ_TTH_LEVELS;
   if (activeQuizMode === "hist") return QUIZ_HIST_LEVELS;
+  if (activeQuizMode === "exam") return QUIZ_EXAM_LEVELS;
   return QUIZ_LEVELS;
 }
 function getCompletedList() {
   if (activeQuizMode === "tth") return completedTthLevels;
   if (activeQuizMode === "hist") return completedHistLevels;
+  if (activeQuizMode === "exam") return completedExamLevels;
   return completedLevels;
 }
 function getBestKey(lvl) {
   if (activeQuizMode === "tth") return `arms_quiz_tth_lvl${lvl}_best`;
   if (activeQuizMode === "hist") return `arms_quiz_hist_lvl${lvl}_best`;
+  if (activeQuizMode === "exam") return `arms_quiz_exam_lvl${lvl}_best`;
   return `arms_quiz_lvl${lvl}_best`;
 }
 function getQuestionTimeLimit() {
+  if (activeQuizMode === "exam") return 15;
   return activeQuizMode === "hist" ? 20 : 10;
+}
+function getActiveQuestions() {
+  if (activeQuizMode === "exam") return activeExamQuestions;
+  const levelsMap = getActiveLevelsMap();
+  return levelsMap[activeQuizLevel] || levelsMap[1];
 }
 
 function renderQuiz() {
@@ -13706,7 +14076,25 @@ function renderQuiz() {
           <div class="quiz-mode-desc">${qt.modeHistDesc}</div>
         </div>
         <span class="badge accent">${qt.open}</span>
+      </button>
+      ${(() => {
+        const examOpen = isExamUnlocked();
+        const baseDone = getExamBaseProgress();
+        const desc = examOpen ? qt.modeExamDesc : qt.examLockedDesc.replace("{done}", baseDone);
+        return `
+      <button class="quiz-mode ${examOpen ? "" : "disabled"}" ${examOpen ? `onclick="activeQuizMode='exam';quizScreen='levels';renderQuiz();"` : "disabled"}>
+        <div class="quiz-mode-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"/>
+          </svg>
+        </div>
+        <div class="quiz-mode-body">
+          <div class="quiz-mode-title">${qt.modeExam}</div>
+          <div class="quiz-mode-desc">${desc}</div>
+        </div>
+        <span class="badge ${examOpen ? "accent" : ""}">${examOpen ? qt.open : qt.locked}</span>
       </button>`;
+      })()}`;
     return;
   }
   if (quizScreen === "levels") {
@@ -13740,9 +14128,9 @@ function renderQuiz() {
   }
   if (quizScreen === "rules") {
     stopQuizTimer();
-    const questions = levelsMap[activeQuizLevel] || levelsMap[1];
+    const totalQ = activeQuizMode === "exam" ? 10 : (levelsMap[activeQuizLevel] || levelsMap[1]).length;
     const best = localStorage.getItem(getBestKey(activeQuizLevel)) || "0";
-    const rulesList = activeQuizMode === "tth" ? qt.rulesTth : (activeQuizMode === "hist" ? qt.rulesHist : qt.rules);
+    const rulesList = activeQuizMode === "tth" ? qt.rulesTth : (activeQuizMode === "hist" ? qt.rulesHist : (activeQuizMode === "exam" ? qt.rulesExam : qt.rules));
     const lvlSub = (activeQuizMode === "sil" && activeQuizLevel === 6) ? " " + qt.lvl6Sub : "";
     root.innerHTML = `
       <div class="quiz-top">
@@ -13752,18 +14140,19 @@ function renderQuiz() {
       <div class="quiz-banner">
         <h2>${qt.rulesTitle} ${activeQuizLevel}${lvlSub}</h2>
         <ul class="dossier-ul">${rulesList.map(r => `<li>${r}</li>`).join("")}</ul>
-        <div style="margin-top:12px;color:var(--accent);font-weight:700;">${qt.best}: ${best} / ${questions.length}</div>
+        <div style="margin-top:12px;color:var(--accent);font-weight:700;">${qt.best}: ${best} / ${totalQ}</div>
       </div>
       <button class="primary-btn" onclick="startQuizPlay()">${qt.start}</button>`;
     return;
   }
   if (quizScreen === "play") {
-    const questions = levelsMap[activeQuizLevel] || levelsMap[1];
+    const questions = getActiveQuestions();
     const q = questions[quizIdx];
-    if (activeQuizMode === "tth" || activeQuizMode === "hist") {
+    const qMode = activeQuizMode === "exam" ? q.subMode : activeQuizMode;
+    const timeLimit = getQuestionTimeLimit();
+    if (qMode === "tth" || qMode === "hist") {
       const shuffledOptions = shuffleArray(q.options);
-      const timeLimit = getQuestionTimeLimit();
-      const showPhoto = activeQuizMode === "tth" || Boolean(q.showImg);
+      const showPhoto = qMode === "tth" || Boolean(q.showImg);
       const optsHtml = shuffledOptions.map(opt => {
         const val = opt[lang];
         const attrVal = val.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -13795,7 +14184,7 @@ function renderQuiz() {
       <div class="quiz-top">
         <button class="back-btn" onclick="stopQuizTimer();quizScreen='levels';renderQuiz();">← ${qt.back}</button>
         <div style="font-weight:800;">${qt.qOf} ${quizIdx + 1} / ${questions.length}</div>
-        <div id="quiz-sec" style="color:var(--accent);font-weight:800;">10${qt.sec}</div>
+        <div id="quiz-sec" style="color:var(--accent);font-weight:800;">${timeLimit}${qt.sec}</div>
       </div>
       <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
       <div class="quiz-img-box">
@@ -13807,12 +14196,16 @@ function renderQuiz() {
   }
   if (quizScreen === "results") {
     stopQuizTimer();
-    const questions = levelsMap[activeQuizLevel] || levelsMap[1];
+    const questions = getActiveQuestions();
     const score = quizResults.filter(r => r.status === "ok").length;
-    if (score === questions.length && !doneList.includes(activeQuizLevel)) {
+    const passScore = activeQuizMode === "exam" ? 8 : questions.length;
+    if (score >= passScore && !doneList.includes(activeQuizLevel)) {
       doneList.push(activeQuizLevel);
-      const storageKey = activeQuizMode === "tth" ? "arms_quiz_tth_completed_levels" : (activeQuizMode === "hist" ? "arms_quiz_hist_completed_levels" : "arms_quiz_completed_levels");
+      const storageKey = activeQuizMode === "tth" ? "arms_quiz_tth_completed_levels"
+        : (activeQuizMode === "hist" ? "arms_quiz_hist_completed_levels"
+        : (activeQuizMode === "exam" ? "arms_quiz_exam_completed_levels" : "arms_quiz_completed_levels"));
       try { localStorage.setItem(storageKey, JSON.stringify(doneList)); } catch (err) {}
+      renderRankBadge();
     }
     const bestKey = getBestKey(activeQuizLevel);
     const prev = parseInt(localStorage.getItem(bestKey) || "0", 10);
@@ -13820,27 +14213,31 @@ function renderQuiz() {
       try { localStorage.setItem(bestKey, String(score)); } catch (err) {}
     }
     const rows = quizResults.map((r, i) => {
+      const rMode = r.subMode || activeQuizMode;
+      const wId = r.weaponId || r.answerId;
+      const w = WEAPONS_DB.find(x => x.id === wId);
       let label = "";
-      if (activeQuizMode === "tth") {
-        const w = WEAPONS_DB.find(x => x.id === r.weaponId);
-        label = `${w ? w.name[lang] : r.weaponId} — ${r.answerText}`;
-      } else if (activeQuizMode === "hist") {
-        const w = WEAPONS_DB.find(x => x.id === r.weaponId);
-        label = r.showImg ? `${w ? w.name[lang] : r.weaponId} — ${r.answerText}` : r.answerText;
+      if (rMode === "tth") {
+        label = `${w ? w.name[lang] : wId} — ${r.answerText}`;
+      } else if (rMode === "hist") {
+        label = r.showImg ? `${w ? w.name[lang] : wId} — ${r.answerText}` : r.answerText;
       } else {
-        const w = WEAPONS_DB.find(x => x.id === r.answerId);
-        label = w ? w.name[lang] : r.answerId;
+        label = w ? w.name[lang] : wId;
       }
       const st = r.status === "ok" ? `<span class="res-ok">${qt.statusOk}</span>`
         : r.status === "timeout" ? `<span class="res-bad">${qt.statusTime}</span>`
         : `<span class="res-bad">${qt.statusErr}</span>`;
-      return `<div class="res-item"><span>${i + 1}. ${label}</span>${st}</div>`;
+      const clickAttr = w ? `onclick="openDossier('${w.id}')"` : "";
+      const arrow = w ? ` <span style="color:var(--accent);font-size:12px;">↗</span>` : "";
+      return `<div class="res-item ${w ? "clickable" : ""}" ${clickAttr}><span>${i + 1}. ${label}${arrow}</span>${st}</div>`;
     }).join("");
+    const passHint = activeQuizMode === "exam" ? `<div style="font-size:13px;color:var(--muted);margin-top:4px;">${qt.passReq}</div>` : "";
     root.innerHTML = `
       <div class="quiz-banner" style="text-align:center;">
         <h2>${qt.results}</h2>
         <div style="font-size:36px;font-weight:800;color:var(--accent);margin:6px 0;">${score} / ${questions.length}</div>
         <p>${qt.best}: ${Math.max(score, prev)} / ${questions.length}</p>
+        ${passHint}
       </div>
       ${rows}
       ${(levelsMap[activeQuizLevel + 1] && doneList.includes(activeQuizLevel))
@@ -13859,6 +14256,9 @@ function openQuizLevel(lvl) {
 
 function startQuizPlay() {
   stopQuizTimer();
+  if (activeQuizMode === "exam") {
+    activeExamQuestions = buildExamQuestions();
+  }
   quizIdx = 0;
   quizResults = [];
   quizScreen = "play";
@@ -13885,11 +14285,11 @@ function startQuestionTimer() {
 
 function answerQuiz(chosenVal) {
   stopQuizTimer();
-  const levelsMap = getActiveLevelsMap();
-  const questions = levelsMap[activeQuizLevel] || levelsMap[1];
+  const questions = getActiveQuestions();
   const q = questions[quizIdx];
+  const qMode = activeQuizMode === "exam" ? q.subMode : activeQuizMode;
   const btns = document.querySelectorAll(".quiz-opt");
-  if (activeQuizMode === "tth" || activeQuizMode === "hist") {
+  if (qMode === "tth" || qMode === "hist") {
     const correctVal = q.answer[lang];
     btns.forEach(b => {
       b.disabled = true;
@@ -13897,7 +14297,7 @@ function answerQuiz(chosenVal) {
       else if (b.dataset.val === chosenVal) b.classList.add("wrong");
     });
     const status = chosenVal === null ? "timeout" : (chosenVal === correctVal ? "ok" : "err");
-    quizResults.push({ weaponId: q.weaponId, answerText: correctVal, showImg: Boolean(q.showImg), status });
+    quizResults.push({ weaponId: q.weaponId, answerText: correctVal, showImg: Boolean(q.showImg), subMode: qMode, status });
   } else {
     btns.forEach(b => {
       b.disabled = true;
@@ -13905,7 +14305,7 @@ function answerQuiz(chosenVal) {
       else if (b.dataset.id === chosenVal) b.classList.add("wrong");
     });
     const status = chosenVal === null ? "timeout" : (chosenVal === q.answerId ? "ok" : "err");
-    quizResults.push({ answerId: q.answerId, status });
+    quizResults.push({ answerId: q.answerId, subMode: qMode, status });
   }
   setTimeout(() => {
     if (activeTab !== "quiz" || quizScreen !== "play") return;
@@ -13939,9 +14339,20 @@ function openDossier(id) {
   if (!w) return;
   document.getElementById("dos-title").textContent = w.name[lang];
   const sp = t().specs;
-  const specRows = Object.entries(w.specs).map(([k, v]) =>
-    `<div class="spec-box"><div class="spec-lbl">${sp[k] || k}</div><div class="spec-val">${v}</div></div>`
-  ).join("");
+  const linkedAmmo = findAmmoForWeapon(w);
+  const usedIn = w.cat === "ammo" ? findWeaponsForAmmo(w) : [];
+  const specRows = Object.entries(w.specs).map(([k, v]) => {
+    const valHtml = (k === "caliber" && linkedAmmo)
+      ? `<button class="spec-link" onclick="openDossier('${linkedAmmo.id}')">${v} ↗</button>`
+      : v;
+    return `<div class="spec-box"><div class="spec-lbl">${sp[k] || k}</div><div class="spec-val">${valHtml}</div></div>`;
+  }).join("");
+  const calBadgeHtml = linkedAmmo
+    ? `<button class="badge accent badge-link" onclick="openDossier('${linkedAmmo.id}')">${locCaliber(w.caliber)} ↗</button>`
+    : `<span class="badge accent">${locCaliber(w.caliber)}</span>`;
+  const usedInHtml = usedIn.length ? `
+    <div class="dossier-h">${t().usedIn} (${usedIn.length})</div>
+    <div class="cross-links">${usedIn.map(u => `<button class="cross-chip" onclick="openDossier('${u.id}')">${u.name[lang]} ↗</button>`).join("")}</div>` : "";
   const saved = isSaved(w.id);
   document.getElementById("dos-content").innerHTML = `
     <div class="dossier-img">
@@ -13949,7 +14360,7 @@ function openDossier(id) {
       <span style="display:none;color:var(--muted);transform:scale(1.4)">${fallbackSvg(w.cat)}</span>
     </div>
     <div class="badges" style="margin-bottom:8px;">
-      <span class="badge accent">${locCaliber(w.caliber)}</span>
+      ${calBadgeHtml}
       <span class="badge">${w.country[lang]}</span>
       <span class="badge">${t().periods[getPeriod(w.year)]}</span>
       <span class="badge">${w.year}${t().yr ? " " + t().yr : ""}</span>
@@ -13959,9 +14370,32 @@ function openDossier(id) {
     <p class="dossier-p">${w.desc[lang]}</p>
     <div class="dossier-h">${t().features}</div>
     <ul class="dossier-ul">${w.features[lang].map(f => `<li>${f}</li>`).join("")}</ul>
+    ${usedInHtml}
     <button class="primary-btn" onclick="toggleSave('${w.id}');openDossier('${w.id}');">${saved ? t().savedItem : t().saveItem}</button>`;
-  document.getElementById("dossier-modal").classList.add("open");
+  const modal = document.getElementById("dossier-modal");
+  modal.classList.add("open");
+  const sheet = modal.querySelector(".sheet");
+  if (sheet) sheet.scrollTop = 0;
 }
+function openSortModal() {
+  const opts = t().sortOpts;
+  const keys = ["name_asc", "name_desc", "year_asc", "year_desc", "caliber_asc", "country_asc"];
+  document.getElementById("sort-title").textContent = t().sortTitle;
+  document.getElementById("sort-content").innerHTML = keys.map(k => `
+    <button class="sort-opt ${activeSort === k ? "active" : ""}" onclick="setSort('${k}')">
+      <span>${opts[k]}</span>
+      ${activeSort === k ? "<span>✓</span>" : ""}
+    </button>`).join("");
+  document.getElementById("sort-modal").classList.add("open");
+}
+
+function setSort(key) {
+  activeSort = key;
+  try { localStorage.setItem("arms_search_sort", key); } catch (err) {}
+  document.getElementById("sort-modal").classList.remove("open");
+  renderSearch();
+}
+
 
 function updateFilterApplyCount() {
   const selPeriods = [...document.querySelectorAll('#flt-content input[data-group="periods"]:checked')].map(i => i.value);
@@ -14069,11 +14503,13 @@ document.getElementById("flt-reset").addEventListener("click", () => {
   renderSearch();
 });
 
+document.getElementById("open-sort-btn").addEventListener("click", openSortModal);
+document.getElementById("rank-btn").addEventListener("click", openRankModal);
 document.getElementById("info-btn").addEventListener("click", () => document.getElementById("info-modal").classList.add("open"));
-["dos", "flt", "info"].forEach(p => {
-  document.getElementById(`${p}-close`).addEventListener("click", () => {
-    document.getElementById(`${p === "dos" ? "dossier" : p === "flt" ? "filter" : "info"}-modal`).classList.remove("open");
-  });
+const modalCloseMap = { dos: "dossier-modal", flt: "filter-modal", info: "info-modal", sort: "sort-modal", rank: "rank-modal" };
+Object.entries(modalCloseMap).forEach(([p, modalId]) => {
+  const el = document.getElementById(`${p}-close`);
+  if (el) el.addEventListener("click", () => document.getElementById(modalId).classList.remove("open"));
 });
 document.querySelectorAll(".backdrop").forEach(bd => {
   bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
