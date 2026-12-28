@@ -549,6 +549,43 @@
     .cross-chip:active { background: var(--accent-soft); color: var(--accent); }
     .res-item.clickable { cursor: pointer; }
     .res-item.clickable:active { border-color: var(--accent); }
+    /* PRO / Locked cards */
+    .card.locked {
+      border-color: rgba(74, 69, 51, 0.8);
+      background: #1f1d15;
+    }
+    .card-thumb.locked-thumb {
+      background: #171610;
+      border: 1.5px solid rgba(245, 158, 11, 0.45);
+      color: var(--accent);
+    }
+    .card-thumb.locked-thumb svg {
+      width: 28px; height: 28px; opacity: 1; color: var(--accent);
+    }
+    .card.locked .card-name {
+      margin: 0; color: var(--muted);
+    }
+    .pro-btn {
+      margin-top: 12px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .pro-btn.pro-active {
+      background: rgba(34, 197, 94, 0.16);
+      border: 1.5px solid var(--ok);
+      color: var(--ok);
+    }
+    .pro-modal-box {
+      background: #171610; border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px; text-align: center; margin-bottom: 12px;
+    }
+    .pro-modal-icon {
+      width: 52px; height: 52px; border-radius: 14px; margin: 0 auto 10px;
+      background: var(--accent-soft); border: 1.5px solid var(--accent);
+      color: var(--accent); display: flex; align-items: center; justify-content: center;
+    }
+    .pro-modal-desc {
+      font-size: 15px; line-height: 1.4; color: var(--muted); margin: 0;
+    }
 
   </style>
 </head>
@@ -712,7 +749,7 @@
     </div>
     <div class="spec-box" style="margin-bottom:10px;">
       <div class="spec-lbl" id="info-ver-lbl"></div>
-      <div class="spec-val" style="color:var(--accent);">v. A0.1</div>
+      <div class="spec-val" style="color:var(--accent);">v.0.5</div>
     </div>
     <div class="spec-box" style="margin-bottom:10px;">
       <div class="spec-lbl" id="info-tech-lbl"></div>
@@ -722,6 +759,18 @@
       <div class="spec-lbl" id="info-mail-lbl"></div>
       <div class="spec-val" style="font-size:14px;font-weight:500;color:var(--muted);" id="info-mail-val"></div>
     </div>
+    <button class="primary-btn pro-btn" id="info-pro-btn" onclick="openProModal()"></button>
+  </div>
+</div>
+
+<!-- PRO Modal -->
+<div class="backdrop center" id="pro-modal">
+  <div class="sheet">
+    <div class="sheet-head">
+      <h3 class="sheet-title" id="pro-modal-title"></h3>
+      <button class="close-btn" id="pro-close">✕</button>
+    </div>
+    <div id="pro-modal-content"></div>
   </div>
 </div>
 
@@ -801,7 +850,15 @@ const I18N = {
       "tech": "Технічна інформація",
       "techVal": "Буде додано у наступних оновленнях.",
       "mail": "Пошта для зворотного зв'язку",
-      "mailVal": "feedback@example.com"
+      "mailVal": "feedback@example.com",
+      "proBtn": "РОЗБЛОКУВАТИ PRO ВЕРСІЮ",
+      "proActiveBtn": "PRO ВЕРСІЯ АКТИВОВАНА ✓"
+    },
+    "pro": {
+      "title": "PRO ВЕРСІЯ",
+      "desc": "Розблокуйте повний доступ до всіх 267 зразків озброєння (ще 167 заблокованих карток із фото, повними ТТХ та історією) і загального сортування.",
+      "unlockBtn": "РОЗБЛОКУВАТИ PRO ВЕРСІЮ",
+      "activeDesc": "Усі 267 зразків озброєння та повне сортування вже відкриті."
     },
     "quiz": {
       "badge": "ТРЕНУВАЛЬНИЙ МОДУЛЬ",
@@ -849,7 +906,7 @@ const I18N = {
           "7": "(Друга світова)",
           "8": "(Холодна війна)",
           "9": "(Гранати та міни)",
-          "10": "(Сучасність та ЗСУ)"
+          "10": "(Сучасність)"
         }
       },
       "pickLevel": "Оберіть рівень",
@@ -987,7 +1044,15 @@ const I18N = {
       "tech": "Technical Info",
       "techVal": "To be added in upcoming updates.",
       "mail": "Feedback Email",
-      "mailVal": "feedback@example.com"
+      "mailVal": "feedback@example.com",
+      "proBtn": "UNLOCK PRO VERSION",
+      "proActiveBtn": "PRO VERSION UNLOCKED ✓"
+    },
+    "pro": {
+      "title": "PRO VERSION",
+      "desc": "Unlock full access to all 267 weapons (167 additional locked entries with photos, full specs, and history) plus unified sorting.",
+      "unlockBtn": "UNLOCK PRO VERSION",
+      "activeDesc": "All 267 weapons and unified sorting are now unlocked."
     },
     "quiz": {
       "badge": "TRAINING MODULE",
@@ -1035,7 +1100,7 @@ const I18N = {
           "7": "(World War II)",
           "8": "(Cold War & Vietnam)",
           "9": "(Grenades & Mines)",
-          "10": "(Modern & AFU)"
+          "10": "(Modern)"
         }
       },
       "pickLevel": "Select Level",
@@ -12216,7 +12281,7 @@ const QUIZ_LEVELS = {
     { cat: "grenades", answerId: "rgd5", img: "assets/images/quiz/silhouette_rgd5.png", options: ["rgd5", "rgn", "f1"] },
     { cat: "grenades", answerId: "rkg3", img: "assets/images/quiz/silhouette_rkg3.png", options: ["rkg3", "rdg2", "m18"] },
     { cat: "mines", answerId: "ptm3", img: "assets/images/quiz/silhouette_ptm3.png", options: ["ptm3", "tm83", "dm22"] },
-    { cat: "mines", answerId: "pfm1", img: "assets/images/quiz/silhouette_pfm1.png", options: ["pfm1", "pmn2", "pmd6"] },
+    { cat: "mines", answerId: "pfm1", img: "assets/images/quiz/silhouette_pfm1.png", options: ["pfm1", "pmn2", "pmn1"] },
     { cat: "mines", answerId: "ozm72", img: "assets/images/quiz/silhouette_ozm72.png", options: ["ozm72", "pom2", "pom3"] }
   ]
 };
@@ -13179,17 +13244,17 @@ const QUIZ_TTH_LEVELS = {
       "weaponId": "m1garand",
       "cat": "rifles",
       "q": {
-        "ua": "Яка місткість магазина (пачки) у гвинтівки M1 Garand?",
-        "en": "What is the en-bloc clip capacity of the M1 Garand?"
+        "ua": "Яка місткість магазина у гвинтівки M1 Garand?",
+        "en": "What is the capacity of the M1 Garand?"
       },
       "answer": {
-        "ua": "8 (пачка)",
-        "en": "8 (en-bloc clip)"
+        "ua": "8",
+        "en": "8"
       },
       "options": [
         {
-          "ua": "8 (пачка)",
-          "en": "8 (en-bloc clip)"
+          "ua": "8",
+          "en": "8"
         },
         {
           "ua": "5",
@@ -13268,32 +13333,32 @@ const QUIZ_TTH_LEVELS = {
       ]
     },
     {
-      "weaponId": "toz106",
+      "weaponId": "ks23",
       "cat": "shotguns",
       "q": {
-        "ua": "Який калібр у компактної рушниці ТОЗ-106?",
-        "en": "What is the caliber of the compact TOZ-106 shotgun?"
+        "ua": "Який калібр у спеціальної помпової рушниці КС-23?",
+        "en": "What is the caliber of the special-purpose KS-23 pump shotgun?"
       },
       "answer": {
-        "ua": "20/70",
-        "en": "20/70"
+        "ua": "23×75 мм R (4 калібр)",
+        "en": "23×75 mm R (4 gauge)"
       },
       "options": [
         {
-          "ua": "20/70",
-          "en": "20/70"
+          "ua": "23×75 мм R (4 калібр)",
+          "en": "23×75 mm R (4 gauge)"
         },
         {
-          "ua": "12/70",
-          "en": "12/70"
+          "ua": "12/70 (12 калібр)",
+          "en": "12/70 (12 gauge)"
         },
         {
-          "ua": "16/70",
-          "en": "16/70"
+          "ua": "16/70 (16 калібр)",
+          "en": "16/70 (16 gauge)"
         },
         {
-          "ua": ".410",
-          "en": ".410"
+          "ua": "20/70 (20 калібр)",
+          "en": "20/70 (20 gauge)"
         }
       ]
     },
@@ -14170,33 +14235,33 @@ const QUIZ_HIST_LEVELS = {
       ]
     },
     {
-      "weaponId": "m50finnish",
+      "weaponId": "rgd5",
       "cat": "grenades",
       "showImg": true,
       "q": {
-        "ua": "Яку фінську ручну гранату створили шляхом переробки запасів мінометних мін часів ДСВ?",
-        "en": "Which Finnish hand grenade was created by converting surplus WWII mortar shells?"
+        "ua": "На заміну якій масовій радянській наступальній гранаті часів Другої світової війни у 1954 році прийняли на озброєння РГД-5?",
+        "en": "Which mass-produced WWII Soviet offensive grenade did the RGD-5 replace in 1954?"
       },
       "answer": {
-        "ua": "Sirpalekäsikranaatti M/50",
-        "en": "Sirpalekäsikranaatti M/50"
+        "ua": "РГ-42",
+        "en": "RG-42"
       },
       "options": [
         {
-          "ua": "DM51",
-          "en": "DM51"
+          "ua": "РГ-42",
+          "en": "RG-42"
         },
         {
-          "ua": "Sirpalekäsikranaatti M/50",
-          "en": "Sirpalekäsikranaatti M/50"
+          "ua": "Ф-1",
+          "en": "F-1"
         },
         {
-          "ua": "RG-4",
-          "en": "RG-4"
+          "ua": "РГО",
+          "en": "RGO"
         },
         {
-          "ua": "OF37",
-          "en": "OF37"
+          "ua": "РГН",
+          "en": "RGN"
         }
       ]
     },
@@ -14358,33 +14423,33 @@ const QUIZ_HIST_LEVELS = {
       ]
     },
     {
-      "weaponId": "pmd6",
+      "weaponId": "m18a1",
       "cat": "mines",
       "showImg": false,
       "q": {
-        "ua": "Корпуси якої старої радянської міни в сучасній війні масово почали друкувати на 3D-принтері замість дерева?",
-        "en": "Which vintage Soviet mine's casings are now widely 3D-printed out of plastic instead of wood in modern warfare?"
+        "ua": "Яка американська спрямована протипіхотна міна прославилася написом «FRONT TOWARD ENEMY» на опуклій стороні корпусу?",
+        "en": "Which American directional anti-personnel mine is famous for the warning 'FRONT TOWARD ENEMY' embossed on its convex face?"
       },
       "answer": {
-        "ua": "ПМД-6",
-        "en": "PMD-6"
+        "ua": "M18A1 Claymore",
+        "en": "M18A1 Claymore"
       },
       "options": [
         {
-          "ua": "ПМН-1",
-          "en": "PMN-1"
+          "ua": "M18A1 Claymore",
+          "en": "M18A1 Claymore"
         },
         {
-          "ua": "ПОМЗ-2(М)",
-          "en": "POMZ-2(M)"
+          "ua": "МОН-50",
+          "en": "MON-50"
         },
         {
-          "ua": "ПМД-6",
-          "en": "PMD-6"
+          "ua": "ОЗМ-72",
+          "en": "OZM-72"
         },
         {
-          "ua": "ТМ-46",
-          "en": "TM-46"
+          "ua": "M19",
+          "en": "M19"
         }
       ]
     },
@@ -14932,13 +14997,13 @@ const QUIZ_HIST_LEVELS = {
         "en": "Which country's WWI grenade served as the basis for the Soviet F-1?"
       },
       "answer": {
-        "ua": "Франція (F1)",
-        "en": "France (F1)"
+        "ua": "Франція",
+        "en": "France"
       },
       "options": [
         {
-          "ua": "Франція (F1)",
-          "en": "France (F1)"
+          "ua": "Франція",
+          "en": "France"
         },
         {
           "ua": "Німеччина",
@@ -15147,8 +15212,8 @@ const QUIZ_HIST_LEVELS = {
       "cat": "rifles",
       "showImg": false,
       "q": {
-        "ua": "Яка снайперська гвинтівка (у версії L115A3) у 2009 році встановила рекорд підтвердженого пострілу в Афганістані (2475 м)?",
-        "en": "Which sniper rifle (as the L115A3) set the 2009 confirmed sniper kill record of 2,475 m in Afghanistan?"
+        "ua": "Яка снайперська гвинтівка у 2009 році встановила рекорд підтвердженого пострілу в Афганістані (2475 м)?",
+        "en": "Which sniper rifle set the 2009 confirmed sniper kill record of 2,475 m in Afghanistan?"
       },
       "answer": {
         "ua": "Accuracy International AWM (L115A3)",
@@ -15259,6 +15324,67 @@ let activeCat = "pistols";
 let activeTab = "library";
 let activeFilters = { periods: [], calibers: [], countries: [] };
 let activeSort = localStorage.getItem("arms_search_sort") || "name_asc";
+let isPro = localStorage.getItem("weapon_enc_pro_unlocked") === "1";
+
+const FREE_WEAPON_IDS = new Set([
+  ...Object.values(QUIZ_LEVELS).flat().map(q => q.answerId),
+  ...Object.values(QUIZ_TTH_LEVELS).flat().map(q => q.weaponId),
+  ...Object.values(QUIZ_HIST_LEVELS).flat().map(q => q.weaponId)
+].filter(Boolean));
+
+function isWeaponUnlocked(id) {
+  return isPro || FREE_WEAPON_IDS.has(id);
+}
+
+function lockIconSvg() {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+    <path d="M8 11V7.5a4 4 0 0 1 8 0V11"></path>
+    <circle cx="12" cy="16" r="1.3" fill="currentColor" stroke="none"></circle>
+  </svg>`;
+}
+
+function openProModal() {
+  document.getElementById("info-modal").classList.remove("open");
+  const p = t().pro;
+  document.getElementById("pro-modal-title").textContent = p.title;
+  const content = document.getElementById("pro-modal-content");
+  if (isPro) {
+    content.innerHTML = `
+      <div class="pro-modal-box">
+        <div class="pro-modal-icon" style="border-color:var(--ok);color:var(--ok);background:rgba(34,197,94,0.14);">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        </div>
+        <p class="pro-modal-desc">${p.activeDesc}</p>
+      </div>`;
+  } else {
+    content.innerHTML = `
+      <div class="pro-modal-box">
+        <div class="pro-modal-icon">${lockIconSvg()}</div>
+        <p class="pro-modal-desc">${p.desc}</p>
+      </div>
+      <button class="primary-btn" onclick="unlockPro()">${p.unlockBtn}</button>`;
+  }
+  document.getElementById("pro-modal").classList.add("open");
+}
+
+function unlockPro() {
+  isPro = true;
+  localStorage.setItem("weapon_enc_pro_unlocked", "1");
+  document.getElementById("pro-modal").classList.remove("open");
+  updateProButton();
+  renderLibrary();
+  renderSearch();
+  renderSaved();
+  window.dispatchEvent(new Event("weapon-pro-changed"));
+}
+
+function updateProButton() {
+  const btn = document.getElementById("info-pro-btn");
+  if (!btn) return;
+  btn.textContent = isPro ? t().info.proActiveBtn : t().info.proBtn;
+  btn.classList.toggle("pro-active", isPro);
+}
 
 const RANKS_CONFIG = [
   { id: "recruit", min: 0, img: null, name: { ua: "Рекрут", en: "Recruit" } },
@@ -15455,6 +15581,17 @@ function fallbackSvg(cat) {
 }
 
 function weaponCardHtml(w) {
+  if (!isWeaponUnlocked(w.id)) {
+    return `
+      <div class="card locked" onclick="openProModal()">
+        <div class="card-thumb locked-thumb">
+          ${lockIconSvg()}
+        </div>
+        <div class="card-body">
+          <div class="card-name">${w.name[lang]}</div>
+        </div>
+      </div>`;
+  }
   const saved = isSaved(w.id);
   return `
     <div class="card" onclick="openDossier('${w.id}')">
@@ -15504,6 +15641,7 @@ function renderHeaderAndNav() {
   document.getElementById("info-tech-val").textContent = t().info.techVal;
   document.getElementById("info-mail-lbl").textContent = t().info.mail;
   document.getElementById("info-mail-val").textContent = t().info.mailVal;
+  updateProButton();
 }
 
 function renderLibrary() {
@@ -15513,7 +15651,14 @@ function renderLibrary() {
   ).join("");
   let items = WEAPONS_DB.filter(w => w.cat === activeCat);
   const loc = lang === "ua" ? "uk" : lang;
-  items.sort((a, b) => a.name[lang].localeCompare(b.name[lang], loc, { numeric: true, sensitivity: "base" }));
+  items.sort((a, b) => {
+    if (!isPro) {
+      const ua = isWeaponUnlocked(a.id) ? 0 : 1;
+      const ub = isWeaponUnlocked(b.id) ? 0 : 1;
+      if (ua !== ub) return ua - ub;
+    }
+    return a.name[lang].localeCompare(b.name[lang], loc, { numeric: true, sensitivity: "base" });
+  });
   document.getElementById("lib-cat-title").textContent = t().cats[activeCat];
   document.getElementById("lib-count").textContent = `${t().found}: ${items.length}`;
   document.getElementById("lib-cards").innerHTML = items.length
@@ -15534,6 +15679,11 @@ function renderSearch() {
   const loc = lang === "ua" ? "uk" : lang;
   const cmpStr = (a, b) => String(a || "").localeCompare(String(b || ""), loc, { numeric: true, sensitivity: "base" });
   items.sort((a, b) => {
+    if (!isPro) {
+      const ua = isWeaponUnlocked(a.id) ? 0 : 1;
+      const ub = isWeaponUnlocked(b.id) ? 0 : 1;
+      if (ua !== ub) return ua - ub;
+    }
     if (activeSort === "name_desc") return cmpStr(b.name[lang], a.name[lang]);
     if (activeSort === "year_asc") return (a.year - b.year) || cmpStr(a.name[lang], b.name[lang]);
     if (activeSort === "year_desc") return (b.year - a.year) || cmpStr(a.name[lang], b.name[lang]);
@@ -15970,6 +16120,7 @@ function renderCurrentView() {
 function openDossier(id) {
   const w = WEAPONS_DB.find(x => x.id === id);
   if (!w) return;
+  if (!isWeaponUnlocked(w.id)) { openProModal(); return; }
   document.getElementById("dos-title").textContent = w.name[lang];
   const sp = t().specs;
   const linkedAmmo = findAmmoForWeapon(w);
@@ -16143,6 +16294,15 @@ const modalCloseMap = { dos: "dossier-modal", flt: "filter-modal", info: "info-m
 Object.entries(modalCloseMap).forEach(([p, modalId]) => {
   const el = document.getElementById(`${p}-close`);
   if (el) el.addEventListener("click", () => document.getElementById(modalId).classList.remove("open"));
+});
+const proCloseBtn = document.getElementById("pro-close");
+if (proCloseBtn) proCloseBtn.addEventListener("click", () => document.getElementById("pro-modal").classList.remove("open"));
+window.addEventListener("weapon-pro-changed", () => {
+  isPro = localStorage.getItem("weapon_enc_pro_unlocked") === "1";
+  updateProButton();
+  renderLibrary();
+  renderSearch();
+  renderSaved();
 });
 document.querySelectorAll(".backdrop").forEach(bd => {
   bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.remove("open"); });
