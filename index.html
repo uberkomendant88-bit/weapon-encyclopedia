@@ -586,6 +586,23 @@
     .pro-modal-desc {
       font-size: 15px; line-height: 1.4; color: var(--muted); margin: 0;
     }
+    .app-toast {
+      position: fixed; left: 50%; bottom: calc(24px + var(--safe-bottom));
+      transform: translate(-50%, 16px);
+      background: var(--surface-2); color: var(--text);
+      border: 1.5px solid var(--accent); border-radius: 12px;
+      padding: 10px 16px; font-size: 15px; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0; pointer-events: none; z-index: 90;
+      max-width: calc(100vw - 32px); text-align: center;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .app-toast.show {
+      opacity: 1; transform: translate(-50%, 0);
+    }
+    .app-toast.ok {
+      border-color: var(--ok); color: var(--ok);
+    }
 
   </style>
 </head>
@@ -753,13 +770,18 @@
     </div>
     <div class="spec-box" style="margin-bottom:10px;">
       <div class="spec-lbl" id="info-tech-lbl"></div>
-      <div class="spec-val" style="font-size:14px;font-weight:500;color:var(--muted);" id="info-tech-val"></div>
+      <div class="spec-val" style="font-size:14px;font-weight:500;color:var(--muted);line-height:1.35;" id="info-tech-val"></div>
+    </div>
+    <div class="spec-box" style="margin-bottom:10px;">
+      <div class="spec-lbl" id="info-disc-lbl"></div>
+      <div class="spec-val" style="font-size:14px;font-weight:500;color:var(--muted);line-height:1.35;" id="info-disc-val"></div>
     </div>
     <div class="spec-box">
       <div class="spec-lbl" id="info-mail-lbl"></div>
       <div class="spec-val" style="font-size:14px;font-weight:500;color:var(--muted);" id="info-mail-val"></div>
     </div>
     <button class="primary-btn pro-btn" id="info-pro-btn" onclick="openProModal()"></button>
+    <button class="secondary-btn" id="info-restore-btn" onclick="restorePurchases()"></button>
   </div>
 </div>
 
@@ -773,6 +795,8 @@
     <div id="pro-modal-content"></div>
   </div>
 </div>
+
+<div class="app-toast" id="app-toast" role="status" aria-live="polite"></div>
 
 <script>
 const I18N = {
@@ -848,15 +872,20 @@ const I18N = {
       "title": "Інформація про додаток",
       "ver": "Версія",
       "tech": "Технічна інформація",
-      "techVal": "Буде додано у наступних оновленнях.",
+      "techVal": "Додаток працює офлайн; весь прогрес, звання та збережені картки зберігаються локально на вашому пристрої без передачі персональних даних.",
+      "disc": "Застереження",
+      "discVal": "Матеріали додатку мають виключно довідковий, історичний та навчальний характер. Усі ТТХ зібрано з відкритих джерел; додаток не містить інструкцій із виготовлення чи переробки зброї.",
       "mail": "Пошта для зворотного зв'язку",
       "mailVal": "feedback@example.com",
       "proBtn": "РОЗБЛОКУВАТИ PRO ВЕРСІЮ",
-      "proActiveBtn": "PRO ВЕРСІЯ АКТИВОВАНА ✓"
+      "proActiveBtn": "PRO ВЕРСІЯ АКТИВОВАНА ✓",
+      "restoreBtn": "ВІДНОВИТИ ПОКУПКИ",
+      "restoreOk": "PRO версію відновлено!",
+      "restoreNone": "Активних покупок не знайдено."
     },
     "pro": {
       "title": "PRO ВЕРСІЯ",
-      "desc": "Розблокуйте повний доступ до всіх 267 зразків озброєння (ще 167 заблокованих карток із фото, повними ТТХ та історією) і загального сортування.",
+      "desc": "Розблокуйте повний доступ до всіх 267 зразків озброєння (ще 150 заблокованих карток із фото, повними ТТХ та історією) і загального сортування.",
       "unlockBtn": "РОЗБЛОКУВАТИ PRO ВЕРСІЮ",
       "activeDesc": "Усі 267 зразків озброєння та повне сортування вже відкриті."
     },
@@ -1042,15 +1071,20 @@ const I18N = {
       "title": "App Information",
       "ver": "Version",
       "tech": "Technical Info",
-      "techVal": "To be added in upcoming updates.",
+      "techVal": "Works fully offline; all progress, ranks, and saved items are stored locally on your device with no personal data collected.",
+      "disc": "Disclaimer",
+      "discVal": "All content is provided strictly for educational, historical, and reference purposes. Specifications are compiled from open sources; the app contains no instructions for manufacturing or modifying weapons.",
       "mail": "Feedback Email",
       "mailVal": "feedback@example.com",
       "proBtn": "UNLOCK PRO VERSION",
-      "proActiveBtn": "PRO VERSION UNLOCKED ✓"
+      "proActiveBtn": "PRO VERSION UNLOCKED ✓",
+      "restoreBtn": "RESTORE PURCHASES",
+      "restoreOk": "PRO version restored!",
+      "restoreNone": "No active purchases found."
     },
     "pro": {
       "title": "PRO VERSION",
-      "desc": "Unlock full access to all 267 weapons (167 additional locked entries with photos, full specs, and history) plus unified sorting.",
+      "desc": "Unlock full access to all 267 weapons (150 additional locked entries with photos, full specs, and history) plus unified sorting.",
       "unlockBtn": "UNLOCK PRO VERSION",
       "activeDesc": "All 267 weapons and unified sorting are now unlocked."
     },
@@ -15329,7 +15363,8 @@ let isPro = localStorage.getItem("weapon_enc_pro_unlocked") === "1";
 const FREE_WEAPON_IDS = new Set([
   ...Object.values(QUIZ_LEVELS).flat().map(q => q.answerId),
   ...Object.values(QUIZ_TTH_LEVELS).flat().map(q => q.weaponId),
-  ...Object.values(QUIZ_HIST_LEVELS).flat().map(q => q.weaponId)
+  ...Object.values(QUIZ_HIST_LEVELS).flat().map(q => q.weaponId),
+  ...WEAPONS_DB.filter(w => w.cat === "ammo").map(w => w.id)
 ].filter(Boolean));
 
 function isWeaponUnlocked(id) {
@@ -15379,11 +15414,45 @@ function unlockPro() {
   window.dispatchEvent(new Event("weapon-pro-changed"));
 }
 
+let toastTimer = null;
+function showToast(msg, isOk) {
+  const el = document.getElementById("app-toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.toggle("ok", !!isOk);
+  el.classList.add("show");
+  if (toastTimer) clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+}
+
+function restorePurchases() {
+  const hasPro = localStorage.getItem("weapon_enc_pro_unlocked") === "1"
+    || (window.WeaponPro && typeof window.WeaponPro.isUnlocked === "function" && window.WeaponPro.isUnlocked());
+  if (hasPro) {
+    isPro = true;
+    localStorage.setItem("weapon_enc_pro_unlocked", "1");
+    updateProButton();
+    renderLibrary();
+    renderSearch();
+    renderSaved();
+    window.dispatchEvent(new Event("weapon-pro-changed"));
+    showToast(t().info.restoreOk, true);
+  } else {
+    showToast(t().info.restoreNone, false);
+  }
+}
+
 function updateProButton() {
   const btn = document.getElementById("info-pro-btn");
-  if (!btn) return;
-  btn.textContent = isPro ? t().info.proActiveBtn : t().info.proBtn;
-  btn.classList.toggle("pro-active", isPro);
+  if (btn) {
+    btn.textContent = isPro ? t().info.proActiveBtn : t().info.proBtn;
+    btn.classList.toggle("pro-active", isPro);
+  }
+  const restoreBtn = document.getElementById("info-restore-btn");
+  if (restoreBtn) {
+    restoreBtn.textContent = t().info.restoreBtn;
+    restoreBtn.style.display = isPro ? "none" : "block";
+  }
 }
 
 const RANKS_CONFIG = [
@@ -15639,6 +15708,8 @@ function renderHeaderAndNav() {
   document.getElementById("info-ver-lbl").textContent = t().info.ver;
   document.getElementById("info-tech-lbl").textContent = t().info.tech;
   document.getElementById("info-tech-val").textContent = t().info.techVal;
+  document.getElementById("info-disc-lbl").textContent = t().info.disc;
+  document.getElementById("info-disc-val").textContent = t().info.discVal;
   document.getElementById("info-mail-lbl").textContent = t().info.mail;
   document.getElementById("info-mail-val").textContent = t().info.mailVal;
   updateProButton();
